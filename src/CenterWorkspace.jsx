@@ -1,3 +1,4 @@
+import {centerStates} from './center-state-options.js';
 import CenterEmails from './center-pro/CenterEmails.jsx';
 import { useEffect, useRef, useState } from "react";
 import { writeCenterSession } from "./account-menu.js";
@@ -648,7 +649,7 @@ function ContactEditor({ field, current, entryId, onDone }) {
 
 function ProfileFieldEditor({ center, field, current, pending, onDone }) {
   const isSite = field === "website",
-    label = isSite ? "website" : field === "zip" ? "ZIP code" : "address",
+    label = isSite ? "website" : field === "state" ? "state" : field === "zip" ? "ZIP code" : "address",
     [editing, setEditing] = useState(false),
     [value, setValue] = useState(current || ""),
     [busy, setBusy] = useState(false),
@@ -674,17 +675,17 @@ function ProfileFieldEditor({ center, field, current, pending, onDone }) {
   if (!editing)
     return (
       <span className="cw-contact-view">
-        <span>{current || "Not listed"}</span>
+        <span>{field === "state" ? centerStates.find(state=>state.code===current)?.name || current || "Not listed" : current || "Not listed"}</span>
         <button
           type="button"
           className="cw-edit-button"
-          aria-label={`${current ? "Edit" : "Add"} ${label}`}
+          aria-label={field === "state" ? "Change state" : `${current ? "Edit" : "Add"} ${label}`}
           onClick={() => {
             setValue(pending?.value || current || "");
             setEditing(true);
           }}
         >
-          {current ? `Edit ${label}` : `Add ${label}`}
+          {field === "state" ? "Change state" : current ? `Edit ${label}` : `Add ${label}`}
         </button>
         {pending && (
           <span className="cw-pending-note">
@@ -697,8 +698,8 @@ function ProfileFieldEditor({ center, field, current, pending, onDone }) {
   return (
     <form className="cw-contact-form" onSubmit={send}>
       <label>
-        {isSite ? "Website" : field === "zip" ? "ZIP code" : "Street address"}
-        <input
+        {isSite ? "Website" : field === "state" ? "State" : field === "zip" ? "ZIP code" : "Street address"}
+        {field === "state" ? <select required value={centerStates.some(state=>state.code===value)?value:""} disabled={busy} onChange={event=>setValue(event.target.value)}><option value="">Select state or territory</option>{centerStates.map(state=><option key={state.code} value={state.code}>{state.name}</option>)}</select> : <input
           type={isSite ? "url" : "text"}
           value={value}
           disabled={busy}
@@ -708,7 +709,7 @@ function ProfileFieldEditor({ center, field, current, pending, onDone }) {
           required
           placeholder={isSite ? "https://" : field === "zip" ? "e.g. 45432" : "Street, city, state, ZIP"}
           onChange={(e) => setValue(e.target.value)}
-        />
+        />}
       </label>
       <p>
         Patients see this after we review it.
@@ -1139,12 +1140,7 @@ function Profile({
               </dd>
             </div>
             <div><dt>ZIP code</dt><dd><ProfileFieldEditor center={center} field="zip" current={center.zip || center.zip_code || ""} pending={profile.find(p=>p.entry_key===center.id && p.field==="zip" && p.status==="pending")} onDone={result=>{setNote(result.message || "Sent for review.");onSaved?.();}} /></dd></div>
-            {(center.coverage || center.area) && (
-              <div>
-                <dt>Coverage</dt>
-                <dd>{center.coverage || center.area}</dd>
-              </div>
-            )}
+            <div><dt>State</dt><dd><ProfileFieldEditor center={center} field="state" current={center.states || ""} pending={profile.find(p=>p.entry_key===center.id && p.field==="state" && p.status==="pending")} onDone={result=>{setNote(result.message || "State sent for review.");onSaved?.();}} /></dd></div>
             <div>
               <dt>Website</dt>
               <dd>
