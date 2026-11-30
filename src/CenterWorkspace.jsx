@@ -289,7 +289,7 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
     [done, setDone] = useState("");
   const valid = (value) => /^\d{1,5}(\.\d{1,2})?$/.test(value.trim());
   const entries = Object.entries(amounts).filter(([, v]) => v.trim()),
-    prices = entries.map(([key, value]) => {
+    prices = entries.filter(([key,value])=>{const [exam,contrast]=key.split(":");return Number(value)!==Number(cell(exam,contrast))||!cell(exam,contrast)}).map(([key, value]) => {
       const [exam, contrast] = key.split(":");
       return {
         exam,
@@ -299,22 +299,28 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
         interpretation_included: liveFor(exam, contrast)?.interpretation_included || pending.find(item=>item.exam===exam&&item.contrast===contrast)?.interpretation_included || "unknown",
       };
     });
-  const ready =
-    consent && prices.length > 0 && entries.every(([, v]) => valid(v));
+  const cleared=item=>Object.hasOwn(amounts,`${item.exam}:${item.contrast}`)&&!amounts[`${item.exam}:${item.contrast}`].trim();
+  const offerIds=mine.filter(cleared).map(item=>item.id),submissionIds=pending.filter(cleared).map(item=>item.id);
+  const hasRemovals=offerIds.length>0||submissionIds.length>0;
+  const ready = consent && (prices.length>0||hasRemovals) && entries.every(([,v])=>valid(v));
   async function submit(event) {
     event.preventDefault();
     setBusy(true);
     setError("");
     setDone("");
+    let removed=false;
     try {
-      const value = await call("price", { id: center.id, consent, prices });
-      setDone(
-        value.message || "Thank you. Your prices will appear after review.",
-      );
+      if(hasRemovals) {
+        await call("remove-prices",{id:center.id,offer_ids:offerIds,submission_ids:submissionIds});
+        removed=true;
+      }
+      if(prices.length) await call("price", { id: center.id, consent, prices });
+      setDone(hasRemovals ? (prices.length ? "Prices removed. New and changed prices sent for review." : "Prices removed from your listing.") : "Your prices were sent for review.");
       setConsent(false);
       onSaved?.();
     } catch (e) {
-      setError(e.message);
+      setError(removed ? `Prices were removed, but other changes could not be submitted: ${e.message}` : e.message);
+      if(removed) onSaved?.();
     } finally {
       setBusy(false);
     }
@@ -374,7 +380,7 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
           </tbody>
         </table>
         <p className="cw-price-hint">
-          Enter prices in the applicable columns. Leave unused boxes blank.
+          Enter prices in the applicable columns. Clear an existing price to remove it immediately when you save.
         </p>
       </div>
       <label className="cw-price-consent">
@@ -395,9 +401,9 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
       <button className="primary" disabled={busy || !ready}>
         {busy
           ? "Please wait…"
-          : "Submit prices for review"}
+          : hasRemovals ? (prices.length ? "Save changes" : "Remove prices") : "Submit prices for review"}
       </button>
-      <p className="cw-subtle">We review within 1 business day.</p>
+      <p className="cw-subtle">Removals apply immediately. New or changed prices are reviewed within 1 business day.</p>
     </form>
   );
 }
