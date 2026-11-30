@@ -3,6 +3,35 @@ const base = (import.meta.env.VITE_API_BASE_URL || "/api").replace(/\/$/, "");
 let csrf = "";
 let sessionVersion = 0;
 const directoryReads = new Map();
+let referenceEpoch = 0;
+const referenceReads = new Map();
+const referencePending = new Map();
+const copyReference = value => structuredClone(value);
+function referenceKey(path, data, method) {
+  if (method === "POST" && path === "/search") return `${sessionVersion}:search:${JSON.stringify(data)}`;
+  if (method !== "GET" || !/^\/(?:chr-index(?:\?|$)|center-pro\/centers\/\d+\/chr-index(?:\?|$))/.test(path)) return null;
+  const [route,query=""] = path.split("?");
+  const params = new URLSearchParams(query);
+  if (params.get("view")==="hospitals" && Number.isFinite(Number(params.get("threshold"))) && Number(params.get("threshold"))>0) { params.delete("mri");params.delete("ct"); }
+  params.sort();
+  return `${sessionVersion}:${route}?${params}`;
+}
+function referenceRead(key, path, data, method) {
+  const saved=referenceReads.get(key);
+  if(saved && saved.expires>Date.now())return Promise.resolve(copyReference(saved.value));
+  if(referencePending.has(key))return referencePending.get(key).then(copyReference);
+  const version=sessionVersion, epoch=referenceEpoch;
+  const pending=performRequest(path,data,method).then(value=>{
+    if(version===sessionVersion && epoch===referenceEpoch){
+      referenceReads.delete(key);
+      referenceReads.set(key,{value:copyReference(value),expires:Date.now()+(path==="/search"?15000:60000)});
+      while(referenceReads.size>32)referenceReads.delete(referenceReads.keys().next().value);
+    }
+    return value;
+  }).finally(()=>{if(referencePending.get(key)===pending)referencePending.delete(key);});
+  referencePending.set(key,pending);
+  return pending.then(copyReference);
+}
 
 function validationMessages(value, field = "") {
   if (typeof value === "string") {
@@ -43,7 +72,10 @@ export class APIError extends Error {
 }
 
 export function setCsrf(value) {
-  if (csrf !== (value || "")) sessionVersion++;
+  if (csrf !== (value || "")) {
+    sessionVersion++;
+    referenceReads.clear();referencePending.clear();
+  }
   csrf = value || "";
 }
 
@@ -66,6 +98,9 @@ export function api(
   data,
   method = data === undefined ? "GET" : "POST",
 ) {
+  const reference=referenceKey(path,data,method);
+  if(reference)return referenceRead(reference,path,data,method);
+  if(method!=="GET"){referenceEpoch++;referenceReads.clear();referencePending.clear();}
   // Coalesce overlapping directory startup reads only. Never cache account,
   // booking or verification responses, and never share across login changes.
   const key = method === "GET" && ["/directory-summary", "/catalog?metadata=1"].includes(path)

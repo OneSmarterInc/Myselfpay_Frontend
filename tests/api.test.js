@@ -8,12 +8,9 @@ afterEach(() => {
 });
 
 function mockResponse(body, status = 200, headers = {}) {
-  const fetch = vi.fn().mockResolvedValue(
-    new Response(JSON.stringify(body), {
-      status,
-      headers: { "Content-Type": "application/json", ...headers },
-    }),
-  );
+  const fetch = vi.fn().mockImplementation(async () => new Response(JSON.stringify(body), {
+    status, headers: { "Content-Type": "application/json", ...headers },
+  }));
   vi.stubGlobal("fetch", fetch);
   return fetch;
 }
@@ -171,4 +168,31 @@ describe("React client for the Django REST Framework API", () => {
     expect(error.message).toBe("Request was throttled.");
     expect(error.retryAfter).toBe(45);
   });
+});
+
+
+describe("short-lived reference read cache",()=>{
+ it("coalesces CHR requests, shares equivalent thresholds and isolates response objects",async()=>{
+  setCsrf('chr-cache-test');const fetch=mockResponse({hospitals:[{hospital_name:'Original'}]});
+  const a=api('/chr-index?state=KY&view=hospitals&threshold=500&mri=400&ct=500');
+  const b=api('/chr-index?ct=300&mri=500&threshold=500&view=hospitals&state=KY');
+  const [first,second]=await Promise.all([a,b]);expect(fetch).toHaveBeenCalledTimes(1);
+  first.hospitals[0].hospital_name='Changed';expect(second.hospitals[0].hospital_name).toBe('Original');
+  expect((await api('/chr-index?state=KY&view=hospitals&threshold=500')).hospitals[0].hospital_name).toBe('Original');
+  await api('/chr-index?state=KY&view=hospitals&threshold=575');expect(fetch).toHaveBeenCalledTimes(2);
+ });
+ it("reuses identical searches briefly and invalidates after mutation or session change",async()=>{
+  setCsrf('search-cache-test');const fetch=mockResponse({offers:[]});
+  await api('/search',{location:'Ohio'});await api('/search',{location:'Ohio'});expect(fetch).toHaveBeenCalledTimes(1);
+  await api('/search',{location:'Kentucky'});expect(fetch).toHaveBeenCalledTimes(2);
+  await api('/preferences',{});await api('/search',{location:'Ohio'});expect(fetch).toHaveBeenCalledTimes(4);
+  setCsrf('different-session');await api('/search',{location:'Ohio'});expect(fetch).toHaveBeenCalledTimes(5);
+ });
+ it("does not cache errors and expires search results after fifteen seconds",async()=>{
+  setCsrf('expiry-cache-test');vi.useFakeTimers();vi.setSystemTime(0);
+  const fetch=mockResponse({offers:[]});fetch.mockResolvedValueOnce(new Response(JSON.stringify({error:'Temporary failure'}),{status:503}));
+  await expect(api('/search',{location:'Ohio'})).rejects.toThrow('Temporary failure');
+  await api('/search',{location:'Ohio'});await api('/search',{location:'Ohio'});expect(fetch).toHaveBeenCalledTimes(2);
+  vi.setSystemTime(15001);await api('/search',{location:'Ohio'});expect(fetch).toHaveBeenCalledTimes(3);
+ });
 });
