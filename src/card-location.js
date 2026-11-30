@@ -1,6 +1,11 @@
 // Display only ZIP codes saved on the center, never the visitor's search ZIP.
 export function cardLocation(offer) {
   const entry = offer.entry || {};
+  // A reviewed state change supersedes old offer labels and unverified ZIPs.
+  const saved = entry.locations || [];
+  if (saved.length === 1 && saved[0].precision === 'state' && saved[0].state) {
+    return String(saved[0].label || saved[0].state).trim();
+  }
   if (entry.workbook_prices && String(entry.zip_codes||'').split(';').filter(s=>s.trim()).length>1 && !offer.nearest_location) return String(offer.region || entry.area || entry.states || '').trim();
   const locations = offer.nearest_location ? [offer.nearest_location] : offer.locations?.length ? offer.locations : (entry.locations || []);
   const zip5 = value => String(value || '').trim().match(/^(\d{5})(?:-\d{4})?$/)?.[1];
