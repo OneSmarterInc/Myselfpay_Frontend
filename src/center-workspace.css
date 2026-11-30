@@ -1791,3 +1791,12 @@
  .center-workspace .cw-request-panel .cw-row-action { grid-column:1 / -1; grid-row:4; }
  .center-workspace .cw-request-panel .cw-row-action button { width:100%; justify-content:center; }
 }
+
+/* The currency wrapper owns the field border and accessible focus indicator. */
+.center-workspace .cw-price-form .cw-money input,
+.center-pro-root.workspace-layout .cw-price-form .cw-money input:focus-visible {
+ border:0; border-radius:0; outline:none; outline-offset:0; box-shadow:none; background:transparent;
+}
+.center-workspace .cw-price-form .cw-money:focus-within {
+ border-color:#526782; box-shadow:none; outline:2px solid #526782; outline-offset:2px;
+}
