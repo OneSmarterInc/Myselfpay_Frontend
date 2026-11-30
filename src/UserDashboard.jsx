@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { api } from "./api.js";
 import { approvedSlotLabel } from "./approved-slot.js";
 import { canCancel, statusLabel } from "./request-status.js";
 import { formatPhone } from "./center-phone.js";
 import { groupCode } from "./request-code.js";
 import "./approval-slots.css";
+import "./patient-requests.css";
 
 const tabs = [
   ["all", "Requests"],
@@ -217,6 +218,26 @@ function RequestCard({ item, onChanged }) {
     </article>
   );
 }
+function RequestTable({ requests, onChanged }) {
+  const [query,setQuery]=useState(''),[sort,setSort]=useState('newest'),[expanded,setExpanded]=useState(null);
+  const rows=requests.filter(item=>`${item.clinic_name} ${item.id} ${examLine(item)}`.toLowerCase().includes(query.trim().toLowerCase())).slice().sort((a,b)=>sort==='oldest'?a.created-b.created:b.created-a.created);
+  return <>
+    <div className="patient-request-toolbar">
+      <label className="patient-request-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" aria-label="Search requests on this page" placeholder="Search facility, exam or reference" value={query} onChange={e=>setQuery(e.target.value)}/></label>
+      <label className="patient-request-sort"><span className="patient-sr-only">Sort requests on this page</span><select value={sort} onChange={e=>setSort(e.target.value)}><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
+    </div>
+    {!rows.length?<p className="patient-table-empty" role="status">No requests match your search on this page.</p>:<table className="patient-request-table"><caption className="patient-sr-only">Your appointment requests</caption><thead><tr><th>Facility</th><th>Exam and times</th><th>Sent</th><th>Status</th><th><span className="patient-sr-only">Action</span></th></tr></thead><tbody>{rows.map(item=><Fragment key={item.id}>
+      <tr>
+        <td data-label="Facility"><strong className="patient-facility-name">{item.clinic_name}</strong><span className="patient-reference">{groupCode(item.id)}</span></td>
+        <td data-label="Exam and times"><div className="patient-exam"><CalendarIcon/><div><strong>{examLine(item)}</strong>{item.status==='scheduled'?<span>{approvedSlotLabel(item.approved_slot)}</span>:(item.slots||[]).map(slot=><span key={slot.date+slot.period}>{slotText(slot)}</span>)}</div></div></td>
+        <td data-label="Sent"><span>{new Date(item.created*1000).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</span><span className="patient-cell-note">{ago(item.created)}</span></td>
+        <td data-label="Status"><span className={`request-status status-${item.status}`}><span aria-hidden="true" className="status-dot"/>{statusLabel(item)}</span></td>
+        <td className="patient-request-action"><button type="button" aria-expanded={expanded===item.id} aria-controls={`patient-details-${item.id}`} onClick={()=>setExpanded(expanded===item.id?null:item.id)}>{expanded===item.id?'Close details':'View request'} <span aria-hidden="true">{expanded===item.id?'−':'→'}</span></button></td>
+      </tr>
+      {expanded===item.id&&<tr className="patient-details-row" id={`patient-details-${item.id}`}><td colSpan={5}><RequestCard item={item} onChanged={onChanged}/></td></tr>}
+    </Fragment>)}</tbody></table>}
+  </>;
+}
 function ProfileEdit({ profile, onSaved }) {
   const [editing, setEditing] = useState(false),
     [name, setName] = useState(""),
@@ -416,7 +437,7 @@ export default function UserDashboard({ account, onForgotten }) {
   const name = firstName || (phoneIdentity ? formatPhone(phoneIdentity) : "Your account");
   const initials = /^[A-Za-z]/.test(firstName) ? firstName[0].toUpperCase() : "A";
   return (
-    <section className="user-dashboard" aria-busy={loading}>
+    <section className={"user-dashboard"+(tab!=="profile"?" patient-inbox":"")} aria-busy={loading}>
       <div className="dashboard-content">
           <div className="dashboard-column">
           <div className="dashboard-heading dashboard-welcome">
@@ -478,19 +499,11 @@ export default function UserDashboard({ account, onForgotten }) {
                 </section>
               ) : (
                 <section className="dashboard-requests">
-                  <div className="dashboard-request-heading">
-                    <span className="dashboard-updated" role="status">
-                      {updated ? `Updated ${updated.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}` : ""}
-                    </span>
-                    <button
-                      type="button"
-                      className="link-button"
-                      disabled={loading}
-                      onClick={() => setRefresh((n) => n + 1)}
-                    >
-                      Refresh
-                    </button>
+                  <div className="patient-request-tabs" role="group" aria-label="Request status">
+                    {[["open","New",open],["approved","Time confirmed",stats.scheduled||0],["closed","Closed",total-open-(stats.scheduled||0)],["all","Total",total]].map(([key,label,count])=><button type="button" key={key} aria-pressed={tab===key} disabled={loading} onClick={()=>select(key)}>{label}<strong>{count}</strong></button>)}
                   </div>
+                  <div className="patient-request-panel">
+                  <div className="patient-panel-heading"><div><h2>{{open:'New requests',approved:'Time confirmed',closed:'Closed requests',all:'All requests'}[tab]}</h2><p>{value.requests.length} {value.requests.length===1?'request':'requests'}{value.pages>1?' on this page':''}</p></div><div className="patient-sync"><span role="status">{updated?`Updated ${updated.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}`:''}</span><button type="button" disabled={loading} onClick={()=>setRefresh(n=>n+1)}>Refresh</button></div></div>
                   {!value.requests.length && (
                     <div className="dashboard-empty">
                       <span className="dashboard-empty-icon" aria-hidden="true">
@@ -513,11 +526,7 @@ export default function UserDashboard({ account, onForgotten }) {
                       </a>
                     </div>
                   )}
-                  <div className="dashboard-request-list">
-                    {value.requests.map((item) => (
-                      <RequestCard key={item.id} item={item} onChanged={() => setRefresh((n) => n + 1)} />
-                    ))}
-                  </div>
+                  {!!value.requests.length&&<RequestTable key={`${tab}:${value.page}`} requests={value.requests} onChanged={()=>setRefresh(n=>n+1)}/>}
                   {value.pages > 1 && (
                     <div className="dashboard-pagination">
                       <button
@@ -539,6 +548,7 @@ export default function UserDashboard({ account, onForgotten }) {
                       </button>
                     </div>
                   )}
+                  </div>
                   <p className="dashboard-refresh-note">
                     The facility confirms your time when it calls.
                   </p>

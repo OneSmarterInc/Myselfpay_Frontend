@@ -1,0 +1,51 @@
+/* Patient inbox follows the center workspace table and control rhythm. */
+.user-dashboard.patient-inbox .dashboard-column{max-width:none}
+.dashboard-shell .patient-inbox .dashboard-content{background:#f5f6fb;padding:32px}
+.patient-inbox .dashboard-welcome{display:none}
+.patient-request-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.user-dashboard .patient-request-tabs button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:9px 15px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#172b42;font-size:14px;font-weight:500}
+.patient-request-tabs button strong{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 5px;border-radius:5px;background:#f0f2f5;font-size:13px;font-variant-numeric:tabular-nums}
+.user-dashboard .patient-request-tabs button[aria-pressed=true]{background:#202629;border-color:#202629;color:#fff}
+.patient-request-tabs button[aria-pressed=true] strong{background:#ffffff26}
+.patient-request-panel{background:#fff;border:1px solid #e1e6ee;border-radius:12px;overflow:hidden}
+.patient-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px 14px}
+.patient-panel-heading h2{font-size:20px;line-height:1.3;margin:0 0 4px;color:#172b42}
+.patient-panel-heading p{font-size:13px;color:#52627a;margin:0}
+.patient-sync{display:flex;align-items:center;gap:12px;color:#52627a;font-size:12px}
+.user-dashboard .patient-sync button{min-height:40px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;padding:0 12px;font-size:13px}
+.patient-request-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 24px 20px}
+.user-dashboard label.patient-request-search{display:flex;flex-direction:row;align-items:center;gap:10px;width:100%;max-width:440px;margin:0;min-height:44px;padding:0 12px;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:8px;background:#fff}
+.patient-request-search svg{flex:0 0 18px;width:18px;height:18px;color:#64748b}
+.user-dashboard .patient-request-search input{flex:1;min-width:0;width:100%;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;font-size:14px;outline:none;color:#172b42}
+.patient-request-search input::placeholder{color:#52627a;opacity:1}
+.patient-request-search:focus-within{outline:2px solid #b51b2b;outline-offset:2px}
+.patient-request-sort{margin:0}
+.user-dashboard .patient-request-sort select{min-height:44px;margin:0;border:1px solid #cbd5e1;border-radius:8px;background:#fff;padding:0 34px 0 12px;font-size:14px}
+.patient-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.user-dashboard .patient-request-table{width:100%;table-layout:fixed;border-collapse:collapse;margin:0;border:0;background:#fff}
+.patient-request-table th:nth-child(1){width:25%}.patient-request-table th:nth-child(2){width:25%}.patient-request-table th:nth-child(3){width:14%}.patient-request-table th:nth-child(4){width:21%}.patient-request-table th:nth-child(5){width:15%}
+.user-dashboard .patient-request-table th{background:#f7f9fc;padding:12px 20px;border-top:1px solid #e9ecf0;border-bottom:1px solid #e9ecf0;font-size:11px;text-transform:uppercase;letter-spacing:.045em;color:#52627a;text-align:left;font-weight:600}
+.user-dashboard .patient-request-table td{padding:22px 20px;border-bottom:1px solid #edf0f3;vertical-align:middle;text-align:left;font-size:13px;line-height:1.5;overflow-wrap:anywhere;color:#172b42}
+.patient-request-table tr:last-child td{border-bottom:0}
+.patient-facility-name{display:block;font-size:15px;font-weight:650;margin-bottom:5px}
+.patient-reference,.patient-cell-note{display:block;color:#52627a;font-size:12px;margin-top:4px;font-variant-numeric:tabular-nums}
+.patient-exam{display:flex;gap:9px;align-items:flex-start}.patient-exam>svg{flex:none;margin-top:2px;color:#64748b}
+.patient-exam strong{display:block;font-size:14px;margin-bottom:4px}.patient-exam span{display:block;color:#52627a;margin-top:3px}
+.patient-request-table .request-status{white-space:normal;line-height:1.5;font-size:12px;padding:6px 9px;border-radius:6px;display:inline-flex;align-items:flex-start;gap:6px}
+.patient-request-table .status-dot{flex:none;margin-top:6px}
+.user-dashboard .patient-request-action button{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;padding:8px 10px;border:1px solid #b9c4d1;border-radius:8px;background:#fff;color:#172b42;font-size:13px;line-height:1.4}
+.patient-request-action button:hover,.patient-sync button:hover{background:#f7f9fc}
+.user-dashboard .patient-details-row>td{padding:16px 20px;background:#f7f9fc}
+.patient-details-row .dashboard-request{margin:0;border:1px solid #e1e6ee;box-shadow:none}
+.patient-table-empty{padding:28px 24px;color:#52627a;font-size:14px}
+.patient-inbox .dashboard-pagination{padding:16px 24px;margin:0;border-top:1px solid #edf0f3}
+.patient-inbox .dashboard-refresh-note{font-size:12px;color:#52627a;margin:12px 0 0}
+@media(max-width:1100px) and (min-width:701px){.user-dashboard .patient-request-table td,.user-dashboard .patient-request-table th{padding:16px 12px}.patient-request-table th:nth-child(1){width:24%}.patient-request-table th:nth-child(2){width:24%}.patient-request-table th:nth-child(3){width:14%}.patient-request-table th:nth-child(4){width:21%}.patient-request-table th:nth-child(5){width:17%}}
+@media(max-width:700px){
+ .dashboard-shell .patient-inbox .dashboard-content{padding:20px 16px}
+ .patient-request-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.user-dashboard .patient-request-tabs button{justify-content:space-between;padding:9px 12px;font-size:13px;white-space:nowrap}
+ .patient-panel-heading{padding:18px 16px 14px;align-items:flex-start}.patient-sync{flex-direction:column;align-items:flex-end;gap:4px}.patient-sync>span{font-size:11px}
+ .patient-request-toolbar{padding:0 16px 16px;flex-direction:column;align-items:stretch;gap:10px}.user-dashboard label.patient-request-search{max-width:none}.patient-request-sort select{width:100%}
+ .patient-request-table thead{display:none}.patient-request-table,.patient-request-table tbody{display:block;width:100%}.patient-request-table tr{display:grid;grid-template-columns:minmax(0,1fr);padding:18px 16px;gap:16px;border-top:1px solid #edf0f3}
+ .user-dashboard .patient-request-table td{display:block;width:auto;padding:0;border:0}.patient-request-table td[data-label=Sent]::before{content:'Sent ';color:#52627a}.patient-request-table .patient-request-action{width:100%}.patient-request-table .patient-details-row{padding:0}.user-dashboard .patient-details-row>td{padding:12px;min-width:0}.patient-details-row .dashboard-request{padding:16px}
+}
