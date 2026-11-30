@@ -1,12 +1,11 @@
 import Icon from "./Icon.jsx";
-import MarketSummary from "./MarketSummary.jsx";
 import { activityLabel } from "./activity.js";
 
 import { useState } from "react";
 
 import { useResource } from "./useResource.js";
 
-import { Alert, Pagination, dateTime } from "./components.jsx";
+import { Alert, dateTime } from "./components.jsx";
 
 
 
@@ -14,7 +13,6 @@ export default function Dashboard({ center, navigate }) {
 
   const [refresh, setRefresh] = useState(0);
 
-  const [sourcePage, setSourcePage] = useState(1);
   const admin = !center;
 
   const staff = center?.role === "staff";
@@ -25,7 +23,6 @@ export default function Dashboard({ center, navigate }) {
   const activity = useResource(admin ? "/admin/audit?page=1" : `/centers/${center.id}/audit?page=1`, refresh);
 
   const data = summary.data;
-  const currentSourcePage = Math.min(sourcePage, Math.max(1, Math.ceil((data?.request_sources?.length || 0) / 5)));
 
   const shortcuts = admin ? [] : staff ? [
 
@@ -125,15 +122,6 @@ export default function Dashboard({ center, navigate }) {
 
         <div>{shortcuts.map(([path, title, description]) => <button key={path} onClick={() => navigate(path)}><span><strong>{title}</strong><small>{description}</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button>)}</div>
 
-      </section>}
-      {owner && <MarketSummary center={center} refresh={refresh} />}
-      {owner && data && <section className="panel dashboard-activity">
-        <div className="dashboard-section-heading"><h2>Request sources</h2><span className="muted">All-time requests</span></div>
-        {data.request_sources?.length ? <ul className="dashboard-list source-breakdown">{data.request_sources.slice((currentSourcePage - 1) * 5, currentSourcePage * 5).map(row => <li key={row.source}>
-          <span>{({myselfpay: "MySelfPay", cash_rescue: "Self-pay links", qr_referral: "QR referrals"})[row.source] || row.source.replaceAll("_", " ")}</span>
-          <strong>{row.count.toLocaleString()} <span className="muted">({data.total ? Math.round(row.count / data.total * 100) : 0}%)</span></strong>
-        </li>)}</ul> : <p className="muted">No requests yet.</p>}
-        {data.request_sources?.length > 5 && <Pagination count={data.request_sources.length} page={currentSourcePage} size={5} onPage={setSourcePage} />}
       </section>}
       <section className="panel dashboard-activity">
 
