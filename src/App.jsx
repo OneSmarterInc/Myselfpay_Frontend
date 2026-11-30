@@ -1520,7 +1520,7 @@ export default function App() {
       {!nativeApp && !isMember && <footer className="site-footer">
         <span className="footer-brand">
           <img src="/logo.png" alt="" width="28" height="28" />
-          MySelfPay by One Smarter, Inc. Â· Dayton, Ohio
+          MySelfPay by One Smarter, Inc. Dayton, Ohio
         </span>
         <span className="footer-links">
           <button id="faqLinkFooter" type="button" className="link-button">FAQ</button>
