@@ -1679,3 +1679,10 @@
 .cw-email-actions{display:flex;flex-wrap:wrap;gap:8px}
 .cw-email-note{font-size:13px;line-height:1.5;color:#526782}
 .cw-center-emails{width:100%;min-width:0}
+
+.cw-email-control{position:relative;display:inline-flex;align-items:center}
+.cw-center-emails .cw-email-icon{display:inline-flex;align-items:center;justify-content:center;min-width:44px;width:44px;min-height:44px;height:44px;padding:0;border-radius:8px}
+.cw-email-icon .action-icon{width:19px;height:19px;flex:none}
+.cw-email-tooltip{position:absolute;right:0;top:calc(100% + 8px);z-index:20;width:max-content;max-width:min(240px,72vw);padding:9px 12px;background:#202429;color:#fff;border-radius:7px;font-size:13px;font-weight:400;line-height:1.5;white-space:normal;visibility:hidden;opacity:0;pointer-events:none}
+.cw-email-control:hover .cw-email-tooltip,.cw-email-control:focus-within .cw-email-tooltip{visibility:visible;opacity:1}
+.cw-center-emails>.cw-email-control .cw-email-tooltip{left:0;right:auto}
