@@ -15,18 +15,13 @@ export const memberGroups = [
     items: [],
   },
   { key: "profile", label: "My profile", items: [] },
-  {
-    key: "help",
-    label: "Help",
-    items: [
-      ["faq", "FAQ"],
-      ["about", "About"],
-      ["contact", "Contact"],
-    ],
-  },
+  { key: "faq", label: "FAQ", items: [] },
+  { key: "about", label: "About", items: [] },
+  { key: "contact", label: "Contact", items: [] },
 ];
 
 export function currentKey(view, tab) {
+  if (["account-faq", "account-about", "account-contact"].includes(view)) return view.slice(8);
   if (view === "dashboard") return tab === "profile" ? "profile" : "requests:all";
   if (view === "agent") return "agent";
   if (view === "search" || view.startsWith("facility/") || view.startsWith("request")) return "search";

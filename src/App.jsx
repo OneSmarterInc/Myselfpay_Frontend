@@ -21,6 +21,7 @@ import NativeInfoPage, {isNativeInfo} from "./NativeInfoPage.jsx";
 import NativeLoading from "./NativeLoading.jsx";
 import useNativeKeyboard from './useNativeKeyboard.js';
 import UserDashboard from "./UserDashboard.jsx";
+import AccountInfoPage from "./AccountInfoPage.jsx";
 import CenterPortal, { CenterFaq } from "./CenterPortal.jsx";
 import {
   filterDirectory,
@@ -572,9 +573,7 @@ export default function App() {
     }
     if (key === "directory") return document.getElementById("directory")?.click();
     if (key === "compare") return document.getElementById("compare")?.click() || setDialog({ type: "compare" });
-    if (key === "faq") return document.getElementById("faqLink")?.click();
-    if (key === "about") return void (location.href = "/about");
-    if (key === "contact") return void (location.href = "/contact");
+    if (["faq", "about", "contact"].includes(key)) return navigate(`account-${key}`);
     if (key === "signout") return void logout();
   }
   useEffect(() => {
@@ -1509,7 +1508,7 @@ export default function App() {
       {memberFrame && <MemberSidebar initials={memberLabel(account).initial} name={String(account.name || "").trim().split(/\s+/)[0] || memberLabel(account).text} detail={account.phone ? formatPhone(account.phone) + " Â· Verified" : "Personal account"} current={currentKey(view, dashTab)} onGo={sidebarGo} open={sideOpen} onClose={()=>setSideOpen(false)}/>}
       <main className={"shell" + (view === "center" ? " center-shell" : view === "dashboard" && account && account.tenant !== "guest" ? " dashboard-shell" : view === "search" && state.searched ? " results-shell" : "")} id="app">
         {account?.setup_required && view !== "login" && view !== "signup" && <p className="panel" role="status">Complete your account setup to request a time. <a href="#login">Verify your mobile number</a></p>}
-        {view === "reset-password" ? <PasswordReset onReset={clear}/> : (view === "login" || view === "signup") ? <MobileAccount key={view} signup={view === "signup"} facility={pendingBooking?.entry?.name} account={account} onDone={async member=>{setAccount(member);navigate("search");setToast("You are signed in.");if(member.zip_code && !pendingBooking) await search({...initialState(),location:member.zip_code,sort:"distance"});}}/> : nativeApp && isNativeInfo(view) ? <NativeInfoPage route={view} onBack={()=>navigate(account ? "search" : "home")}/> : view === "center-legacy" ? <CenterPortal onLogin={()=>navigate("center-pro/sign-in")}/> : nativeApp && view === "home" ? <NativeWelcome onCenterLogin={()=>navigate("center-pro/sign-in")} onStart={openNativeSearch} busy={busy||boot} member={account&&account.tenant!=="guest"}/> : view === "dashboard" ? <UserDashboard key={account?.id || "guest"} account={account} onForgotten={()=>{clear();navigate("home");setToast("Your account and requests are deleted.");}} /> : linkedBooking ? (
+        {view === "reset-password" ? <PasswordReset onReset={clear}/> : (view === "login" || view === "signup") ? <MobileAccount key={view} signup={view === "signup"} facility={pendingBooking?.entry?.name} account={account} onDone={async member=>{setAccount(member);navigate("search");setToast("You are signed in.");if(member.zip_code && !pendingBooking) await search({...initialState(),location:member.zip_code,sort:"distance"});}}/> : ["account-faq", "account-about", "account-contact"].includes(view) ? <AccountInfoPage page={view.slice(8)}/> : nativeApp && isNativeInfo(view) ? <NativeInfoPage route={view} onBack={()=>navigate(account ? "search" : "home")}/> : view === "center-legacy" ? <CenterPortal onLogin={()=>navigate("center-pro/sign-in")}/> : nativeApp && view === "home" ? <NativeWelcome onCenterLogin={()=>navigate("center-pro/sign-in")} onStart={openNativeSearch} busy={busy||boot} member={account&&account.tenant!=="guest"}/> : view === "dashboard" ? <UserDashboard key={account?.id || "guest"} account={account} onForgotten={()=>{clear();navigate("home");setToast("Your account and requests are deleted.");}} /> : linkedBooking ? (
           <OriginalBookingLink route={view} ui={ui} />
         ) : (
           <OriginalHTML html={markup} onInput={input} replace={replace} />
