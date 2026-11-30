@@ -2,7 +2,6 @@ import { useState } from "react";
 
 export const memberGroups = [
   { key: "search", label: "Search", items: [] },
-  { key: "directory", label: "Browse all facilities", items: [] },
   {
     key: "requests:all",
     label: "My requests",
