@@ -6,7 +6,7 @@ import Icon from './Icon.jsx';
 
 function EmailAction({label,tooltip,icon,...props}) {
  const id=useId();
- return <span className="cw-email-control"><button type="button" className="cw-email-icon" aria-label={label} aria-describedby={id} {...props}><Icon name={icon}/></button><span id={id} className="cw-email-tooltip" role="tooltip">{tooltip||label}</span></span>;
+ return <span className="cw-email-control"><button type="button" className={`cw-email-icon cw-email-${icon}`} aria-label={label} aria-describedby={id} {...props}><Icon name={icon}/></button><span id={id} className="cw-email-tooltip" role="tooltip">{tooltip||label}</span></span>;
 }
 
 export default function CenterEmails({centerId,onSaved}) {
@@ -45,6 +45,5 @@ export default function CenterEmails({centerId,onSaved}) {
    <div className="actions"><button type="button" className="primary" disabled={busy} onClick={removeEmail}>{busy?'Deleting…':'Delete email'}</button><button type="button" autoFocus disabled={busy} onClick={()=>{setDeleting(null);setError('')}}>Cancel</button></div>
   </dialog>
   {error&&!deleting&&<p className="center-error" role="alert">{error}</p>}{message&&<p role="status">{message}</p>}
-  <p className="cw-email-note">Only the active default email is used for center owner login and appointment requests. Assigned staff keep their access.</p>
  </div></dd></>;
 }
