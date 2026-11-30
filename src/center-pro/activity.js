@@ -28,7 +28,7 @@ export function activityLabel(action) {
   return label.charAt(0).toUpperCase() + label.slice(1);
 }
 export function activityCategory(action) {
-  return ({appointment: "Appointments", schedule: "Scheduling", patient: "Patient links", estimate: "Estimates", access: "Access", offer: "Pricing", outreach: "Outreach", profile: "Center profile", price: "Pricing", contact: "Contact details"})[action.split(".")[0]] || "Activity";
+  return ({appointment: "Appointments", schedule: "Scheduling", patient: "Patient links", estimate: "Estimates", access: "Access", offer: "Pricing", outreach: "Outreach", profile: "Center profile", price: "Pricing", contact: "Contact details", center: "Center profile"})[action.split(".")[0]] || "Activity";
 }
 
 export function activityDetails(event) {
@@ -37,7 +37,7 @@ export function activityDetails(event) {
   if(event.action.startsWith('price.')) return [`${field}: ${new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(Number(event.new_value)/100)}`];
   const lines=[];
   if(event.old_value) lines.push(`Previous ${field.toLowerCase()}: ${event.old_value}`);
-  const applied=event.action.endsWith('.approved')||event.action==='contact.updated';
+  const applied=event.action.endsWith('.approved')||event.action==='contact.updated'||event.action.startsWith('access.')||event.action.startsWith('center.email.');
   if(event.new_value) lines.push(`${applied?'Updated':'Requested'} ${field.toLowerCase()}: ${event.new_value}`);
   return lines;
 }

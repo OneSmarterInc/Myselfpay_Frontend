@@ -1631,3 +1631,8 @@
 .center-pro-root .staff-remove-dialog h2{margin:0 0 12px;font-size:22px}
 .center-pro-root .staff-remove-dialog p{overflow-wrap:anywhere}
 .center-pro-root .staff-remove-dialog .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+
+.center-pro-root .audit-filters{display:flex;align-items:flex-end;flex-wrap:wrap;gap:16px}
+.center-pro-root .audit-filters label{flex:1 1 170px}
+.center-pro-root .audit-filters .actions{display:flex;gap:8px;flex-wrap:wrap;margin:0}
+.center-pro-root .audit-panel td{overflow-wrap:anywhere}

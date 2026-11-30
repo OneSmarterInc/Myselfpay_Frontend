@@ -1,3 +1,4 @@
+import Audit from './Audit.jsx';
 import ManageStaff from './ManageStaff.jsx';
 import PreviousScans from "./PreviousScans.jsx";
 import NearbyCompanies from "./NearbyCompanies.jsx";
@@ -356,68 +357,6 @@ export default function App() {
 function Overview({ center, navigate }) {
   return <Dashboard center={center} navigate={navigate} />;
 }
-function Audit({ center }) {
-  const [page, setPage] = useState(1);
-  const [refresh, setRefresh] = useState(0);
-  const { data, error, loading } = useResource(
-    `/centers/${center.id}/audit?page=${page}`, refresh,
-  );
-  return (
-    <>
-      <div className="page-heading audit-heading">
-        <div><h1>Activity log</h1>
-        <p>Center changes, newest first. Times in {center.timezone}.</p></div>
-        <button disabled={loading} onClick={() => setRefresh(n => n + 1)}><Icon name="refresh" /> Refresh activity</button>
-      </div>
-      <section className="panel data-panel audit-panel">
-        {loading ? (
-          <div className="table-state" role="status">Loading activity…</div>
-        ) : error ? (
-          <Alert error>{error}</Alert>
-        ) : data && !data.count ? (
-          <div className="table-state">
-            No activity yet.
-          </div>
-        ) : (
-          data && (
-            <>
-              <table>
-                <thead>
-                  <tr>
-                    <th>Time</th>
-                    <th>Reference</th>
-                    <th>Activity</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {data.results.map((r) => (
-                    <tr key={r.id}>
-                      <td data-label="Time">
-                        {dateTime(r.created_at, center.timezone)}
-                      </td>
-                      <td data-label="Reference"><span className="audit-reference">{r.reference}</span>{r.performed_by && <span className="cell-note">{r.performed_by}</span>}</td>
-                      <td data-label="Activity">
-                        <strong className="audit-event">{activityLabel(r.action)}</strong>
-                        <span className="cell-note">{activityCategory(r.action)}</span>{activityDetails(r).map((line,index)=><span className="audit-change" key={index}>{line}</span>)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <Pagination
-                count={data.count}
-                page={page}
-                size={5}
-                onPage={setPage}
-              />
-            </>
-          )
-        )}
-      </section>
-    </>
-  );
-}
-
 function AdminOverview({ navigate }) {
   return <Dashboard navigate={navigate} />;
 }
