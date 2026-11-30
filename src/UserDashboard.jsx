@@ -239,128 +239,18 @@ function RequestTable({ requests, onChanged }) {
   </>;
 }
 function ProfileEdit({ profile, onSaved }) {
-  const [editing, setEditing] = useState(false),
-    [name, setName] = useState(""),
-    [zip, setZip] = useState(""),
-    [busy, setBusy] = useState(false),
-    [problem, setProblem] = useState(""),
-    [saved, setSaved] = useState(false);
-  function open() {
-    setName(profile.name || "");
-    setZip(profile.zip_code || "");
-    setProblem("");
-    setSaved(false);
-    setEditing(true);
-  }
-  async function save(event) {
-    event.preventDefault();
-    setBusy(true);
-    setProblem("");
-    try {
-      const done = await api("/account/profile", { name, zip_code: zip.trim() });
-      onSaved(done);
-      setEditing(false);
-      setSaved(true);
-    } catch (error) {
-      setProblem(error.message || "We could not save your changes.");
-    } finally {
-      setBusy(false);
-    }
-  }
-  if (!editing)
-    return (
-      <div className="profile-edit-row">
-        <button type="button" className="flow-outline" onClick={open}>
-          Edit name and ZIP
-        </button>
-        {saved && <span role="status">Saved.</span>}
-      </div>
-    );
-  return (
-    <form className="profile-edit-form" onSubmit={save} noValidate>
-      <label htmlFor="profileName">Name</label>
-      <input id="profileName" value={name} maxLength={100} autoComplete="name" onChange={(e) => setName(e.target.value)} />
-      <label htmlFor="profileZip">Home ZIP (so results start near you)</label>
-      <input id="profileZip" value={zip} inputMode="numeric" maxLength={5} autoComplete="postal-code" onChange={(e) => setZip(e.target.value.replace(/\D/g, ""))} />
-      {problem && <p role="alert" className="profile-edit-error">{problem}</p>}
-      <div className="profile-edit-actions">
-        <button type="submit" className="flow-dark" disabled={busy}>{busy ? "Saving…" : "Save"}</button>
-        <button type="button" className="flow-outline" disabled={busy} onClick={() => setEditing(false)}>Cancel</button>
-      </div>
-    </form>
-  );
+  const [editing,setEditing]=useState(false),[name,setName]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
+  async function save(event){event.preventDefault();setBusy(true);setError('');try{const done=await api('/account/profile',{name:name.trim()});onSaved(done);setEditing(false)}catch(error){setError(error.message)}finally{setBusy(false)}}
+  return <section className="profile-setting"><div><h3>Name</h3><p>{profile.name||'Not provided'}</p></div>{!editing?<button type="button" className="flow-outline" onClick={()=>{setName(profile.name||'');setError('');setEditing(true)}}>Change name</button>:<form className="profile-setting-form" onSubmit={save}><label htmlFor="accountName">New name</label><input id="accountName" value={name} required maxLength={100} autoComplete="name" onChange={e=>setName(e.target.value)} disabled={busy}/>{error&&<p role="alert" className="flow-error">{error}</p>}<div className="profile-setting-actions"><button type="submit" className="flow-dark" disabled={busy||!name.trim()}>{busy?'Saving…':'Save name'}</button><button type="button" className="flow-outline" disabled={busy} onClick={()=>setEditing(false)}>Cancel</button></div></form>}</section>;
 }
-
-function ForgetMe({ onForgotten }) {
-  const [step, setStep] = useState("idle"),
-    [challenge, setChallenge] = useState(""),
-    [code, setCode] = useState(""),
-    [busy, setBusy] = useState(false),
-    [problem, setProblem] = useState("");
-  async function send() {
-    setBusy(true);
-    setProblem("");
-    try {
-      const sent = await api("/account/forget", {});
-      setChallenge(sent.verification_id);
-      setStep("code");
-    } catch (e) {
-      setProblem(e.message || "We could not text a code. Please try again.");
-    } finally {
-      setBusy(false);
-    }
-  }
-  async function confirm(event) {
-    event.preventDefault();
-    setBusy(true);
-    setProblem("");
-    try {
-      await api("/account/forget", { verification_id: challenge, code: code.trim() });
-      onForgotten();
-    } catch (e) {
-      setProblem(e.message || "That code did not work. Please try again.");
-      setBusy(false);
-    }
-  }
-  return (
-    <section className="forget-me" aria-labelledby="forgetTitle">
-      <h3 id="forgetTitle">Forget me</h3>
-      <p>
-        Delete your account and every request now. We tell facilities about any open request.
-        This cannot be undone.
-      </p>
-      {step === "idle" && (
-        <button type="button" className="flow-outline" disabled={busy} onClick={() => setStep("ask")}>
-          Forget me
-        </button>
-      )}
-      {step === "ask" && (
-        <div className="request-cancel-actions">
-          <button type="button" className="flow-dark" disabled={busy} onClick={send}>
-            Text me a code
-          </button>
-          <button type="button" className="flow-outline" disabled={busy} onClick={() => setStep("idle")}>
-            Keep my account
-          </button>
-        </div>
-      )}
-      {step === "code" && (
-        <form onSubmit={confirm} className="forget-code">
-          <label htmlFor="forgetCode">6-digit code we texted you</label>
-          <input id="forgetCode" inputMode="numeric" autoComplete="one-time-code" value={code} onChange={(e) => setCode(e.target.value)} />
-          <div className="request-cancel-actions">
-            <button type="submit" className="flow-dark" disabled={busy || code.trim().length < 4}>
-              Delete my account
-            </button>
-            <button type="button" className="flow-outline" disabled={busy} onClick={() => setStep("idle")}>
-              Keep my account
-            </button>
-          </div>
-        </form>
-      )}
-      {problem && <p role="alert" className="flow-error">{problem}</p>}
-    </section>
-  );
+function ProfileMobile({ profile, onSaved }) {
+  const [step,setStep]=useState('idle'),[phone,setPhone]=useState(''),[ident,setIdent]=useState(''),[code,setCode]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
+  async function send(event){event.preventDefault();setBusy(true);setError('');try{const sent=await api('/account/mobile/code',{phone:phone.trim()});setIdent(sent.verification_id);setCode('');setStep('code')}catch(error){setError(error.message)}finally{setBusy(false)}}
+  async function verify(event){event.preventDefault();setBusy(true);setError('');try{const done=await api('/account/mobile/verify',{phone:phone.trim(),verification_id:ident,code});onSaved(done.member);setStep('idle');setCode('');setIdent('')}catch(error){setError(error.message)}finally{setBusy(false)}}
+  return <section className="profile-setting"><div><h3>Mobile number</h3><p>{profile.phone?formatPhone(profile.phone):'Not provided'}</p></div>{step==='idle'?<button type="button" className="flow-outline" onClick={()=>{setPhone('');setError('');setStep('phone')}}>Change mobile number</button>:<form className="profile-setting-form" onSubmit={step==='code'?verify:send}>
+    {step==='phone'?<><label htmlFor="newAccountPhone">New mobile number</label><input id="newAccountPhone" type="tel" autoComplete="tel" placeholder="+1 555 123 4567" value={phone} maxLength={30} required disabled={busy} onChange={e=>setPhone(e.target.value)}/><p className="profile-setting-note">Include the country code. We’ll text a verification code to this number.</p></>:<><p className="profile-setting-note">Enter the code sent to {phone}. Your current number stays active until verification succeeds.</p><label htmlFor="accountPhoneCode">6-digit code</label><input id="accountPhoneCode" inputMode="numeric" autoComplete="one-time-code" maxLength={6} pattern="[0-9]{6}" required value={code} disabled={busy} onChange={e=>setCode(e.target.value.replace(/\D/g,''))}/></>}
+    {error&&<p role="alert" className="flow-error">{error}</p>}<div className="profile-setting-actions"><button type="submit" className="flow-dark" disabled={busy||(step==='code'?code.length!==6:!phone.trim())}>{busy?'Please wait…':step==='code'?'Verify and replace number':'Send code'}</button>{step==='code'&&<button type="button" className="flow-outline" disabled={busy} onClick={()=>{setStep('phone');setCode('');setError('')}}>Change number</button>}<button type="button" className="flow-outline" disabled={busy} onClick={()=>{setStep('idle');setCode('');setError('')}}>Cancel</button></div>
+  </form>}</section>;
 }
 function takeRequestedTab() {
   try {
@@ -371,7 +261,7 @@ function takeRequestedTab() {
     return "all";
   }
 }
-export default function UserDashboard({ account, onForgotten }) {
+export default function UserDashboard({ account, onAccountChanged }) {
   const [tab, setTab] = useState(() => takeRequestedTab()),
     [page, setPage] = useState(1),
     [value, setValue] = useState(null),
@@ -468,34 +358,11 @@ export default function UserDashboard({ account, onForgotten }) {
             <>
               {tab === "profile" ? (
                 <section className="dashboard-profile">
+                  <ProfileEdit profile={value.profile} onSaved={done=>{setValue(old=>({...old,profile:{...old.profile,...done}}));onAccountChanged?.(done)}}/>
+                  <ProfileMobile profile={value.profile} onSaved={done=>{setValue(old=>({...old,profile:{...old.profile,...done}}));onAccountChanged?.(done)}}/>
                   <dl>
-                    {[
-                      ...(value.profile.name
-                        ? [["Name", value.profile.name]]
-                        : []),
-                      ["Mobile number", value.profile.phone ? formatPhone(value.profile.phone) : "Not provided"],
-                      ["Home ZIP (so results start near you)", value.profile.zip_code || "Not provided"],
-                      ["Texts", "Request texts: On. Reply STOP to turn them off."],
-                      [
-                        "Joined",
-                        new Date(
-                          value.profile.created * 1000,
-                        ).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
-                      ],
-                    ].map(([label, text]) => (
-                      <div key={label}>
-                        <dt>{label}</dt>
-                        <dd>{text}</dd>
-                      </div>
-                    ))}
+                    {[["Texts","Request texts: On. Reply STOP to turn them off."],["Joined",new Date(value.profile.created*1000).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})]].map(([label,text])=><div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}
                   </dl>
-                  <ProfileEdit
-                    profile={value.profile}
-                    onSaved={(done) =>
-                      setValue((old) => ({ ...old, profile: { ...old.profile, ...done } }))
-                    }
-                  />
-                  <ForgetMe onForgotten={onForgotten} />
                 </section>
               ) : (
                 <section className="dashboard-requests">
