@@ -1032,7 +1032,7 @@ export default function App() {
     }
     if (target.dataset.chr) {
       event.preventDefault();
-      const offer = allOffers.find(item => item.id === target.dataset.chr);
+      const offer = ui.cardOffer(target.dataset.chr) || allOffers.find(item => item.id === target.dataset.chr);
       if (offer) setDialog({type:"chr-index",offer:programCHRContext(offer,spatialSnapshot ? {state:spatialSnapshot.state} : state.resolvedLocation)});
       return;
     }
