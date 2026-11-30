@@ -21,6 +21,8 @@ export default function CHRIndex(props){
 }
 function OhioCHRIndex({offer,comparisonAPI=api,comparisonPath="/chr-index",delaware=false}){
   const zip=initialZip(offer.entry);
+  const savedLocations=offer.entry.locations||[];
+  const stateOnly=!delaware&&savedLocations.length===1&&savedLocations[0].precision==='state'&&/^(OH|Ohio)$/i.test(savedLocations[0].state||'');
   const {ohio,city,latitude,longitude}=delaware?{ohio:true,...delawareLocation(offer)}:chrLocation(offer);
   const mri=listed(offer,'MRI')||'0';
   const ct=listed(offer,'CT')||'0';
@@ -34,14 +36,14 @@ function OhioCHRIndex({offer,comparisonAPI=api,comparisonPath="/chr-index",delaw
   useEffect(()=>{const media=matchMedia('(max-width:600px)');const change=()=>setPhone(media.matches);media.addEventListener('change',change);return()=>{media.removeEventListener('change',change);sequence.current++;};},[]);
   useEffect(()=>{
     if(!ohio)return;
-    if(!validZip(zip)&&!(ohio&&!zip)){setError('This center has no saved five-digit ZIP code. Hospital comparison is unavailable.');return;}
+    if(!stateOnly&&!validZip(zip)&&!(ohio&&!zip)){setError('This center has no saved five-digit ZIP code. Hospital comparison is unavailable.');return;}
     const request=++sequence.current;setBusy(true);setError('');
-    const params=new URLSearchParams({zip,mri,ct,threshold:String(referencePrice),view:"filtered"});
+    const params=new URLSearchParams({zip:stateOnly?"":zip,mri,ct,threshold:String(referencePrice),view:"filtered"});
     if(delaware)params.set('state','DE');
-    if(ohio){params.set('state',delaware?'DE':'OH');params.set('city',city);if(latitude!==undefined&&longitude!==undefined){params.set('latitude',latitude);params.set('longitude',longitude);}}
+    if(ohio){params.set('state',delaware?'DE':'OH');if(stateOnly){params.set('scope','state')}else{params.set('city',city);if(latitude!==undefined&&longitude!==undefined){params.set('latitude',latitude);params.set('longitude',longitude);}}}
     comparisonAPI(comparisonPath+'?'+params).then(data=>{if(request!==sequence.current)return;setResult(data);setExpanded(false);}).catch(error=>{if(request===sequence.current)setError(error.message);}).finally(()=>{if(request===sequence.current)setBusy(false);});
     return()=>{sequence.current++;};
-  },[zip,mri,ct,referencePrice,ohio,city,latitude,longitude,comparisonAPI,comparisonPath,delaware]);
+  },[zip,mri,ct,referencePrice,ohio,city,latitude,longitude,comparisonAPI,comparisonPath,delaware,stateOnly]);
   const rows=ohioHospitalRows(result?.hospitals||[]);
   const threshold=Math.max(...Object.values(result?.thresholds||{}).filter(value=>Number.isFinite(value)&&value>0),referencePrice);
   const ranges=californiaRanges(rows.map(row=>{const p=row.prices.Combined;return {cash_min:p.self_pay_min,cash_max:p.self_pay_max,gross_min:p.gross_min,gross_max:p.gross_charge,insured_min:p.insured_min,insured_max:p.insured_max}}));
@@ -49,7 +51,7 @@ function OhioCHRIndex({offer,comparisonAPI=api,comparisonPath="/chr-index",delaw
   if(!ohio)return <section className="chr-screen"><section className="hospital-comparison" aria-labelledby="dialogTitle"><h2 id="dialogTitle">CHR index</h2><p role="status">Data for this state is not available at this moment.</p></section></section>;
   return <section className="chr-screen">
     <section className="hospital-comparison" aria-labelledby="dialogTitle">
-      <div className="hc-heading"><div><h2 id="dialogTitle">Hospitals in Ohio publish</h2><p>{result?ohioHospitalSummary(rows):'Loading Ohio hospital prices.'}</p></div></div>
+      <div className="hc-heading"><div><h2 id="dialogTitle">Hospitals in Ohio publish</h2><p>{result?ohioHospitalSummary(rows):error?'Ohio hospital prices could not be loaded.':'Loading Ohio hospital prices.'}</p></div></div>
       {error&&<p role="alert" className="hc-error">{error}</p>}
       {busy&&<div className="hc-loading" role="status"><span className="hc-spinner" aria-hidden="true"/>Checking hospital prices…</div>}
       {!busy&&result&&<>
