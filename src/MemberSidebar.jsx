@@ -6,9 +6,7 @@ export const memberGroups = [
     label: "Find facilities",
     items: [
       ["search", "Search"],
-      ["agent", "Quick searches"],
       ["directory", "Browse all facilities"],
-      ["compare", "Compare"],
     ],
   },
   {
