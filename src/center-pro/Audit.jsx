@@ -12,7 +12,7 @@ export default function Audit({center}) {
  function apply(event){event.preventDefault();setPage(1);setDates({from,to})}
  function clear(){setFrom('');setTo('');setDates({from:'',to:''});setPage(1)}
  return <>
-  <div className="page-heading audit-heading"><div><h1>Activity log</h1><p>Center changes, newest first. Times and date filters use {center.timezone}.</p></div><button disabled={loading} onClick={()=>setRefresh(n=>n+1)}><Icon name="refresh"/> Refresh activity</button></div>
+  <div className="page-heading audit-heading"><div><h1>Activity log</h1></div><button disabled={loading} onClick={()=>setRefresh(n=>n+1)}><Icon name="refresh"/> Refresh activity</button></div>
   <section className="panel data-panel audit-panel">
    <form className="filters audit-filters" onSubmit={apply}>
     <label>From date<input type="date" value={from} max={to||undefined} onChange={event=>setFrom(event.target.value)}/></label>

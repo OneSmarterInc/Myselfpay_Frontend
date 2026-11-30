@@ -47,7 +47,6 @@ export default function Dashboard({ center, navigate }) {
   ];
 
   if (owner) stats.push(
-    ["Completed scans", data?.completed_scans, "All-time completed scans"],
     ["Upcoming appointments", data?.upcoming, "Confirmed future appointments"],
   );
   return <div className="dashboard">
@@ -56,7 +55,7 @@ export default function Dashboard({ center, navigate }) {
 
       <div><h1>{admin ? "Organization overview" : "Center overview"}</h1>
 
-      <p>{admin ? "Your centers, access, and recent activity at a glance." : owner ? "Center performance and booking activity. All-time totals unless noted." : "Your scheduling workload and latest center activity at a glance."}</p></div>
+      {admin && <p>Your centers, access, and recent activity at a glance.</p>}</div>
 
       <button onClick={() => setRefresh(n => n + 1)} disabled={summary.loading || activity.loading}><Icon name="refresh" /> Refresh overview</button>
 
