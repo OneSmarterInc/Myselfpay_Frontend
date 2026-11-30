@@ -12,14 +12,9 @@ export const memberGroups = [
     ],
   },
   {
-    key: "requests",
+    key: "requests:all",
     label: "My requests",
-    items: [
-      ["requests:all", "All"],
-      ["requests:open", "Open"],
-      ["requests:approved", "Time confirmed"],
-      ["requests:closed", "Closed"],
-    ],
+    items: [],
   },
   { key: "profile", label: "My profile", items: [] },
   {
@@ -34,7 +29,7 @@ export const memberGroups = [
 ];
 
 export function currentKey(view, tab) {
-  if (view === "dashboard") return tab === "profile" ? "profile" : `requests:${tab || "all"}`;
+  if (view === "dashboard") return tab === "profile" ? "profile" : "requests:all";
   if (view === "agent") return "agent";
   if (view === "search" || view.startsWith("facility/") || view.startsWith("request")) return "search";
   return "";
