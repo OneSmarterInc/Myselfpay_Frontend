@@ -38,7 +38,7 @@ function OhioCHRIndex({offer,comparisonAPI=api,comparisonPath="/chr-index",delaw
     const request=++sequence.current;setBusy(true);setError('');
     const params=new URLSearchParams({zip,mri,ct,threshold:String(referencePrice),view:"filtered"});
     if(delaware)params.set('state','DE');
-    if(!zip&&ohio){params.set('state',delaware?'DE':'OH');params.set('city',city);if(latitude!==undefined&&longitude!==undefined){params.set('latitude',latitude);params.set('longitude',longitude);}}
+    if(ohio){params.set('state',delaware?'DE':'OH');params.set('city',city);if(latitude!==undefined&&longitude!==undefined){params.set('latitude',latitude);params.set('longitude',longitude);}}
     comparisonAPI(comparisonPath+'?'+params).then(data=>{if(request!==sequence.current)return;setResult(data);setExpanded(false);}).catch(error=>{if(request===sequence.current)setError(error.message);}).finally(()=>{if(request===sequence.current)setBusy(false);});
     return()=>{sequence.current++;};
   },[zip,mri,ct,referencePrice,ohio,city,latitude,longitude,comparisonAPI,comparisonPath,delaware]);
