@@ -2,19 +2,17 @@ import {useState} from 'react';
 import {useResource} from './useResource.js';
 import {Alert,Pagination,dateTime} from './components.jsx';
 import {activityLabel,activityCategory,activityDetails} from './activity.js';
-import Icon from './Icon.jsx';
 
 const subjectName=row=>row.subject_name==='Staff identity not recorded in this older log'?'Name not recorded':row.subject_name;
 
 export default function Audit({center}) {
- const [page,setPage]=useState(1),[refresh,setRefresh]=useState(0),[size,setSize]=useState(10);
+ const [page,setPage]=useState(1),[size,setSize]=useState(10);
  const [from,setFrom]=useState(''),[to,setTo]=useState(''),[dates,setDates]=useState({from:'',to:''});
  const params=new URLSearchParams({page:String(page),page_size:String(size),...(dates.from?{date_from:dates.from}:{}),...(dates.to?{date_to:dates.to}:{})});
- const {data,error,loading}=useResource(`/centers/${center.id}/audit?${params}`,refresh);
+ const {data,error,loading}=useResource(`/centers/${center.id}/audit?${params}`);
  function apply(event){event.preventDefault();setPage(1);setDates({from,to})}
  function clear(){setFrom('');setTo('');setDates({from:'',to:''});setPage(1)}
  return <>
-  <div className="page-heading audit-heading"><div><h1>Activity log</h1></div><button disabled={loading} onClick={()=>setRefresh(n=>n+1)}><Icon name="refresh"/> Refresh activity</button></div>
   <section className="panel data-panel audit-panel">
    <form className="filters audit-filters" onSubmit={apply}>
     <label>From date<input type="date" value={from} max={to||undefined} onChange={event=>setFrom(event.target.value)}/></label>

@@ -1,6 +1,6 @@
 import {centerStates} from './center-state-options.js';
 import CenterEmails from './center-pro/CenterEmails.jsx';
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { writeCenterSession } from "./account-menu.js";
 import MemberSidebar, { centerGroups } from "./MemberSidebar.jsx";
 import { centerAPI as call } from "./center-api.js";
@@ -272,7 +272,7 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
   const initialExams=[...new Set(['MRI','CT',...OTHER_EXAMS,...mine.map(item=>item.exam),...pending.map(item=>item.exam)])];
   const cell=(exam,contrast)=>{const item=liveFor(exam,contrast)||pending.find(item=>item.exam===exam&&item.contrast===contrast);return item?(item.amount_cents/100).toFixed(2):''};
   const [exams,setExams]=useState(initialExams),[newExam,setNewExam]=useState(''),[examError,setExamError]=useState('');
-  const examOptionsId=useId(),priceTable=useRef(null),addedExam=useRef(null);
+  const priceTable=useRef(null),addedExam=useRef(null);
   useEffect(()=>{if(!addedExam.current)return;const row=[...priceTable.current.querySelectorAll('tbody tr')].find(row=>row.dataset.exam===addedExam.current);row?.querySelector('input')?.focus();addedExam.current=null},[exams]);
   function addExam(){
     const raw=newExam.trim().replace(/\s+/g,' ');
@@ -283,9 +283,6 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
     addedExam.current=value;setExams(previous=>[...previous,value]);setAmounts(previous=>({...previous,...Object.fromEntries(rows.map(([contrast])=>[`${value}:${contrast}`,'']))}));setNewExam('');setExamError('');
   }
   const [amounts, setAmounts] = useState(() => Object.fromEntries(initialExams.flatMap(exam=>rows.map(([contrast])=>[`${exam}:${contrast}`,cell(exam,contrast)])))),
-    [reading, setReading] = useState(
-      mine[0]?.interpretation_included || "unknown",
-    ),
     [consent, setConsent] = useState(false),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
@@ -299,7 +296,7 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
         amount: value.trim(),
         price_type: liveFor(exam, contrast)?.price_type || "fixed",
         contrast,
-        interpretation_included: reading,
+        interpretation_included: liveFor(exam, contrast)?.interpretation_included || pending.find(item=>item.exam===exam&&item.contrast===contrast)?.interpretation_included || "unknown",
       };
     });
   const ready =
@@ -337,7 +334,7 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
   const stored = storedPrices(center);
   return (
     <form className="cw-price-form" onSubmit={submit}>
-      <div className="cw-exam-toolbar"><label>Exam name<input value={newExam} maxLength={80} list={examOptionsId} placeholder="e.g. Mammogram or PET/CT" disabled={busy} onChange={event=>{setNewExam(event.target.value);setExamError('')}} onKeyDown={event=>{if(event.key==='Enter'){event.preventDefault();addExam()}}}/><datalist id={examOptionsId}>{['Mammogram','DEXA','PET/CT','PET scan','Bone density','Fluoroscopy'].map(exam=><option key={exam} value={exam}/>)}</datalist></label><button type="button" disabled={busy||!newExam.trim()||exams.length>=20} onClick={addExam}>+ Add exam</button></div>
+      <div className="cw-exam-toolbar"><label>Exam name<input value={newExam} maxLength={80} placeholder="Enter exam name" disabled={busy} onChange={event=>{setNewExam(event.target.value);setExamError('')}} onKeyDown={event=>{if(event.key==='Enter'){event.preventDefault();addExam()}}}/></label><button type="button" disabled={busy||!newExam.trim()||exams.length>=20} onClick={addExam}>+ Add exam</button></div>
       {examError&&<p className="center-error" role="alert">{examError}</p>}
       <div className="cw-price-grid">
         <table className="cw-price-table" ref={priceTable}>
@@ -380,18 +377,6 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
           Enter prices in the applicable columns. Leave unused boxes blank.
         </p>
       </div>
-      <label className="cw-price-reading">
-        Radiologist reading, for all prices above
-        <select
-          value={reading}
-          disabled={busy}
-          onChange={(e) => setReading(e.target.value)}
-        >
-          <option value="unknown">Not specified</option>
-          <option value="yes">Included in the price</option>
-          <option value="no">Billed separately</option>
-        </select>
-      </label>
       <label className="cw-price-consent">
         <input
           type="checkbox"

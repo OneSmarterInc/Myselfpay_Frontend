@@ -51,7 +51,7 @@ export default function Dashboard({ center, navigate }) {
   );
   return <div className="dashboard">
 
-    <div className="page-heading dashboard-heading">
+    {admin && <div className="page-heading dashboard-heading">
 
       <div><h1>{admin ? "Organization overview" : "Center overview"}</h1>
 
@@ -59,7 +59,7 @@ export default function Dashboard({ center, navigate }) {
 
       <button onClick={() => setRefresh(n => n + 1)} disabled={summary.loading || activity.loading}><Icon name="refresh" /> Refresh overview</button>
 
-    </div>
+    </div>}
 
     {summary.error && <Alert error>{summary.error}</Alert>}
 

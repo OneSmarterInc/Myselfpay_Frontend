@@ -43,7 +43,6 @@ export default function ManageStaff({center}) {
   }catch(error){setError(error.message)}finally{setBusy(false)}
  }
  return <>
-  <div className="page-heading"><h1>Manage staff</h1></div>
   {error&&<Alert error>{error}</Alert>}{message&&<Alert>{message}</Alert>}
   <section className="panel staff-add-panel"><h2>Add staff</h2><form onSubmit={add}>
    <div className="form-grid"><label className="field">Staff name<input required maxLength={120} autoComplete="name" value={name} onChange={event=>setName(event.target.value)} disabled={busy}/></label><label className="field">Work email<input required type="email" maxLength={254} autoComplete="email" value={email} onChange={event=>setEmail(event.target.value)} disabled={busy}/></label></div>
