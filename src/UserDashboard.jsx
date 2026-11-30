@@ -361,7 +361,7 @@ export default function UserDashboard({ account, onAccountChanged }) {
                   <ProfileEdit profile={value.profile} onSaved={done=>{setValue(old=>({...old,profile:{...old.profile,...done}}));onAccountChanged?.(done)}}/>
                   <ProfileMobile profile={value.profile} onSaved={done=>{setValue(old=>({...old,profile:{...old.profile,...done}}));onAccountChanged?.(done)}}/>
                   <dl>
-                    {[["Texts","Request texts: On. Reply STOP to turn them off."],["Joined",new Date(value.profile.created*1000).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})]].map(([label,text])=><div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}
+                    {[["Joined",new Date(value.profile.created*1000).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})]].map(([label,text])=><div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}
                   </dl>
                 </section>
               ) : (
