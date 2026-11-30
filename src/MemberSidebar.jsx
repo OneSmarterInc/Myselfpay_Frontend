@@ -11,10 +11,11 @@ export const memberGroups = [
   { key: "faq", label: "FAQ", items: [] },
   { key: "about", label: "About", items: [] },
   { key: "contact", label: "Contact", items: [] },
+  { key: "privacy-terms", label: "Terms & Privacy", items: [] },
 ];
 
 export function currentKey(view, tab) {
-  if (["account-faq", "account-about", "account-contact"].includes(view)) return view.slice(8);
+  if (["account-faq", "account-about", "account-contact", "account-privacy-terms"].includes(view)) return view.slice(8);
   if (view === "dashboard") return tab === "profile" ? "profile" : "requests:all";
   if (view === "agent") return "agent";
   if (view === "search" || view.startsWith("facility/") || view.startsWith("request")) return "search";

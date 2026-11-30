@@ -1,1 +1,21 @@
 .account-info-page{width:100%;max-width:1000px;margin:0 auto;padding:8px 0 32px;color:#172b42}.account-info-page>.panel{padding:28px;border:1px solid #e1e6ee;border-radius:12px;background:#fff}.account-info-page h1{font-size:28px;line-height:1.25;margin:0 0 22px}.account-info-page h2{font-size:21px;margin:26px 0 12px}.account-info-page h3{font-size:16px;margin:24px 0 8px}.account-info-page p{max-width:72ch;line-height:1.7}.account-info-page .faq{margin:0}.account-info-page .faq>h2{margin-top:0}.account-info-page .faq-group{background:#fff;border:1px solid #e1e6ee;border-radius:10px;padding:18px 22px;margin:12px 0}.account-info-page summary{cursor:pointer;font-weight:650;min-height:24px}.account-info-page .faq-group h3{line-height:1.5}.account-info-page .faq-group p{color:#52627a}@media(max-width:700px){.account-info-page>.panel{padding:20px}.account-info-page h1{font-size:25px}.account-info-page .faq-group{padding:16px}}
+
+.member-frame>main.account-info-shell{margin:0;width:100%;max-width:none;padding:28px 32px;box-sizing:border-box;background:#f5f6fb;min-height:calc(100dvh - var(--header-h,96px))}
+.account-info-shell .account-info-page{max-width:1100px;padding:0}
+.account-info-about>.panel,.account-info-contact>.panel{padding:28px 32px}
+.account-info-about h1,.account-info-contact h1{font-size:26px;margin:0 0 18px;letter-spacing:-.5px}
+.account-info-about p,.account-info-contact p{font-size:15px;line-height:1.65;margin:0 0 16px;max-width:none}
+.account-info-about .small{font-size:12px;margin-top:20px;color:#52627a}
+.account-info-page .actions{margin:20px 0 0}
+.account-info-page .actions .button{min-height:44px;font-size:14px;padding:10px 16px}
+.account-contact-intro{padding-bottom:8px;border-bottom:1px solid #e5e9ef}
+.account-contact-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 32px;margin-top:22px}
+.account-contact-grid>section:first-child{grid-row:span 2}
+.account-contact-grid h2{font-size:18px;line-height:1.3;margin:0 0 10px}
+.account-contact-grid p:last-child{margin-bottom:0}
+.account-contact-grid .actions{margin-top:16px}
+.account-info-privacy-terms h2[id]{scroll-margin-top:120px}
+@media(max-width:1100px) and (min-width:701px){.member-frame>main.account-info-shell{padding:22px}.account-info-about>.panel,.account-info-contact>.panel{padding:24px}.account-contact-grid{gap:18px}.account-info-contact p{font-size:14px}}
+@media(max-width:700px){.member-frame>main.account-info-shell{padding:20px 16px}.account-info-about>.panel,.account-info-contact>.panel{padding:22px 20px}.account-contact-grid{grid-template-columns:minmax(0,1fr);gap:22px}.account-contact-grid>section:first-child{grid-row:auto}.account-info-about h1,.account-info-contact h1{font-size:24px}.account-info-page .actions .button{width:auto}}
+
+@media(max-width:700px){.account-info-contact p{font-size:14px;line-height:1.6;margin-bottom:12px}.account-info-contact .account-contact-grid{gap:18px;margin-top:18px}.account-info-contact .actions{margin-top:12px}}

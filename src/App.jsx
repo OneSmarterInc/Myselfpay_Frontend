@@ -573,7 +573,7 @@ export default function App() {
     }
     if (key === "directory") return document.getElementById("directory")?.click();
     if (key === "compare") return document.getElementById("compare")?.click() || setDialog({ type: "compare" });
-    if (["faq", "about", "contact"].includes(key)) return navigate(`account-${key}`);
+    if (["faq", "about", "contact", "privacy-terms"].includes(key)) return navigate(`account-${key}`);
     if (key === "signout") return void logout();
   }
   useEffect(() => {
@@ -1505,10 +1505,10 @@ export default function App() {
 
       <div className={memberFrame ? "member-frame" : "plain-frame"}>
         {memberFrame && sideOpen && <div className="side-scrim" onClick={()=>setSideOpen(false)}/>}
-      {memberFrame && <MemberSidebar initials={memberLabel(account).initial} name={String(account.name || "").trim().split(/\s+/)[0] || memberLabel(account).text} detail={account.phone ? formatPhone(account.phone) + " Â· Verified" : "Personal account"} current={currentKey(view, dashTab)} onGo={sidebarGo} open={sideOpen} onClose={()=>setSideOpen(false)}/>}
-      <main className={"shell" + (view === "center" ? " center-shell" : view === "dashboard" && account && account.tenant !== "guest" ? " dashboard-shell" : view === "search" && state.searched ? " results-shell" : "")} id="app">
+      {memberFrame && <MemberSidebar initials={memberLabel(account).initial} name={String(account.name || "").trim().split(/\s+/)[0] || memberLabel(account).text} detail={account.phone ? formatPhone(account.phone) : "Personal account"} current={currentKey(view, dashTab)} onGo={sidebarGo} open={sideOpen} onClose={()=>setSideOpen(false)}/>}
+      <main className={"shell" + (view.startsWith("account-") ? " account-info-shell" : view === "center" ? " center-shell" : view === "dashboard" && account && account.tenant !== "guest" ? " dashboard-shell" : view === "search" && state.searched ? " results-shell" : "")} id="app">
         {account?.setup_required && view !== "login" && view !== "signup" && <p className="panel" role="status">Complete your account setup to request a time. <a href="#login">Verify your mobile number</a></p>}
-        {view === "reset-password" ? <PasswordReset onReset={clear}/> : (view === "login" || view === "signup") ? <MobileAccount key={view} signup={view === "signup"} facility={pendingBooking?.entry?.name} account={account} onDone={async member=>{setAccount(member);navigate("search");setToast("You are signed in.");if(member.zip_code && !pendingBooking) await search({...initialState(),location:member.zip_code,sort:"distance"});}}/> : ["account-faq", "account-about", "account-contact"].includes(view) ? <AccountInfoPage page={view.slice(8)}/> : nativeApp && isNativeInfo(view) ? <NativeInfoPage route={view} onBack={()=>navigate(account ? "search" : "home")}/> : view === "center-legacy" ? <CenterPortal onLogin={()=>navigate("center-pro/sign-in")}/> : nativeApp && view === "home" ? <NativeWelcome onCenterLogin={()=>navigate("center-pro/sign-in")} onStart={openNativeSearch} busy={busy||boot} member={account&&account.tenant!=="guest"}/> : view === "dashboard" ? <UserDashboard key={account?.id || "guest"} account={account} onAccountChanged={done=>setAccount(old=>({...old,...done}))} /> : linkedBooking ? (
+        {view === "reset-password" ? <PasswordReset onReset={clear}/> : (view === "login" || view === "signup") ? <MobileAccount key={view} signup={view === "signup"} facility={pendingBooking?.entry?.name} account={account} onDone={async member=>{setAccount(member);navigate("search");setToast("You are signed in.");if(member.zip_code && !pendingBooking) await search({...initialState(),location:member.zip_code,sort:"distance"});}}/> : ["account-faq", "account-about", "account-contact", "account-privacy-terms"].includes(view) ? <AccountInfoPage page={view.slice(8)}/> : nativeApp && isNativeInfo(view) ? <NativeInfoPage route={view} onBack={()=>navigate(account ? "search" : "home")}/> : view === "center-legacy" ? <CenterPortal onLogin={()=>navigate("center-pro/sign-in")}/> : nativeApp && view === "home" ? <NativeWelcome onCenterLogin={()=>navigate("center-pro/sign-in")} onStart={openNativeSearch} busy={busy||boot} member={account&&account.tenant!=="guest"}/> : view === "dashboard" ? <UserDashboard key={account?.id || "guest"} account={account} onAccountChanged={done=>setAccount(old=>({...old,...done}))} /> : linkedBooking ? (
           <OriginalBookingLink route={view} ui={ui} />
         ) : (
           <OriginalHTML html={markup} onInput={input} replace={replace} />
@@ -1517,7 +1517,7 @@ export default function App() {
       </div>
       {nativeApp && account && (view==="search"||view==="agent") && state.mode!=="agent" && !dialog && <button type="button" className="native-chat-fab" aria-label="Quick searches" onClick={()=>{setState(old=>({...old,mode:"agent"}));navigate("agent");window.scrollTo(0,0);}}><AppIcon name="chat"/><span>Quick searches</span></button>}
       {nativeApp && <NativeLoading waiting={view === "search" && state.spatialLoading}/> }
-      <footer className="site-footer" hidden={nativeApp}>
+      {!nativeApp && !isMember && <footer className="site-footer">
         <span className="footer-brand">
           <img src="/logo.png" alt="" width="28" height="28" />
           MySelfPay by One Smarter, Inc. Â· Dayton, Ohio
@@ -1531,7 +1531,7 @@ export default function App() {
           <a href="/center-login">Center login</a>
           <a href="/privacy-terms">Terms &amp; Privacy</a>
         </span>
-      </footer>
+      </footer>}
       {dialog && (
         <Dialog onClose={close} booking={dialog.type === "booking"} chr={dialog.type === "chr-index"} compact={dialog.type === "chr-index" && !chrLocation(dialog.offer).ohio && !isCalifornia(dialog.offer) && !isDelaware(dialog.offer) && !isVermont(dialog.offer) && !isAlaska(dialog.offer) && !isPennsylvania(dialog.offer) && !isLouisiana(dialog.offer) && !isMichigan(dialog.offer) && !isHawaii(dialog.offer) && !isColorado(dialog.offer) && !isArkansas(dialog.offer) && !isNewMexico(dialog.offer) && !isIllinois(dialog.offer) && !isIndiana(dialog.offer) && !isAlabama(dialog.offer) && !isKentucky(dialog.offer) && !isNorthDakota(dialog.offer) && !isRhodeIsland(dialog.offer) && !isTennessee(dialog.offer) && !isDistrictOfColumbia(dialog.offer) && !isSouthDakota(dialog.offer) && !isOklahoma(dialog.offer) && !isWisconsin(dialog.offer) && !isMontana(dialog.offer) && !isIowa(dialog.offer) && !isGeorgia(dialog.offer) && !isAmericanSamoa(dialog.offer) && !isConnecticut(dialog.offer) && !isNebraska(dialog.offer) && !isIdaho(dialog.offer) && !isNewJersey(dialog.offer) && !isSouthCarolina(dialog.offer) && !isPuertoRico(dialog.offer) && !isVirginia(dialog.offer) && !isNewHampshire(dialog.offer) && !isWashington(dialog.offer) && !isNewYork(dialog.offer) && !isOregon(dialog.offer) && !isMaine(dialog.offer) && !isArizona(dialog.offer) && !isMississippi(dialog.offer) && !isMassachusetts(dialog.offer) && !isMinnesota(dialog.offer) && !isNevada(dialog.offer) && !isGuam(dialog.offer) && !isVirginIslands(dialog.offer) && !isWyoming(dialog.offer) && !isMaryland(dialog.offer) && !isKansas(dialog.offer) && !isWestVirginia(dialog.offer) && !isMissouri(dialog.offer) && !isUtah(dialog.offer) && !isNorthCarolina(dialog.offer) && !isTexas(dialog.offer) && !isFlorida(dialog.offer)}>
           {dialog.type === "chr-index" ? <CHRIndex offer={dialog.offer}/> : dialog.type === "booking-login" ? <section className="booking-account-choice">
