@@ -19,3 +19,15 @@
 @media(max-width:700px){.member-frame>main.account-info-shell{padding:20px 16px}.account-info-about>.panel,.account-info-contact>.panel{padding:22px 20px}.account-contact-grid{grid-template-columns:minmax(0,1fr);gap:22px}.account-contact-grid>section:first-child{grid-row:auto}.account-info-about h1,.account-info-contact h1{font-size:24px}.account-info-page .actions .button{width:auto}}
 
 @media(max-width:700px){.account-info-contact p{font-size:14px;line-height:1.6;margin-bottom:12px}.account-info-contact .account-contact-grid{gap:18px;margin-top:18px}.account-info-contact .actions{margin-top:12px}}
+
+/* Account FAQ uses the available workspace width with readable question columns. */
+.account-info-shell .account-info-faq{max-width:none;margin:0}
+.account-info-faq h1{font-size:26px;line-height:1.3;letter-spacing:-.4px;margin:0 0 22px}
+.account-info-faq .faq-group{margin:0 0 12px;padding:0 24px;border-radius:12px}
+.account-info-faq .faq-group summary{padding:18px 0;font-size:17px;line-height:1.5;min-height:44px;box-sizing:border-box}
+.account-info-faq .faq-group[open] summary{border-bottom:1px solid #e5e9ef}
+.account-faq-questions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px;padding:22px 0 24px}
+.account-info-faq .account-faq-question h3{font-size:15px;font-weight:650;line-height:1.5;margin:0 0 8px}
+.account-info-faq .account-faq-question p{font-size:14px;line-height:1.7;color:#52627a;margin:0;max-width:68ch}
+@media(max-width:1000px){.account-faq-questions{grid-template-columns:minmax(0,1fr);gap:22px}}
+@media(max-width:700px){.account-info-faq h1{font-size:24px;margin-bottom:18px}.account-info-faq .faq-group{padding:0 18px}.account-info-faq .faq-group summary{font-size:16px;padding:16px 0}.account-faq-questions{padding:18px 0 20px;gap:20px}}
