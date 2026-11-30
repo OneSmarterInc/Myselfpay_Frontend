@@ -1,3 +1,4 @@
+import CenterEmails from './center-pro/CenterEmails.jsx';
 import { useEffect, useRef, useState } from "react";
 import { writeCenterSession } from "./account-menu.js";
 import MemberSidebar, { centerGroups } from "./MemberSidebar.jsx";
@@ -1016,6 +1017,7 @@ function RequestInbox({ current, login, onChanged }) {
 }
 
 function Profile({
+  ownerCenterId,
   centers,
   email,
   submissions = [],
@@ -1064,22 +1066,22 @@ function Profile({
           {note}
         </p>
       )}
-      <article className="cw-profile-card cw-account-card">
+      {!ownerCenterId&&<article className="cw-profile-card cw-account-card">
         <h3>Login email</h3>
         <p>
           You sign in with this email. Changing it updates every listing that
           uses it.
         </p>
         <ContactEditor field="email" current={email} onDone={onEmailChanged} />
-      </article>
-      <RequestInbox
+      </article>}
+      {!ownerCenterId&&<RequestInbox
         current={inbox}
         login={email}
         onChanged={(text) => {
           setNote(text);
           onSaved?.();
         }}
-      />
+      />}
       {centers.map((center) => (
         <article key={center.id} className="cw-profile-card">
           <div className="cw-profile-heading">
@@ -1100,7 +1102,7 @@ function Profile({
           <dl className="cw-profile-fields">
             <div>
               <dt>Directory email</dt>
-              <dd>{center.email || email}</dd>
+              <dd>{ownerCenterId?<CenterEmails centerId={ownerCenterId} onSaved={onSaved}/>:center.email || email}</dd>
             </div>
             <div>
               <dt>Phone</dt>
@@ -1452,7 +1454,7 @@ function RequestDetail({ request, busy, onBack, onAction, onSave }) {
     </div>
   );
 }
-export default function CenterWorkspace({ onLogin, embedded = false, initialTab = "open" }) {
+export default function CenterWorkspace({ onLogin, embedded = false, initialTab = "open", ownerCenterId }) {
   const [sideOpen, setSideOpen] = useState(false);
   useEffect(() => {
     const flip = () => setSideOpen((open) => !open);
@@ -1739,6 +1741,7 @@ export default function CenterWorkspace({ onLogin, embedded = false, initialTab 
           />
         ) : tab === "profile" ? (
           <Profile
+            ownerCenterId={ownerCenterId}
             centers={centers}
             email={data.email}
             submissions={data.price_submissions || []}
