@@ -351,72 +351,6 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
   const stored = storedPrices(center);
   return (
     <form className="cw-price-form" onSubmit={submit}>
-      <h4>{mine.length ? "Update your self-pay prices" : "Self-pay prices"}</h4>
-      {stored.length > 0 && (
-        <div className="cw-price-live">
-          <strong>Shown to patients now</strong>
-          <ul>
-            {stored.map((item) => (
-              <li key={item.service}>
-                <b>{item.service}</b> {item.text}
-              </li>
-            ))}
-          </ul>
-          <p>
-            Enter a new price below to change what patients see. The current
-            price stays until your new price is approved.
-          </p>
-        </div>
-      )}
-      {mine.length > 0 && (
-        <div className="cw-price-live">
-          <strong>Live on your listing</strong>
-          <ul>
-            {mine.map((item) => (
-              <li key={item.id}>
-                <b>{item.exam}</b> {money(item.amount_cents)}
-                {item.price_type === "from" ? " and up" : ""} ·{" "}
-                {OTHER_EXAMS.includes(item.exam)
-                  ? ""
-                  : `${CONTRAST_LABEL[item.contrast] || CONTRAST_LABEL.unknown} · `}
-                {READING_LABEL[item.interpretation_included] ||
-                  READING_LABEL.unknown}
-                {item.confirmed ? (
-                  ` · confirmed by you ${item.updated ? day(item.updated) : item.confirmed}`
-                ) : (
-                  <>
-                    {" · "}
-                    <em>
-                      Found on{" "}
-                      {/^https:\/\//.test(item.source || "") ? (
-                        <a href={item.source} target="_blank" rel="noreferrer">
-                          your website
-                        </a>
-                      ) : (
-                        "your website"
-                      )}
-                      . Confirm or correct it.
-                    </em>{" "}
-                    <button
-                      type="button"
-                      className="cw-edit-button"
-                      disabled={busy}
-                      onClick={() => confirmPrice(item.id)}
-                    >
-                      Confirm price
-                    </button>
-                  </>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      <p>
-        {mine.length
-          ? "Change a price below and send it. The new price goes live after review. The current price stays until then."
-          : "Enter the price a patient pays without insurance. Prices appear on your listing with the date after review."}
-      </p>
       <div className="cw-price-grid">
         <table className="cw-price-table">
           <thead>
@@ -480,7 +414,7 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
           disabled={busy}
           onChange={(e) => setConsent(e.target.checked)}
         />
-        These are our current self-pay prices. Show them on our listing.
+        Confirm these prices.
       </label>
       {error && (
         <p className="center-error" role="alert">
@@ -488,22 +422,6 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
         </p>
       )}
       {done && <p role="status">{done}</p>}
-      {pending.length > 0 && (
-        <p className="cw-price-pending">
-          Waiting for review:{" "}
-          {pending
-            .map(
-              (item) =>
-                `${item.exam}${
-                  OTHER_EXAMS.includes(item.exam) || item.contrast === "unknown"
-                    ? ""
-                    : ` ${(CONTRAST_LABEL[item.contrast] || "").toLowerCase()}`
-                } ${money(item.amount_cents)}`,
-            )
-            .join(", ")}
-          {pending[0]?.submitted ? ` · sent ${day(pending[0].submitted)}` : ""}
-        </p>
-      )}
       <button className="primary" disabled={busy || !ready}>
         {busy
           ? "Please wait…"
