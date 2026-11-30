@@ -1245,10 +1245,9 @@
 .center-pro-root .audit-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .center-pro-root .audit-heading > button { flex-shrink: 0; }
 .center-pro-root .audit-panel { overflow: clip; }
-.center-pro-root .audit-panel th:nth-child(1) { width: 18%; }
-.center-pro-root .audit-panel th:nth-child(2) { width: 26%; }
-.center-pro-root .audit-panel th:nth-child(3) { width: 24%; }
-.center-pro-root .audit-panel th:nth-child(4) { width: 32%; }
+.center-pro-root .audit-panel th:nth-child(1) { width: 24%; }
+.center-pro-root .audit-panel th:nth-child(2) { width: 30%; }
+.center-pro-root .audit-panel th:nth-child(3) { width: 46%; }
 .center-pro-root .audit-panel .audit-event { font-size: 13px; font-weight: 550; }
 .center-pro-root .audit-panel .cell-note { margin-top: 2px; }
 .center-pro-root .audit-panel td[data-label="Reference"] { color: var(--muted); }
