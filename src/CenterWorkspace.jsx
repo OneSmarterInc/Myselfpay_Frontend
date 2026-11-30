@@ -1102,8 +1102,7 @@ function Profile({
           </div>
           <dl className="cw-profile-fields">
             <div>
-              <dt>Directory email</dt>
-              <dd>{ownerCenterId?<CenterEmails centerId={ownerCenterId} onSaved={onSaved}/>:center.email || email}</dd>
+              {ownerCenterId?<CenterEmails centerId={ownerCenterId} onSaved={onSaved}/>:<><dt>Directory email</dt><dd>{center.email || email}</dd></>}
             </div>
             <div>
               <dt>Phone</dt>

@@ -1681,8 +1681,17 @@
 .cw-center-emails{width:100%;min-width:0}
 
 .cw-email-control{position:relative;display:inline-flex;align-items:center}
-.cw-center-emails .cw-email-icon{display:inline-flex;align-items:center;justify-content:center;min-width:44px;width:44px;min-height:44px;height:44px;padding:0;border-radius:8px}
-.cw-email-icon .action-icon{width:19px;height:19px;flex:none}
+.cw-center-emails .cw-email-icon{display:inline-flex;align-items:center;justify-content:center;min-width:32px;width:32px;min-height:32px;height:32px;padding:0;border-radius:7px}
+.cw-email-icon .action-icon{width:16px;height:16px;flex:none}
 .cw-email-tooltip{position:absolute;right:0;top:calc(100% + 8px);z-index:20;width:max-content;max-width:min(240px,72vw);padding:9px 12px;background:#202429;color:#fff;border-radius:7px;font-size:13px;font-weight:400;line-height:1.5;white-space:normal;visibility:hidden;opacity:0;pointer-events:none}
 .cw-email-control:hover .cw-email-tooltip,.cw-email-control:focus-within .cw-email-tooltip{visibility:visible;opacity:1}
 .cw-center-emails>.cw-email-control .cw-email-tooltip{left:0;right:auto}
+
+.cw-profile-fields .cw-email-heading{display:flex;align-items:center;gap:10px}
+.cw-email-heading .cw-email-tooltip{left:0;right:auto}
+.cw-email-actions{gap:6px}
+@media(pointer:coarse){.cw-center-emails .cw-email-icon,.cw-email-heading .cw-email-icon{min-width:44px;width:44px;min-height:44px;height:44px}}
+
+.cw-email-heading .cw-email-icon{display:inline-flex;align-items:center;justify-content:center;min-width:32px;width:32px;min-height:32px;height:32px;padding:0;border-radius:7px}
+
+@media(pointer:coarse){.cw-email-heading .cw-email-icon{min-width:44px;width:44px;min-height:44px;height:44px}}

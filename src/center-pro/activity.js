@@ -1,4 +1,5 @@
 const labels = {
+  "center.email.deleted": "Center email removed",
   "center.email.default_changed": "Default center email changed",
   "center.email.verified": "Center email verified",
   "access.directory_owner": "Default owner access granted",
