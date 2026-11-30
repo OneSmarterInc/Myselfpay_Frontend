@@ -61,5 +61,5 @@
 .user-dashboard .profile-setting-actions .flow-dark{background:#202629;border:1px solid #202629;color:#fff}
 .user-dashboard .profile-setting-actions .flow-dark:hover:not(:disabled){background:#343d42!important;border-color:#343d42;color:#fff}
 .user-dashboard .profile-setting-actions .flow-outline{background:#fff;border:1px solid #c4ccd6;color:#172b42}
-.user-dashboard .profile-setting-actions button:disabled{opacity:1;background:#e5e9ef;border-color:#d5dce5;color:#596779;cursor:not-allowed}
+.user-dashboard .profile-setting-actions button:disabled{opacity:1;background:#e5e9ef;border-color:#d5dce5;color:#596779!important;cursor:not-allowed}
 .user-dashboard .profile-setting-actions button:focus-visible{outline:2px solid #526782;outline-offset:3px}
