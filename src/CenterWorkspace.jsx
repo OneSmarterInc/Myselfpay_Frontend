@@ -1,6 +1,6 @@
 import {centerStates} from './center-state-options.js';
 import CenterEmails from './center-pro/CenterEmails.jsx';
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { writeCenterSession } from "./account-menu.js";
 import MemberSidebar, { centerGroups } from "./MemberSidebar.jsx";
 import { centerAPI as call } from "./center-api.js";
@@ -265,35 +265,24 @@ const day = (stamp) =>
     : "";
 
 export function PriceForm({ center, submissions, live = [], onSaved }) {
-  const mine = live.filter((item) => item.entry_key === center.id),
-    liveFor = (exam, contrast) =>
-      mine.find((item) => item.exam === exam && item.contrast === contrast),
-    rows = [
-      ["without", "Without contrast"],
-      ["with", "With contrast"],
-      ["either", "Same price with or without contrast"],
-      ...(mine.some(
-        (item) =>
-          item.contrast === "unknown" && ["MRI", "CT"].includes(item.exam),
-      )
-        ? [["unknown", "Contrast not specified"]]
-        : []),
-    ],
-    cell = (exam, contrast) =>
-      liveFor(exam, contrast)
-        ? (liveFor(exam, contrast).amount_cents / 100).toFixed(2)
-        : "";
-  const [amounts, setAmounts] = useState(() =>
-      Object.fromEntries([
-        ...["MRI", "CT"].flatMap((exam) =>
-          rows.map(([c]) => [`${exam}:${c}`, cell(exam, c)]),
-        ),
-        ...OTHER_EXAMS.map((exam) => [
-          `${exam}:unknown`,
-          cell(exam, "unknown"),
-        ]),
-      ]),
-    ),
+  const mine=live.filter(item=>item.entry_key===center.id);
+  const pending=(submissions||[]).filter(item=>item.entry_key===center.id&&item.status==='pending');
+  const liveFor=(exam,contrast)=>mine.find(item=>item.exam.toLowerCase()===exam.toLowerCase()&&item.contrast===contrast);
+  const rows=[['without','Without contrast'],['with','With contrast'],['either','Same price with or without contrast'],['unknown','Contrast not specified']];
+  const initialExams=[...new Set(['MRI','CT',...OTHER_EXAMS,...mine.map(item=>item.exam),...pending.map(item=>item.exam)])];
+  const cell=(exam,contrast)=>{const item=liveFor(exam,contrast)||pending.find(item=>item.exam===exam&&item.contrast===contrast);return item?(item.amount_cents/100).toFixed(2):''};
+  const [exams,setExams]=useState(initialExams),[newExam,setNewExam]=useState(''),[examError,setExamError]=useState('');
+  const examOptionsId=useId(),priceTable=useRef(null),addedExam=useRef(null);
+  useEffect(()=>{if(!addedExam.current)return;const row=[...priceTable.current.querySelectorAll('tbody tr')].find(row=>row.dataset.exam===addedExam.current);row?.querySelector('input')?.focus();addedExam.current=null},[exams]);
+  function addExam(){
+    const raw=newExam.trim().replace(/\s+/g,' ');
+    const value=({'mri':'MRI','ct':'CT','ultrasound':'Ultrasound','x ray':'X-ray','x-ray':'X-ray','dexa':'DEXA','pet/ct':'PET/CT','mammogram':'Mammogram'})[raw.toLowerCase()]||raw;
+    if(!/^[A-Za-z0-9][A-Za-z0-9 ()/&+.,'-]{0,79}$/.test(value)){setExamError('Enter an exam name up to 80 characters.');return}
+    if(exams.some(exam=>exam.toLowerCase()===value.toLowerCase())){setExamError('This exam is already in the table.');return}
+    if(exams.length>=20){setExamError('You can add up to 20 exams.');return}
+    addedExam.current=value;setExams(previous=>[...previous,value]);setAmounts(previous=>({...previous,...Object.fromEntries(rows.map(([contrast])=>[`${value}:${contrast}`,'']))}));setNewExam('');setExamError('');
+  }
+  const [amounts, setAmounts] = useState(() => Object.fromEntries(initialExams.flatMap(exam=>rows.map(([contrast])=>[`${exam}:${contrast}`,cell(exam,contrast)])))),
     [reading, setReading] = useState(
       mine[0]?.interpretation_included || "unknown",
     ),
@@ -301,9 +290,6 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [done, setDone] = useState("");
-  const pending = submissions.filter(
-    (item) => item.entry_key === center.id && item.status === "pending",
-  );
   const valid = (value) => /^\d{1,5}(\.\d{1,2})?$/.test(value.trim());
   const entries = Object.entries(amounts).filter(([, v]) => v.trim()),
     prices = entries.map(([key, value]) => {
@@ -351,8 +337,10 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
   const stored = storedPrices(center);
   return (
     <form className="cw-price-form" onSubmit={submit}>
+      <div className="cw-exam-toolbar"><label>Exam name<input value={newExam} maxLength={80} list={examOptionsId} placeholder="e.g. Mammogram or PET/CT" disabled={busy} onChange={event=>{setNewExam(event.target.value);setExamError('')}} onKeyDown={event=>{if(event.key==='Enter'){event.preventDefault();addExam()}}}/><datalist id={examOptionsId}>{['Mammogram','DEXA','PET/CT','PET scan','Bone density','Fluoroscopy'].map(exam=><option key={exam} value={exam}/>)}</datalist></label><button type="button" disabled={busy||!newExam.trim()||exams.length>=20} onClick={addExam}>+ Add exam</button></div>
+      {examError&&<p className="center-error" role="alert">{examError}</p>}
       <div className="cw-price-grid">
-        <table className="cw-price-table">
+        <table className="cw-price-table" ref={priceTable}>
           <thead>
             <tr>
               <th>Exam</th>
@@ -362,20 +350,18 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
             </tr>
           </thead>
           <tbody>
-            {["MRI", "CT", ...OTHER_EXAMS].map((exam) => (
-              <tr key={exam}>
+            {exams.map((exam) => (
+              <tr key={exam} data-exam={exam}>
                 <th scope="row">{exam}</th>
                 {rows.map(([c, label]) => {
-                  const single = OTHER_EXAMS.includes(exam);
-                  if (single && c !== "either") return <td key={c}>—</td>;
-                  const key = `${exam}:${single ? "unknown" : c}`;
+                  const key = `${exam}:${c}`;
                   return (
                     <td key={c}>
                       <span className="cw-money">
                         <i>$</i>
                         <input
                           inputMode="decimal"
-                          aria-label={`${exam} ${single ? "price" : label}`}
+                          aria-label={`${exam} ${label}`}
                           value={amounts[key] || ""}
                           disabled={busy}
                           onChange={(e) =>
@@ -391,8 +377,7 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
           </tbody>
         </table>
         <p className="cw-price-hint">
-          Use one box per exam. If the price is the same with and without
-          contrast, use the last column. Ultrasound and X-ray have one price.
+          Enter prices in the applicable columns. Leave unused boxes blank.
         </p>
       </div>
       <label className="cw-price-reading">

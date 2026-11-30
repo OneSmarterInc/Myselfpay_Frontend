@@ -21,3 +21,9 @@ describe("center portal price form stays focused on editing", () => {
     expect(out).toContain("Submit prices for review");
   });
 });
+
+it("gives every exam all four price columns and retains a pending custom exam",()=>{
+ const out=renderToStaticMarkup(<PriceForm center={center({})} submissions={[{entry_key:'k1',exam:'Mammogram',contrast:'unknown',amount_cents:25000,status:'pending'}]} live={[]}/>);
+ for(const exam of ['MRI','CT','Ultrasound','X-ray','Mammogram'])for(const label of ['Without contrast','With contrast','Same price with or without contrast','Contrast not specified'])expect(out).toContain(`aria-label="${exam} ${label}"`);
+ expect(out).toContain('Add exam');expect(out).toContain('250.00');
+});
