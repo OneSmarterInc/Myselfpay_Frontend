@@ -1696,7 +1696,7 @@
 
 @media(pointer:coarse){.cw-email-heading .cw-email-icon{min-width:44px;width:44px;min-height:44px;height:44px}}
 
-.cw-profile-fields .cw-email-heading{justify-content:space-between;width:100%}
+.cw-profile-fields .cw-email-heading{justify-content:space-between;width:100%;padding-right:0;box-sizing:border-box}
 .cw-email-heading .cw-email-tooltip{left:auto;right:0}
 .cw-center-emails button.cw-email-icon,.cw-email-heading button.cw-email-icon{border:0;background:transparent;box-shadow:none;border-radius:4px}
 .cw-center-emails button.cw-email-icon:hover,.cw-email-heading button.cw-email-icon:hover{border:0;background:transparent;box-shadow:none}
