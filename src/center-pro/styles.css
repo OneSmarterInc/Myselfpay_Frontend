@@ -1625,3 +1625,9 @@
 .center-pro-root .previous-scans-panel th{white-space:nowrap}
 .center-pro-root .saved-zip-history .forecast-eye,.center-pro-root .previous-scans-panel .forecast-eye{height:24px;min-height:24px;max-height:24px;width:24px;padding:3px}
 @media(max-width:700px){.center-pro-root .forecast-tooltip{position:fixed;top:auto;bottom:16px;left:16px;right:16px;width:auto;max-width:none}}
+
+.center-pro-root .staff-remove-dialog{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 48px);box-sizing:border-box;margin:auto;padding:24px;border:1px solid #dce2ec;border-radius:14px;background:#fff;color:inherit;overflow:auto;box-shadow:0 16px 48px #17263d26}
+.center-pro-root .staff-remove-dialog::backdrop{background:#17263d80}
+.center-pro-root .staff-remove-dialog h2{margin:0 0 12px;font-size:22px}
+.center-pro-root .staff-remove-dialog p{overflow-wrap:anywhere}
+.center-pro-root .staff-remove-dialog .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}

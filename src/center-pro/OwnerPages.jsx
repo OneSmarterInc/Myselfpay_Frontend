@@ -48,7 +48,7 @@ export default function OwnerPages({ center, route, navigate }) {
 
     ) : (
 
-      <><CenterCHRComparison center={center} /><OwnerList center={center} navigate={navigate} type="pricing" /></>
+      <CenterCHRComparison center={center} />
 
     );
 
