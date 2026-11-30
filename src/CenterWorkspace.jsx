@@ -1053,32 +1053,6 @@ function Profile({
             <div><dt>State</dt><dd><ProfileFieldEditor center={center} field="state" current={center.states || ""} pending={profile.find(p=>p.entry_key===center.id && p.field==="state" && p.status==="pending")} onDone={result=>{setNote(result.message || "State sent for review.");onSaved?.();}} /></dd></div>
             </dl></section>
           </div>
-          {[
-            ["mri", "MRI"],
-            ["ct", "CT"],
-            ["other", "Other services"],
-          ].some(([key]) => center[key]) && (
-            <div className="cw-profile-services">
-              <h4>Services &amp; published information</h4>
-              {[
-                ["mri", "MRI"],
-                ["ct", "CT"],
-                ["other", "Other services"],
-              ].map(([key, label]) =>
-                center[key] ? (
-                  <p key={key}>
-                    <strong>{label}</strong>
-                    <span>{center[key]}</span>
-                  </p>
-                ) : null,
-              )}
-            </div>
-          )}
-          <p className="cw-profile-prices-link">
-            <button type="button" onClick={onOpenPrices}>
-              Go to self-pay prices
-            </button>
-          </p>
         </article>
       ))}
     </div>
