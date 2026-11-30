@@ -1084,7 +1084,7 @@ function Profile({
         }}
       />}
       {centers.map((center) => (
-        <article key={center.id} className="cw-profile-card">
+        <article key={center.id} className="cw-profile-card cw-profile-main">
           <div className="cw-profile-heading">
             <span className="cw-building">
               <Icon name="building" width="24" height="24" />
@@ -1100,7 +1100,8 @@ function Profile({
               <span className="cw-test-label">Test center</span>
             )}
           </div>
-          <dl className="cw-profile-fields">
+          <div className="cw-profile-columns">
+            <section className="cw-profile-group" aria-label="Contact details"><h4>Contact details</h4><dl className="cw-profile-fields">
             <div>
               {ownerCenterId?<CenterEmails centerId={ownerCenterId} onSaved={onSaved}/>:<><dt>Directory email</dt><dd>{center.email || email}</dd></>}
             </div>
@@ -1118,6 +1119,28 @@ function Profile({
                 />
               </dd>
             </div>
+            <div>
+              <dt>Website</dt>
+              <dd>
+                <ProfileFieldEditor
+                  center={center}
+                  field="website"
+                  current={center.source}
+                  pending={profile.find(
+                    (p) =>
+                      p.entry_key === center.id &&
+                      p.field === "website" &&
+                      p.status === "pending",
+                  )}
+                  onDone={(result) => {
+                    setNote(result.message || "Sent for review.");
+                    onSaved?.();
+                  }}
+                />
+              </dd>
+            </div>
+                      </dl></section>
+            <section className="cw-profile-group" aria-label="Location"><h4>Location</h4><dl className="cw-profile-fields">
             <div>
               <dt>Address</dt>
               <dd>
@@ -1140,27 +1163,8 @@ function Profile({
             </div>
             <div><dt>ZIP code</dt><dd><ProfileFieldEditor center={center} field="zip" current={center.zip || center.zip_code || ""} pending={profile.find(p=>p.entry_key===center.id && p.field==="zip" && p.status==="pending")} onDone={result=>{setNote(result.message || "Sent for review.");onSaved?.();}} /></dd></div>
             <div><dt>State</dt><dd><ProfileFieldEditor center={center} field="state" current={center.states || ""} pending={profile.find(p=>p.entry_key===center.id && p.field==="state" && p.status==="pending")} onDone={result=>{setNote(result.message || "State sent for review.");onSaved?.();}} /></dd></div>
-            <div>
-              <dt>Website</dt>
-              <dd>
-                <ProfileFieldEditor
-                  center={center}
-                  field="website"
-                  current={center.source}
-                  pending={profile.find(
-                    (p) =>
-                      p.entry_key === center.id &&
-                      p.field === "website" &&
-                      p.status === "pending",
-                  )}
-                  onDone={(result) => {
-                    setNote(result.message || "Sent for review.");
-                    onSaved?.();
-                  }}
-                />
-              </dd>
-            </div>
-          </dl>
+            </dl></section>
+          </div>
           {[
             ["mri", "MRI"],
             ["ct", "CT"],

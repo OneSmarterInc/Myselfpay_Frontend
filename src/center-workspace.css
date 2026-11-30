@@ -1704,3 +1704,35 @@
 .cw-center-emails .cw-email-star{color:#946000}
 .cw-email-heading .cw-email-plus{color:#b51d2b}
 .cw-center-emails button.cw-email-icon:disabled{color:#64748b;opacity:.45}
+
+/* Center profile: independent contact/location columns and compact field rows. */
+.cw-profile-main{container-type:inline-size;container-name:center-profile;padding:28px 30px}
+.cw-profile-main .cw-profile-heading{padding-bottom:22px;border-bottom:1px solid #e5e9ee;gap:14px}
+.cw-profile-main .cw-building{width:46px;height:46px;box-sizing:border-box;padding:10px;flex:none}
+.cw-profile-main .cw-profile-heading h3{font-size:20px;line-height:1.35;margin:0 0 5px;font-weight:650}
+.cw-profile-main .cw-profile-heading p{font-size:13px;line-height:1.5;color:#536278}
+.cw-profile-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:24px}
+.cw-profile-group{min-width:0}
+.cw-profile-group>h4{font-size:15px;line-height:1.4;font-weight:650;margin:0 0 8px;color:#202b3b}
+.cw-profile-main .cw-profile-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border:0;padding:0;margin:0}
+.cw-profile-main .cw-profile-fields>div{padding:14px 0;border-bottom:1px solid #e7ebf0;min-width:0}
+.cw-profile-main .cw-profile-fields>div:last-child{border-bottom:0}
+.cw-profile-main .cw-profile-fields dt{padding:0;margin:0 0 8px;border:0;font-size:13px;line-height:1.5;font-weight:500;color:#536278}
+.cw-profile-main .cw-profile-fields dd{padding:0;margin:0;border:0;font-size:15px;line-height:1.55;color:#162335}
+.cw-profile-main .cw-contact-view{justify-content:space-between;gap:10px;min-height:36px}
+.cw-profile-main .cw-contact-view>span:first-child{min-width:0;overflow-wrap:anywhere;flex:1 1 140px}
+.cw-profile-main .cw-edit-button{flex:none;min-height:36px;padding:6px 12px;font-size:13px;border:1px solid #d5dce4;background:#fff;color:#24344a;font-weight:500}
+.cw-profile-main .cw-edit-button:hover{background:#f6f7f9;border-color:#9eabbc}
+.cw-profile-main .cw-email-heading{min-height:32px;margin-bottom:2px}
+.cw-profile-main .cw-email-list{margin:0}
+.cw-profile-main .cw-email-list li{padding:10px 0;gap:10px}
+.cw-profile-main .cw-email-list li:last-child{border-bottom:0}
+.cw-profile-main .cw-email-list small{font-size:12px;margin-top:4px;color:#536278}
+.cw-profile-main .cw-email-list li>div:first-child{flex:1 1 180px}
+.cw-profile-main .cw-email-actions{flex:0 0 auto}
+.cw-profile-main .cw-contact-form{margin:12px 0 0;gap:12px;max-width:none}
+.cw-profile-main .cw-contact-form input,.cw-profile-main .cw-contact-form select{width:100%;box-sizing:border-box;min-height:42px}
+.cw-profile-main .cw-profile-services{margin-top:24px;padding-top:20px;border-top:1px solid #e5e9ee}
+.cw-profile-main .cw-profile-services h4{font-size:15px;margin:0 0 14px}
+@container center-profile (max-width:720px){.cw-profile-columns{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media(max-width:700px){.cw-profile-main{padding:20px}.cw-profile-columns{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:20px}.cw-profile-main .cw-profile-heading{align-items:flex-start;gap:12px}.cw-profile-main .cw-profile-heading h3{font-size:18px}.cw-profile-main .cw-test-label{font-size:10px}.cw-profile-main .cw-contact-view{gap:8px}}
