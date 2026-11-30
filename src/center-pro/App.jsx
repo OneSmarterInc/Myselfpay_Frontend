@@ -319,7 +319,7 @@ export default function App() {
                   bookingId={route.split("/")[1]}
                   navigate={navigate}
                 />
-              ) : ["subscription", "referrals", "digest"].includes(
+              ) : ["referrals", "digest"].includes(
                   route,
                 ) ? (
                 <OwnerExtras center={center} route={route} />

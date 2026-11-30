@@ -109,9 +109,8 @@ export function Drawer({ open, onClose, onNavigate, route, role }) {
             ["self-pay-prices", "Self-pay prices"],
             ["profiles", "Center profiles"],
             ["pricing", "Price comparison"],
-            ["previous-scans", "Previous scans"],
+            ["previous-scans", "Radiology count"],
             ["staff", "Manage staff"],
-            ["subscription", "Subscription"],
             ["audit", "Activity log"],
           ];
   const navigation = (
