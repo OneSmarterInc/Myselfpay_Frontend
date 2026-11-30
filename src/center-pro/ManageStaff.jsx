@@ -15,7 +15,7 @@ export default function ManageStaff({center}) {
   try{
    await api(`/centers/${center.id}/staff`,{method:'POST',body:{name:name.trim(),email:email.trim()}});
    setName('');setEmail('');setSearch('');setQuery('');setPage(1);setRefresh(value=>value+1);
-   setMessage('Staff access added. They can request a secure sign-in link at Center login using this email.');
+   setMessage('Staff access added. They can sign in using an email OTP at Center login.');
   }catch(error){setError(error.message)}finally{setBusy(false)}
  }
  async function remove(){
@@ -23,8 +23,16 @@ export default function ManageStaff({center}) {
   setBusy(true);setError('');setMessage('');
   try{
    await api(`/centers/${center.id}/staff/${removing.id}/revoke`,{method:'POST'});
-   setRemoving(null);if(page>1&&resource.data?.results.length===1)setPage(value=>value-1);
+   setRemoving(null);
    setRefresh(value=>value+1);setMessage('Staff access removed from this center.');
+  }catch(error){setError(error.message)}finally{setBusy(false)}
+ }
+ async function grant(member){
+  if(busy)return;
+  setBusy(true);setError('');setMessage('');
+  try{
+   await api(`/centers/${center.id}/staff`,{method:'POST',body:{name:member.name,email:member.email}});
+   setRefresh(value=>value+1);setMessage('Staff access restored for this center.');
   }catch(error){setError(error.message)}finally{setBusy(false)}
  }
  return <>
@@ -33,10 +41,10 @@ export default function ManageStaff({center}) {
   <section className="panel staff-add-panel"><h2>Add staff</h2><form onSubmit={add}>
    <div className="form-grid"><label className="field">Staff name<input required maxLength={120} autoComplete="name" value={name} onChange={event=>setName(event.target.value)} disabled={busy}/></label><label className="field">Work email<input required type="email" maxLength={254} autoComplete="email" value={email} onChange={event=>setEmail(event.target.value)} disabled={busy}/></label></div>
    <div className="actions"><button className="primary" disabled={busy}>{busy?'Saving...':'Add staff access'}</button></div>
-  </form><p className="source-note">Staff sign in with a secure email link. Access applies to this center.</p></section>
+  </form><p className="source-note">Staff sign in with an email OTP. Access applies to this center.</p></section>
   {removing&&<section className="panel staff-remove-panel" aria-labelledby="remove-staff-title"><h2 id="remove-staff-title">Remove staff access?</h2><p><strong>{removing.name}</strong> ({removing.email}) will lose access to {center.name}.</p><div className="actions"><button className="primary" onClick={remove} disabled={busy}>Confirm removal</button><button onClick={()=>setRemoving(null)} disabled={busy}>Cancel</button></div></section>}
   <section className="panel data-panel staff-access-panel" aria-label="Staff access"><div className="filters"><label>Search staff<input type="search" placeholder="Name or email" value={search} onChange={event=>setSearch(event.target.value)}/></label></div>
-  {resource.loading?<p className="table-state" role="status">Loading staff...</p>:resource.error?<div className="table-state"><Alert error>{resource.error}</Alert><button onClick={()=>setRefresh(value=>value+1)}>Retry</button></div>:!resource.data?.count?<p className="table-state">{query?'No staff match your search.':'No staff have access yet. Add your first staff member above.'}</p>:<table><thead><tr><th>Name</th><th>Work email</th><th>Account</th><th>Access</th></tr></thead><tbody>{resource.data.results.map(member=><tr key={member.id}><td data-label="Name"><strong>{member.name}</strong><span className="cell-note">Staff</span></td><td data-label="Work email">{member.email}</td><td data-label="Account">{member.active?'Active':'Inactive'}</td><td data-label="Access"><button disabled={busy} aria-label={`Remove access for ${member.name}`} onClick={()=>{setRemoving(member);setError('');setMessage('')}}>Remove access</button></td></tr>)}</tbody></table>}
+  {resource.loading?<p className="table-state" role="status">Loading staff...</p>:resource.error?<div className="table-state"><Alert error>{resource.error}</Alert><button onClick={()=>setRefresh(value=>value+1)}>Retry</button></div>:!resource.data?.count?<p className="table-state">{query?'No staff match your search.':'No staff have access yet. Add your first staff member above.'}</p>:<table><thead><tr><th>Name</th><th>Work email</th><th>Account</th><th>Access</th></tr></thead><tbody>{resource.data.results.map(member=><tr key={member.id}><td data-label="Name"><strong>{member.name}</strong><span className="cell-note">Staff</span></td><td data-label="Work email">{member.email}</td><td data-label="Account">{member.active?'Active':'Inactive'}</td><td data-label="Access">{member.access_granted===false?<><span className="cell-note">Access removed</span><button disabled={busy||!member.active} aria-label={`Grant access for ${member.name}`} onClick={()=>grant(member)}>Grant access</button></>:<button disabled={busy} aria-label={`Remove access for ${member.name}`} onClick={()=>{setRemoving(member);setError('');setMessage('')}}>Remove access</button>}</td></tr>)}</tbody></table>}
   {resource.data&&<Pagination count={resource.data.count} page={page} size={10} onPage={setPage}/>}</section>
  </>;
 }
