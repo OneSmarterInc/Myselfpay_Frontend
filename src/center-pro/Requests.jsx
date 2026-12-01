@@ -31,15 +31,6 @@ export default function Requests({ center, navigate, initialStatus = "" }) {
   };
   return (
     <>
-      <div className="page-heading requests-heading">
-        <div><h1>
-          Incoming requests
-        </h1>
-        <p>
-          Review requests and confirm an exact appointment. Patient payments are
-          handled by the center.
-        </p></div>
-      </div>
       <div className="incoming-status-tabs" role="group" aria-label="Request status">
         {[["","All requests"],["pending","Needs scheduling"],["confirmed","Confirmed"],["closed","Closed"]].map(([value,label])=><button type="button" key={value} aria-pressed={status===value} onClick={()=>{setStatus(value);setPage(1)}}>{label}</button>)}
       </div>
