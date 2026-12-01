@@ -45,6 +45,7 @@ describe("request page", () => {
     expect(html).toContain(">Directions<");
     expect(html).toContain("Call (555) 555-0100");
     expect(html).not.toContain("Add to calendar");
+    expect(html).not.toContain('class="flow-back-top page-back"');
     expect(html).toContain('class="confirmed-request-columns"');
     expect(html).toContain('data-confirmed="1"');
   });

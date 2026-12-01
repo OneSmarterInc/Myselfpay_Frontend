@@ -398,3 +398,6 @@ html{scrollbar-gutter:stable}
 .reference-request-page .request-cancel-button:hover{background:#8d1420!important;border-color:#8d1420}
 .reference-request-page .flow-page-actions .request-cancel-actions{flex-direction:column}
 @media(max-width:600px){.reference-request-page .flow-page-actions{flex-direction:column;align-items:stretch}.reference-request-page .flow-page-actions>.request-cancel{width:100%}}
+
+.confirmed-request-page .flow-status-hero{padding-top:0}
+.confirmed-request-page .flow-status-hero .flow-success-icon{margin-top:0}
