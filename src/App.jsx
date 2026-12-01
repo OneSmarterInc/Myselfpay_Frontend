@@ -29,6 +29,7 @@ import {
   directoryCountLine,
 } from "./directory-list.js";
 import AccountMenu from "./AccountMenu.jsx";
+import RequestNotifications from "./RequestNotifications.jsx";
 import { readLastSearch, saveLastSearch } from "./last-search.js";
 import {
   memberLabel,
@@ -1470,6 +1471,7 @@ export default function App() {
           >
             Log in
           </button>
+          {isMember && <RequestNotifications key={account.id} accountId={account.id} onAll={() => openDashboard("all")} />}
           {isMember && (
             <AccountMenu
               initial={memberLabel(account).initial}
