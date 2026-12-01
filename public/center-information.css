@@ -1,0 +1,42 @@
+/* Public center information page: scoped to keep other website and app views stable. */
+.public-center-page{background:#f6f7fa;color:#202b3b}
+.public-center-page>header{padding:16px max(24px,calc((100% - 1160px)/2));min-height:86px;gap:24px;box-sizing:border-box}
+.public-center-page>header .brand{flex-shrink:0}
+.public-center-page>header nav{gap:16px;align-items:center}
+.public-center-page>header nav a{font-size:14px;white-space:nowrap}
+.public-center-page>header nav a.button{min-height:44px;border-radius:10px;padding:10px 18px;font-weight:650}
+.public-center-page main.shell.info-page{max-width:1160px;width:calc(100% - 48px);padding:0;margin:48px auto 64px}
+.public-center-page article.center-landing{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.public-center-page .center-landing-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:64px;align-items:start}
+.public-center-page .center-intro{padding:20px 0 0;min-width:0}
+.public-center-page h1{font-size:clamp(32px,3.5vw,48px);font-weight:750;line-height:1.13;letter-spacing:-1.4px;margin:0 0 24px;max-width:15ch;text-wrap:balance}
+.public-center-page .welcome-lead{font-size:18px;line-height:1.7;margin:0;max-width:45ch;color:#4e5e73}
+.public-center-page .center-intro .actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 20px}
+.public-center-page .actions .button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:10px;font-size:15px;font-weight:650;line-height:1.4;text-decoration:none}
+.public-center-page .center-help{font-size:14px;line-height:1.75;color:#56657a;margin:12px 0;max-width:52ch}
+.public-center-page a{text-underline-offset:3px}
+.public-center-page a:focus-visible{outline:2px solid #b71926;outline-offset:4px}
+.public-center-page .sample-row{display:block;margin:0}
+.public-center-page .sample-text h2{font-size:21px;line-height:1.35;letter-spacing:-.3px;margin:0 0 12px}
+.public-center-page .sample-text p{font-size:15px;line-height:1.75;color:#56657a;margin:0 0 22px;max-width:55ch}
+.public-center-page .sample-row .sample-listing{padding:24px;background:#fff;border:1px solid #dce2ea;border-radius:16px;min-width:0;margin:0}
+.public-center-page .sample-listing .badge{font-size:11px;font-weight:650;letter-spacing:.04em;padding:5px 8px;border-radius:5px;background:#f1f3f6;color:#56657a}
+.public-center-page .sample-listing h3{font-size:21px;line-height:1.4;margin:14px 0 8px;letter-spacing:-.3px}
+.public-center-page .sample-listing p{font-size:14px;line-height:1.7;margin:10px 0;color:#56657a}
+.public-center-page .sample-listing .price{font-size:32px;font-weight:750;line-height:1.2;letter-spacing:-.7px;color:#202b3b;margin:20px 0 12px}
+.public-center-page .sample-listing .card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding-top:18px;border-top:1px solid #e4e8ee}
+.public-center-page .sample-listing .card-actions a{display:inline-flex;justify-content:center;align-items:center;min-height:40px;padding:9px 12px;margin:0;border:1px solid #d1d8e1;border-radius:8px;font-size:12px;font-weight:600;line-height:1.5;background:white;color:#202b3b}
+.public-center-page .sample-listing .card-actions a.request{background:#b71926;border-color:#b71926;color:white}
+.public-center-page .center-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:steps;list-style:none;padding:24px 0;margin:44px 0;border-top:1px solid #dce2ea;border-bottom:1px solid #dce2ea}
+.public-center-page .center-steps li{display:flex;align-items:center;gap:12px;min-width:0;margin:0;padding:0 20px;border:0;border-right:1px solid #dce2ea;border-radius:0;background:transparent;font-size:14px;line-height:1.6;font-weight:650;counter-increment:steps}
+.public-center-page .center-steps li:first-child{padding-left:0}.public-center-page .center-steps li:last-child{border-right:0;padding-right:0}
+.public-center-page .center-steps li:before{content:counter(steps);display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:#f8e8ec;color:#ac1b2a;font-size:14px;font-weight:700}
+.public-center-page .center-details{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.public-center-page .center-details h2{font-size:23px;line-height:1.4;letter-spacing:-.4px;margin:0 0 16px}
+.public-center-page .center-details p{font-size:15px;line-height:1.85;color:#56657a;max-width:58ch;margin:12px 0}
+.public-center-page .center-details .actions{margin:22px 0 0}
+.public-center-page .site-footer{padding:26px max(24px,calc((100% - 1160px)/2));gap:24px}
+.public-center-page .footer-brand,.public-center-page .footer-links a{font-size:12px;line-height:1.7}
+@media(max-width:960px){.public-center-page .center-landing-hero,.public-center-page .center-details{gap:32px}.public-center-page .center-steps{grid-template-columns:1fr 1fr;gap:20px 0}.public-center-page .center-steps li:nth-child(2){border-right:0}.public-center-page .center-steps li:nth-child(3){padding-left:0}}
+@media(max-width:700px){.public-center-page>header{padding:14px 20px;gap:14px}.public-center-page>header .brand-name{font-size:24px}.public-center-page>header nav{width:100%;justify-content:space-between;gap:12px}.public-center-page main.shell.info-page{width:calc(100% - 40px);margin:28px auto 40px}.public-center-page .center-landing-hero,.public-center-page .center-details{grid-template-columns:1fr;gap:32px}.public-center-page .center-intro{padding:0}.public-center-page h1{font-size:36px;max-width:16ch;letter-spacing:-1px;margin-bottom:18px}.public-center-page .welcome-lead{font-size:17px}.public-center-page .sample-row .sample-listing{padding:20px}.public-center-page .center-steps{margin:32px 0}.public-center-page .center-details{gap:32px}.public-center-page .site-footer{padding:24px 20px}}
+@media(max-width:420px){.public-center-page .center-intro .actions>a{flex:1 1 100%}.public-center-page .center-steps{grid-template-columns:1fr;gap:0;padding:0}.public-center-page .center-steps li,.public-center-page .center-steps li:first-child,.public-center-page .center-steps li:last-child{padding:14px 0;border:0;border-bottom:1px solid #dce2ea}.public-center-page .center-steps li:last-child{border-bottom:0}.public-center-page .sample-listing .card-actions a{flex:1 1 calc(50% - 8px)}}
