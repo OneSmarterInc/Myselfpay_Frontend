@@ -30,6 +30,7 @@ import {
 } from "./directory-list.js";
 import AccountMenu from "./AccountMenu.jsx";
 import RequestNotifications from "./RequestNotifications.jsx";
+import "./workspace-polish.css";
 import { readLastSearch, saveLastSearch } from "./last-search.js";
 import {
   memberLabel,
@@ -1435,7 +1436,7 @@ export default function App() {
     <div onClick={click} onSubmit={submit} ref={form} className={"app-root " + (nativeApp ? "native-app " : memberFrame ? "member-workspace " : "") + (view === "center" ? "center-dashboard-active" : view === "dashboard" && account && account.tenant !== "guest" ? "dashboard-active" : linkedBooking ? "booking-link-layout" : "")}>
       {nativeApp ? <NativeAppHeader account={account} view={view} busy={busy||boot} onSearch={()=>openNativeSearch()} onHome={()=>navigate("home")} onDirectory={()=>setDialog({type:"directory"})} onSignOut={logout}/> : (
       <header className="site-header">
-        {(memberFrame || (view === "center" && centerSession)) && <button type="button" className="side-toggle" aria-label="Open menu" aria-expanded={sideOpen} onClick={()=>view === "center" ? window.dispatchEvent(new Event("msp-side-toggle")) : setSideOpen(o=>!o)}>â˜°</button>}
+        {(memberFrame || (view === "center" && centerSession)) && <button type="button" className="side-toggle" aria-label="Open menu" aria-expanded={sideOpen} onClick={()=>view === "center" ? window.dispatchEvent(new Event("msp-side-toggle")) : setSideOpen(o=>!o)}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>}
         <a
           className="brand"
           id="brandHome"

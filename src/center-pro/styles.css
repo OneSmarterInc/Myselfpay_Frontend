@@ -1685,3 +1685,27 @@
 @media(max-width:900px){.center-pro-root .request-details-page.is-ready{grid-template-columns:minmax(0,1fr)}}
 
 .center-pro-root .request-details-page.is-ready>.request-scheduling{margin:0;min-width:0}
+
+/* Time groups keep their full controls readable on narrow screens. */
+.center-pro-root .hours-panel .hours-row > div { min-width:0; }
+@media(max-width:600px) {
+ .center-pro-root .hours-panel .hours-row { grid-template-columns:minmax(0,1fr) auto; gap:12px 16px; padding:18px 0; }
+ .center-pro-root .hours-panel .hours-row > div { grid-column:1 / -1; width:100%; }
+ .center-pro-root .hours-panel .working-time-input { width:100%; max-width:none; }
+ .center-pro-root .hours-panel .working-time-input select { flex:1 1 0; font-size:16px; min-height:44px; }
+ .center-pro-root .hours-panel .working-time-input select:last-child { flex:0 0 76px; }
+ .center-pro-root .hours-panel .hours-time-label { display:block; margin-bottom:6px; }
+}
+
+@media(max-width:600px) {
+ .center-pro-root.workspace-layout,
+ .center-pro-root.workspace-layout.appointment-layout { padding-top:128px; }
+ .center-pro-root.workspace-layout .site-header,
+ .center-pro-root.workspace-layout.appointment-layout .site-header { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:44px 44px; height:128px; padding:14px 16px; gap:12px; }
+ .center-pro-root.workspace-layout .header-brand { min-width:0; gap:12px; }
+ .center-pro-root.workspace-layout .header-actions { width:100%; min-width:0; justify-content:flex-end; flex-wrap:nowrap; gap:10px; overflow-x:auto; }
+ .center-pro-root.workspace-layout .header-actions button { flex-shrink:0; }
+ .center-pro-root.workspace-layout .navbar-center-name { max-width:calc(100vw - 110px); font-size:13px; }
+ .center-pro-root.workspace-layout .brand b { font-size:23px; }
+ .center-pro-root.workspace-layout .brand img { width:34px; height:38px; }
+}
