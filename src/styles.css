@@ -355,3 +355,17 @@ header nav a.center-door{border:1px solid #b01b23;border-radius:9px;padding:8px 
 .facility-reference>.facility-questions-card{margin:20px 0;padding:24px}.facility-questions-card h2{font-size:19px;margin:0 0 14px}.facility-questions-card .checklist{columns:2;column-gap:40px;padding-left:20px}.facility-questions-card li{break-inside:avoid;font-size:15px;line-height:1.55;margin-bottom:12px}@media(max-width:800px){.facility-questions-card .checklist{columns:1}.facility-reference>.facility-questions-card{padding:20px}}
 
 .zip-results-notice{margin:0 0 16px;border-radius:10px;padding:16px 20px}.zip-results-notice p{margin:6px 0 0;font-size:14px;line-height:1.6}
+
+/* Confirmed appointment and request details share the available workspace. */
+main.shell:has(.confirmed-request-page){max-width:1200px;width:100%}
+.reference-request-page.confirmed-request-page{max-width:1120px;width:100%}
+.confirmed-request-page .flow-status-hero{max-width:760px;margin:0 auto;padding-bottom:24px}
+.confirmed-request-columns{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start;margin:16px 0 24px}
+.confirmed-request-columns>.flow-card{margin:0;min-width:0;padding:24px}
+.confirmed-request-columns .flow-receipt-details summary{font-size:18px;font-weight:700;line-height:1.4}
+.confirmed-request-columns .booking-summary{margin:20px 0 0}
+.confirmed-request-columns .booking-summary dd{overflow-wrap:anywhere}
+.confirmed-request-columns .flow-card-actions{display:flex;gap:12px;flex-wrap:wrap}
+.confirmed-request-columns .flow-card-actions>a{flex:1;min-width:130px}
+.confirmed-request-page .flow-page-actions{position:static;max-width:400px;margin:24px auto 0}
+@media(max-width:900px){.confirmed-request-columns{grid-template-columns:minmax(0,1fr);gap:18px}.confirmed-request-columns>.flow-card{padding:20px}}

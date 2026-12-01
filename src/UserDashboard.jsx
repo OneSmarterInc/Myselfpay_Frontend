@@ -370,7 +370,7 @@ export default function UserDashboard({ account, onAccountChanged }) {
                     {[["open","New",open],["approved","Time confirmed",stats.scheduled||0],["closed","Closed",total-open-(stats.scheduled||0)],["all","Total",total]].map(([key,label,count])=><button type="button" key={key} aria-pressed={tab===key} disabled={loading} onClick={()=>select(key)}>{label}<strong>{count}</strong></button>)}
                   </div>
                   <div className="patient-request-panel">
-                  <div className="patient-panel-heading"><div><h2>{{open:'New requests',approved:'Time confirmed',closed:'Closed requests',all:'All requests'}[tab]}</h2><p>{value.requests.length} {value.requests.length===1?'request':'requests'}{value.pages>1?' on this page':''}</p></div><div className="patient-sync"><span role="status">{updated?`Updated ${updated.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}`:''}</span><button type="button" disabled={loading} onClick={()=>setRefresh(n=>n+1)}>Refresh</button></div></div>
+                  <div className="patient-panel-heading"><div><h2>{{open:'New requests',approved:'Time confirmed',closed:'Closed requests',all:'All requests'}[tab]}</h2><p>{value.requests.length} {value.requests.length===1?'request':'requests'}{value.pages>1?' on this page':''}</p></div><div className="patient-sync"><span role="status">{updated?`Updated ${updated.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}`:''}</span></div></div>
                   {!value.requests.length && (
                     <div className="dashboard-empty">
                       <span className="dashboard-empty-icon" aria-hidden="true">

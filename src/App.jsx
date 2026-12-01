@@ -1457,7 +1457,7 @@ export default function App() {
           </span>
         </a>
         <nav>
-          <a className="center-door" href="/for-imaging-centers">For imaging centers</a>
+          <a className="center-door" href="https://play.google.com/store/apps/details?id=com.onesmarter.myselfpay" target="_blank" rel="noopener noreferrer">Download app</a>
           <button id="faqLink" type="button" hidden={isMember || (view === "center" && !!centerSession)}>FAQ</button>
           <button id="history" hidden>
             Saved conversations
