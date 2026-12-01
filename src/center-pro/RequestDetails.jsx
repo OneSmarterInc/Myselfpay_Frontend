@@ -1,3 +1,4 @@
+import { formatPhone } from "../center-phone.js";
 import Icon from "./Icon.jsx";
 import { useEffect, useState } from "react";
 import { api } from "./api.js";
@@ -81,6 +82,8 @@ export default function RequestDetails({ center, id, navigate }) {
               <dl>
                 <dt>Patient</dt>
                 <dd>{booking.data.patient_name}</dd>
+                <dt>Mobile number</dt>
+                <dd>{booking.data.contact_hidden ? "Hidden for closed requests" : booking.data.patient_phone ? <a href={`tel:${String(booking.data.patient_phone).replace(/[^+0-9]/g,"")}`}>{formatPhone(booking.data.patient_phone)}</a> : "Not provided"}</dd>
                 <dt>Exam</dt>
                 <dd>{booking.data.exam}</dd>
                 <dt>Agreed price</dt>
