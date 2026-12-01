@@ -255,7 +255,7 @@ function PeriodChoice({ center, onCreated, group, index, selected, onSelect, tim
       {group.count > group.page_size && <Pagination count={group.count} page={group.page} size={group.page_size} onPage={onPage} />}
       {slot && <><p className={slot.selectable ? "no-overlap" : "choice-conflict"}>{slot.selectable ? "Available for confirmation" : "Unavailable. Select another time."}</p><SlotOverlaps slot={slot} timezone={timezone} /></>}
     </>}
-    {center.role==='staff'&&group.can_add_slot&&<PreferredSlotSetup group={group} center={center} onCreated={onCreated}/>}
+    {['staff','owner'].includes(center.role)&&group.can_add_slot&&<PreferredSlotSetup group={group} center={center} onCreated={onCreated}/>}
   </div>;
 }
 

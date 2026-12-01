@@ -337,8 +337,8 @@ export function AdminPages({ route, navigate }) {
 }
 
 export function Scheduling({ center, route, navigate }) {
-  if (center.role !== "staff")
-    return <Alert error>Staff access is required.</Alert>;
+  if (!["staff", "owner"].includes(center.role))
+    return <Alert error>Center owner or staff access is required.</Alert>;
   return <Hours center={center} />;
 }
 function Hours({ center }) {
@@ -596,8 +596,8 @@ export function Rescue({ center }) {
       setBusy(false);
     }
   }
-  if (center.role !== "staff")
-    return <Alert error>Staff access is required.</Alert>;
+  if (!["staff", "owner"].includes(center.role))
+    return <Alert error>Center owner or staff access is required.</Alert>;
   return (
     <>
       <LoadState resource={resource} />
@@ -859,8 +859,8 @@ export function Estimates({ center, bookingId, navigate }) {
       setBusy(false);
     }
   }
-  if (center.role !== "staff")
-    return <Alert error>Staff access is required.</Alert>;
+  if (!["staff", "owner"].includes(center.role))
+    return <Alert error>Center owner or staff access is required.</Alert>;
   return (
     <div className="estimate-workspace">
       <button

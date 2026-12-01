@@ -106,6 +106,7 @@ export function Drawer({ open, onClose, onNavigate, route, role }) {
         : [
             ["overview", "Overview"],
             ["inbox", "Inbox"],
+            ["availability", "Scheduling"],
             ["self-pay-prices", "Self-pay prices"],
             ["profiles", "Center profiles"],
             ["pricing", "Price comparison"],
@@ -174,7 +175,7 @@ export function Drawer({ open, onClose, onNavigate, route, role }) {
 
 export function WorkspaceSections({ route, role }) {
   const groups = [
-    ...(role === "staff" ? [{ label: "Scheduling", items: [["working-hours", "Working hours"]], aliases: ["availability"] }] : []),
+    ...(["staff", "owner"].includes(role) ? [{ label: "Scheduling", items: [["working-hours", "Working hours"]], aliases: ["availability"] }] : []),
   ];
   const group = groups.find(g => g.items.some(([path]) => path === route) || g.aliases.includes(route));
   if (!group || group.items.length < 2) return null;
