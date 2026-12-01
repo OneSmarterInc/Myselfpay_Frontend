@@ -1197,7 +1197,7 @@ function RequestDetail({ request, busy, onBack, onAction, onSave }) {
               ))}
             </div>
           )}
-          {!request.contact_hidden && approvalReady(appointment) && <div className="cw-time-confirm"><button type="button" className="cw-primary" disabled={busy} onClick={()=>onAction(request.id,"scheduled",appointment)}><Icon name="check"/> Confirm time</button></div>}
+          {!request.contact_hidden && <div className="cw-time-confirm"><span className="cw-subtle">{approvalReady(appointment) ? "Ready to confirm the selected appointment time." : "Select a preferred time or enter an alternative to confirm."}</span><button type="button" className="cw-primary cw-confirm-request" disabled={busy || !approvalReady(appointment)} onClick={()=>onAction(request.id,"scheduled",appointment)}><Icon name="check"/> {busy ? "Confirming…" : "Confirm request"}</button></div>}
           <section className="cw-price-note">
             <span>Exam</span>
             <p>
