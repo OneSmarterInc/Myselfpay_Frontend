@@ -1,4 +1,3 @@
-import { Rescue } from "./CompletePages.jsx";
 import { useEffect, useState } from "react";
 import { requestQuery } from "./api.js";
 import { useResource } from "./useResource.js";
@@ -41,9 +40,6 @@ export default function Requests({ center, navigate, initialStatus = "" }) {
           handled by the center.
         </p></div>
       </div>
-      {center.role === "staff" && <div id="self-pay-link-form">
-        <Rescue center={center} />
-      </div>}
       <section className="panel data-panel" aria-label="Booking requests">
         <div className="filters">
           <label>
