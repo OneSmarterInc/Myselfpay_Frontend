@@ -1800,3 +1800,8 @@
 .center-workspace .cw-price-form .cw-money:focus-within {
  border-color:#526782; box-shadow:none; outline:2px solid #526782; outline-offset:2px;
 }
+
+.center-workspace .cw-contact-actions{margin-top:20px;padding-top:18px;border-top:1px solid #e1e6ee}
+.center-workspace .cw-contact-actions .cw-reason{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.center-workspace .cw-contact-actions button{min-height:44px;width:auto}
+.center-workspace .cw-time-confirm{display:flex;justify-content:flex-end;margin-top:18px}

@@ -1197,6 +1197,7 @@ function RequestDetail({ request, busy, onBack, onAction, onSave }) {
               ))}
             </div>
           )}
+          {!request.contact_hidden && approvalReady(appointment) && <div className="cw-time-confirm"><button type="button" className="cw-primary" disabled={busy} onClick={()=>onAction(request.id,"scheduled",appointment)}><Icon name="check"/> Confirm time</button></div>}
           <section className="cw-price-note">
             <span>Exam</span>
             <p>
@@ -1240,45 +1241,7 @@ function RequestDetail({ request, busy, onBack, onAction, onSave }) {
                   </dd>
                 </div>
               </dl>
-            </>
-          )}
-        </aside>
-      </div>
-      {!request.contact_hidden && (
-        <section className="cw-decision">
-          <div>
-            <h3>Call the patient, then record the time</h3>
-            <p>
-              Pick one of the patient’s windows or another time. The patient
-              sees the result in My requests.
-            </p>
-            {picked && (
-              <p className="cw-preview">
-                The patient will see: “Your {[request.service, request.exam].filter(Boolean).join(" ") || "exam"} at{" "}
-                {request.clinic_name} is set for {approvedSlotLabel(picked)}.”
-              </p>
-            )}
-            {!approvalReady(appointment) && (
-              <p className="cw-subtle">Pick a time above to confirm.</p>
-            )}
-          </div>
-          <div className="cw-decision-actions">
-            <button
-              type="button"
-              className="cw-primary"
-              disabled={busy || !approvalReady(appointment)}
-              onClick={() => onAction(request.id, "scheduled", appointment)}
-            >
-              <Icon name="check" />
-              Confirm time
-            </button>
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => onAction(request.id, "voicemail")}
-            >
-              Left a message
-            </button>
+              <div className="cw-contact-actions">
             {declining ? (
               <span className="cw-reason">
                 <label htmlFor="cantReason">Reason</label>
@@ -1312,9 +1275,11 @@ function RequestDetail({ request, busy, onBack, onAction, onSave }) {
                 Can’t schedule
               </button>
             )}
-          </div>
-        </section>
-      )}
+              </div>
+            </>
+          )}
+        </aside>
+      </div>
     </div>
   );
 }
