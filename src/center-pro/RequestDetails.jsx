@@ -52,6 +52,11 @@ export default function RequestDetails({ center, id, navigate }) {
   const slot = availability.data?.flatMap(s => s.slots || [s]).find((s) => String(s.id) === selected);
   return (
     <>
+      {booking.data?.status === "confirmed" && !booking.loading && !booking.error && <section className="panel request-confirmed-top">
+        <h2>Appointment confirmed</h2>
+        <ConfirmedAppointment request={booking.data} center={center}/>
+        <button onClick={() => navigate("schedule")}>View confirmed requests</button>
+      </section>}
       <button className="text-button" onClick={() => navigate("requests")}>
         <Icon name="back" /> Back to requests
       </button>
@@ -71,7 +76,7 @@ export default function RequestDetails({ center, id, navigate }) {
         <Alert error>{booking.error}</Alert>
       ) : (
         booking.data && (
-          <div className="detail-grid request-layout">
+          <div className={`detail-grid request-layout${booking.data.status === "confirmed" ? " request-layout-confirmed" : ""}`}>
             <section className="panel request-summary">
               <div className="request-summary-heading"><h2>{booking.data.reference}</h2><Status value={booking.data.status} /></div>
               <dl>
@@ -97,22 +102,13 @@ export default function RequestDetails({ center, id, navigate }) {
                 )}
               </dl>
             </section>
-            <section className="panel request-scheduling">
+            {booking.data.status !== "confirmed" && <section className="panel request-scheduling">
               <h2>
-                {booking.data.status === "closed" ? (booking.data.closed_status === "cancelled" ? "Request canceled" : "Request closed") : booking.data.status === "confirmed"
-                  ? "Appointment confirmed"
-                  : review
+                {booking.data.status === "closed" ? (booking.data.closed_status === "cancelled" ? "Request canceled" : "Request closed") : review
                     ? "Review appointment"
                     : "Choose a patient slot"}
               </h2>
-              {booking.data.status === "closed" ? <ClosedRequest request={booking.data} center={center}/> : booking.data.status === "confirmed" ? (
-                <>
-                  <ConfirmedAppointment request={booking.data} center={center}/>
-                  <button onClick={() => navigate("schedule")}>
-                    View confirmed requests
-                  </button>
-                </>
-              ) : !["staff", "owner"].includes(center.role) ? (
+              {booking.data.status === "closed" ? <ClosedRequest request={booking.data} center={center}/> : !["staff", "owner"].includes(center.role) ? (
                 <p>
                   Staff assigned to this center can select a slot and confirm
                   this request.
@@ -195,7 +191,7 @@ export default function RequestDetails({ center, id, navigate }) {
                 </form>
               )}
               {booking.data.status === "pending" && ["staff","owner"].includes(center.role) && <AlternativeTime center={center} id={id} onSaved={()=>{setSaved(true);setRefresh(n=>n+1)}} />}
-            </section>
+            </section>}
           </div>
         )
       )}

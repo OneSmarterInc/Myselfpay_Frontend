@@ -1674,3 +1674,6 @@
 .center-pro-root .confirmed-appointment-summary dl{margin-bottom:24px}
 
 .center-pro-root .closed-request-notice{padding:16px 18px;background:#fff3e3;border:1px solid #efdbb7;border-radius:8px;color:#714b16;font-size:14px;line-height:1.6;margin:18px 0 22px}
+
+.center-pro-root .request-confirmed-top{margin:0 0 24px}
+.center-pro-root .detail-grid.request-layout-confirmed{grid-template-columns:minmax(0,1fr)}
