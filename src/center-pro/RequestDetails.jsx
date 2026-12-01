@@ -112,7 +112,7 @@ export default function RequestDetails({ center, id, navigate }) {
               </h2>
               {booking.data.status === "confirmed" ? (
                 <>
-
+                  <ConfirmedAppointment request={booking.data} center={center}/>
                   <button onClick={() => navigate("schedule")}>
                     View confirmed requests
                   </button>
@@ -206,6 +206,17 @@ export default function RequestDetails({ center, id, navigate }) {
       )}
     </>
   );
+}
+
+function ConfirmedAppointment({request,center}) {
+ const appointment=request.confirmed_appointment || request.slot&&!request.slot.resource?.startsWith('Imported appointment ')&&{...request.slot,timezone:center.timezone,kind:'exact'};
+ const zone=appointment?.timezone||center.timezone;
+ const date=appointment?new Intl.DateTimeFormat('en-US',{timeZone:zone,weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(new Date(appointment.starts_at)):'';
+ const clock=value=>new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'numeric',minute:'2-digit'}).format(new Date(value));
+ return <div className="confirmed-appointment-summary">
+  {appointment?<div className="confirmed-appointment-time"><strong>{date}</strong><p>{clock(appointment.starts_at)}{appointment.ends_at?` – ${clock(appointment.ends_at)}`:' · End time not recorded'}</p><span>{zone}{appointment.kind==='window'?' · Confirmed time window':''}</span></div>:<p>Confirmed appointment time was not recorded.</p>}
+  <dl><dt>Request</dt><dd>{request.reference}</dd><dt>Patient</dt><dd>{request.patient_name}</dd><dt>Mobile number</dt><dd>{request.patient_phone?<a href={`tel:${String(request.patient_phone).replace(/[^+0-9]/g,'')}`}>{formatPhone(request.patient_phone)}</a>:'Not provided'}</dd><dt>Exam</dt><dd>{request.exam}</dd><dt>Agreed price</dt><dd>{money(request.price_snapshot)}</dd>{appointment?.resource&&<><dt>Scanner / resource</dt><dd>{appointment.resource}</dd></>}<dt>Request received</dt><dd>{dateTime(request.created_at,zone)}</dd><dt>Confirmed on</dt><dd>{request.confirmed_at?dateTime(request.confirmed_at,zone):'Not recorded'}</dd>{request.confirmed_by&&<><dt>Confirmed by</dt><dd>{request.confirmed_by}</dd></>}</dl>
+ </div>;
 }
 
 function slotRange(slot, timezone) {

@@ -1666,3 +1666,9 @@
 .center-pro-root .incoming-status-tabs button{min-height:44px;padding:10px 16px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#172b42;font-size:14px}
 .center-pro-root .incoming-status-tabs button[aria-pressed=true]{background:#202629;border-color:#202629;color:#fff}
 @media(max-width:600px){.center-pro-root .incoming-status-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.center-pro-root .incoming-status-tabs button{padding:10px 8px;font-size:13px}}
+
+.center-pro-root .confirmed-appointment-time{padding:20px;border:1px solid #cfe4d9;background:#f1f8f4;border-radius:10px;margin:18px 0 22px}
+.center-pro-root .confirmed-appointment-time>strong{display:block;font-size:18px;line-height:1.5}
+.center-pro-root .confirmed-appointment-time>p{font-size:22px;font-weight:650;line-height:1.4;margin:6px 0;color:#18523b}
+.center-pro-root .confirmed-appointment-time>span{font-size:13px;color:#52627a}
+.center-pro-root .confirmed-appointment-summary dl{margin-bottom:24px}
