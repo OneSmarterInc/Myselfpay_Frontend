@@ -31,6 +31,8 @@ export default function RequestNotifications({ accountId, onAll }) {
   const [open, setOpen] = useState(false);
   const [items, setItems] = useState([]);
   const [read, setRead] = useState(() => savedReads(storageKey));
+  const dismissedKey = `${storageKey}:dismissed`;
+  const [dismissed, setDismissed] = useState(() => savedReads(dismissedKey));
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const root = useRef(null);
@@ -49,8 +51,7 @@ export default function RequestNotifications({ accountId, onAll }) {
           setError("");
         }
       } catch {
-        if (active)
-          setError("Couldn’t load notifications. Please try again.");
+        if (active) setError("Couldn’t load notifications. Please try again.");
       } finally {
         pending = false;
         if (active) setLoading(false);
@@ -96,7 +97,21 @@ export default function RequestNotifications({ accountId, onAll }) {
       /* Reading still works when browser storage is unavailable. */
     }
   }
-  const unread = items.filter(
+  function clearAll() {
+    const keys = [
+      ...new Set([...dismissed, ...items.map(notificationKey)]),
+    ].slice(-200);
+    setDismissed(keys);
+    try {
+      localStorage.setItem(dismissedKey, JSON.stringify(keys));
+    } catch {
+      /* Dismiss for this session when storage is unavailable. */
+    }
+  }
+  const visibleItems = items.filter(
+    (item) => !dismissed.includes(notificationKey(item)),
+  );
+  const unread = visibleItems.filter(
     (item) => !read.includes(notificationKey(item)),
   ).length;
   return (
@@ -155,14 +170,25 @@ export default function RequestNotifications({ accountId, onAll }) {
               ×
             </button>
           </div>
-          {unread > 0 && (
-            <button
-              type="button"
-              className="notification-read"
-              onClick={() => markRead(items)}
-            >
-              Mark all as read
-            </button>
+          {visibleItems.length > 0 && !loading && !error && (
+            <div className="notification-actions">
+              {unread > 0 && (
+                <button
+                  type="button"
+                  className="notification-read"
+                  onClick={() => markRead(visibleItems)}
+                >
+                  Mark all as read
+                </button>
+              )}
+              <button
+                type="button"
+                className="notification-read"
+                onClick={clearAll}
+              >
+                Clear all
+              </button>
+            </div>
           )}
           <div className="notification-items">
             {error ? (
@@ -182,13 +208,13 @@ export default function RequestNotifications({ accountId, onAll }) {
               <p className="notification-empty" role="status">
                 Loading notifications…
               </p>
-            ) : !items.length ? (
-              <div className="notification-empty">
+            ) : !visibleItems.length ? (
+              <div className="notification-empty" role="status">
                 <strong>You’re all caught up</strong>
                 <p>Your request updates will appear here.</p>
               </div>
             ) : (
-              items.map((item) => (
+              visibleItems.map((item) => (
                 <a
                   key={item.id}
                   className={`notification-item${read.includes(notificationKey(item)) ? "" : " is-unread"}`}
