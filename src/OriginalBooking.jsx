@@ -558,9 +558,8 @@ function ReceiptCancel({ id, facility, confirmed, onCancelled }) {
         </>
       ) : (
         <div className="request-cancel-row">
-          <a className="flow-outline request-find-another" href="#search">Find another facility</a>
-          <button type="button" className="link-button request-cancel-link" onClick={() => setAsking(true)}>
-            {confirmed ? "Cancel this appointment" : "Cancel request"}
+          <button type="button" className="flow-outline request-cancel-button" onClick={() => setAsking(true)}>
+            Cancel request
           </button>
         </div>
       )}

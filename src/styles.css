@@ -390,3 +390,11 @@ html{scrollbar-gutter:stable}
 .member-workspace .member-sidebar{top:0;height:100dvh}
 .member-workspace .notification-panel{top:calc(var(--header-h) + 8px)}
 }
+
+.reference-request-page .flow-page-actions{max-width:700px;margin:24px auto 0;align-items:flex-start;flex-wrap:wrap;gap:14px}
+.reference-request-page .flow-page-actions>.request-cancel{flex:1;min-width:0;margin:0;padding:0;border:0}
+.reference-request-page .request-cancel-row{display:block}
+.reference-request-page .request-cancel-button{background:#b01b23;border-color:#b01b23;color:#fff!important;width:100%}
+.reference-request-page .request-cancel-button:hover{background:#8d1420!important;border-color:#8d1420}
+.reference-request-page .flow-page-actions .request-cancel-actions{flex-direction:column}
+@media(max-width:600px){.reference-request-page .flow-page-actions{flex-direction:column;align-items:stretch}.reference-request-page .flow-page-actions>.request-cancel{width:100%}}
