@@ -339,11 +339,7 @@ export function AdminPages({ route, navigate }) {
 export function Scheduling({ center, route, navigate }) {
   if (center.role !== "staff")
     return <Alert error>Staff access is required.</Alert>;
-  return route === "working-hours" ? (
-    <Hours center={center} />
-  ) : (
-    <Availability center={center} navigate={navigate} />
-  );
+  return <Hours center={center} />;
 }
 function Hours({ center }) {
   const resource = useResource(`/centers/${center.id}/hours`),

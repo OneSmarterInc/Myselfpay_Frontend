@@ -26,7 +26,7 @@ export default function Dashboard({ center, navigate }) {
 
   const shortcuts = admin ? [] : staff ? [
 
-    ["availability", "Availability", "Create and manage appointment slots"],
+    ["working-hours", "Working hours", "Set your weekly opening and closing times"],
 
     ["rescue", "Self-pay links", "Create a patient request link"],
 

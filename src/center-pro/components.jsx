@@ -174,10 +174,10 @@ export function Drawer({ open, onClose, onNavigate, route, role }) {
 
 export function WorkspaceSections({ route, role }) {
   const groups = [
-    ...(role === "staff" ? [{ label: "Scheduling", items: [["availability", "Available slots"], ["working-hours", "Working hours"]], aliases: [] }] : []),
+    ...(role === "staff" ? [{ label: "Scheduling", items: [["working-hours", "Working hours"]], aliases: ["availability"] }] : []),
   ];
   const group = groups.find(g => g.items.some(([path]) => path === route) || g.aliases.includes(route));
-  if (!group) return null;
+  if (!group || group.items.length < 2) return null;
   const active = route === "rescue" ? "requests" : route;
   return <nav className="workspace-sections no-print" aria-label={`${group.label} sections`}>
     {group.items.map(([path, label]) => <a key={path} href={`#center-pro/${path}`} aria-current={active === path ? "page" : undefined}>{label}</a>)}
