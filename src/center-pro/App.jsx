@@ -286,13 +286,13 @@ export default function App() {
             </div>}
             <WorkspaceSections route={route} role={center.role} />
             <div key={center.id + ":" + route}>
-              {route === "previous-scans" ? <PreviousScans center={center} /> : route === "nearby-companies" ? <NearbyCompanies center={center} /> : center.role === "owner" && ["inbox", "self-pay-prices", "profiles"].includes(route) ? (
+              {route === "previous-scans" ? <PreviousScans center={center} /> : route === "nearby-companies" ? <NearbyCompanies center={center} /> : center.role === "owner" && ["self-pay-prices", "profiles"].includes(route) ? (
                 <CenterWorkspace embedded ownerCenterId={center.id} initialTab={{inbox:"open","self-pay-prices":"prices",profiles:"profile"}[route]} onLogin={()=>navigate("sign-in")} />
               ) : route === "help" ? (
                 <section className="panel"><CenterFaq /><a href="/contact">Contact MySelfPay</a></section>
               ) : route === "overview" ? (
                 <Overview center={center} navigate={navigate} />
-              ) : route === "requests" || route === "schedule" ? (
+              ) : route === "inbox" || route === "requests" || route === "schedule" ? (
                 <Requests
                   center={center}
                   navigate={navigate}

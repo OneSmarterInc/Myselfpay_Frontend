@@ -40,6 +40,9 @@ export default function Requests({ center, navigate, initialStatus = "" }) {
           handled by the center.
         </p></div>
       </div>
+      <div className="incoming-status-tabs" role="group" aria-label="Request status">
+        {[["","All requests"],["pending","Needs scheduling"],["confirmed","Confirmed"],["closed","Closed"]].map(([value,label])=><button type="button" key={value} aria-pressed={status===value} onClick={()=>{setStatus(value);setPage(1)}}>{label}</button>)}
+      </div>
       <section className="panel data-panel" aria-label="Booking requests">
         <div className="filters">
           <label>
@@ -50,21 +53,6 @@ export default function Requests({ center, navigate, initialStatus = "" }) {
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Reference, patient or exam"
             />
-          </label>
-          <label>
-            Status
-            <select
-              value={status}
-              onChange={(e) => {
-                setStatus(e.target.value);
-                setPage(1);
-              }}
-            >
-              <option value="">All statuses</option>
-              <option value="pending">Needs scheduling</option>
-              <option value="confirmed">Confirmed</option>
-              <option value="closed">Closed</option>
-            </select>
           </label>
           <label>
             Sort by
