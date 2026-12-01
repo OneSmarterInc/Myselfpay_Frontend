@@ -1,3 +1,4 @@
+import { workingWindow, workingWindowLabel } from "./booking-working-hours.js";
 import { useRef, useState } from "react";
 
 export function OTPInput({ id, value, onChange, disabled, label }) {
@@ -76,7 +77,7 @@ export function TimeSlotPicker({ draft, options, onSlots, onError, disabled }) {
     anchor = start >= today && start <= max ? start : today;
   const days = [];
   for (let day = anchor; days.length < 5 && day <= max; day = addDays(day, 1)) {
-    if (![0, 6].includes(new Date(`${day}T12:00:00Z`).getUTCDay()))
+    if (["morning","afternoon"].some(period=>workingWindow(day,period,options.working_hours)))
       days.push(day);
   }
   const parts = new Intl.DateTimeFormat("en-US", {
@@ -86,6 +87,7 @@ export function TimeSlotPicker({ draft, options, onSlots, onError, disabled }) {
     hourCycle: "h23",
   }).formatToParts(new Date());
   const hour = Number(parts.find((p) => p.type === "hour")?.value || 0);
+  const minute = Number(parts.find((p) => p.type === "minute")?.value || 0);
   const full = draft.slots.length >= 3;
   function toggle(day, period) {
     const selected = draft.slots.some(
@@ -120,6 +122,7 @@ export function TimeSlotPicker({ draft, options, onSlots, onError, disabled }) {
           You picked 3. Remove one to pick another.
         </p>
       )}
+      {!days.length&&<p role="status" className="small muted">No request windows are available in this date range. Contact the facility for a time.</p>}
       <div className="time-choice-rows">
         {days.map((day) => (
           <div className="time-choice-row" key={day}>
@@ -135,8 +138,10 @@ export function TimeSlotPicker({ draft, options, onSlots, onError, disabled }) {
               const selected = draft.slots.some(
                 (s) => s.date === day && s.period === period,
               );
-              const passed = day === today && hour >= (period === "morning" ? 8 : 12);
-              const hours = period === "morning" ? "8 to noon" : "noon to 5";
+              const window=workingWindow(day,period,options.working_hours);
+              if(!window)return <span className="time-choice-unavailable" key={period} aria-label={`${period}: closed`}>Not available</span>;
+              const passed = day === today && hour*60+minute >= window.start;
+              const hours = workingWindowLabel(window);
               return (
                 <button
                   key={period}
