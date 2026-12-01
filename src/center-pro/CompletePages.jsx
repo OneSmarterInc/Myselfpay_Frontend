@@ -1,3 +1,4 @@
+import WorkingTimeInput from "./WorkingTimeInput.jsx";
 import Icon from "./Icon.jsx";
 import { activityLabel } from "./activity.js";
 import { useEffect, useState } from "react";
@@ -415,40 +416,14 @@ function Hours({ center }) {
                   />
                   Closed
                 </label>
-                <label>
+                <div>
                   <span className="hours-time-label">Opens</span>
-                  <input
-                    type="time"
-                    required
-                    disabled={row.closed}
-                    aria-label={`${days[row.weekday]} opening time`}
-                    value={row.opens.slice(0, 5)}
-                    onChange={(e) =>
-                      setRows(
-                        rows.map((r, j) =>
-                          j === i ? { ...r, opens: e.target.value } : r,
-                        ),
-                      )
-                    }
-                  />
-                </label>
-                <label>
+                  <WorkingTimeInput disabled={row.closed || busy} label={`${days[row.weekday]} opening time`} value={row.opens} onChange={value=>setRows(rows.map((r,j)=>j===i?{...r,opens:value}:r))} />
+                </div>
+                <div>
                   <span className="hours-time-label">Closes</span>
-                  <input
-                    type="time"
-                    required
-                    disabled={row.closed}
-                    aria-label={`${days[row.weekday]} closing time`}
-                    value={row.closes.slice(0, 5)}
-                    onChange={(e) =>
-                      setRows(
-                        rows.map((r, j) =>
-                          j === i ? { ...r, closes: e.target.value } : r,
-                        ),
-                      )
-                    }
-                  />
-                </label>
+                  <WorkingTimeInput disabled={row.closed || busy} label={`${days[row.weekday]} closing time`} value={row.closes} onChange={value=>setRows(rows.map((r,j)=>j===i?{...r,closes:value}:r))} />
+                </div>
               </div>
             ))}
           </div>

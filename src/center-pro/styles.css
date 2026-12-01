@@ -1649,3 +1649,9 @@
 }
 
 .center-pro-root .audit-panel tbody tr:hover{background:#fafbfc}
+
+.center-pro-root .working-time-input{display:flex;align-items:center;gap:4px;min-width:0;padding:3px 6px;border:1px solid #cbd5e1;border-radius:8px;background:#fff}
+.center-pro-root .working-time-input select{width:auto;flex:1;min-width:0;height:42px;min-height:42px;border:0;border-radius:4px;padding:6px 20px 6px 6px;background-color:transparent;font-size:15px}
+.center-pro-root .working-time-input select:last-child{flex:0 1 76px;font-weight:600}
+.center-pro-root .working-time-input:has(select:disabled){background:#f4f5f7;color:#64748b}
+.center-pro-root .working-time-input select:focus-visible{outline-offset:0}
