@@ -308,16 +308,16 @@ export default function App() {
   const sequence = useRef(0),
     form = useRef(null);
   useEffect(() => {
-    if (view !== "dashboard" || !account || account.tenant === "guest") return;
+    if (!account || account.tenant === "guest") return;
     const root = form.current;
     const header = root?.querySelector("header");
     if (!header) return;
-    const measure = () => root.style.setProperty("--portal-header-height", `${Math.ceil(header.getBoundingClientRect().height)}px`);
+    const measure = () => { const height = `${Math.ceil(header.getBoundingClientRect().height)}px`; root.style.setProperty("--portal-header-height", height); root.style.setProperty("--header-h", height); };
     measure();
     const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
     observer?.observe(header);
     window.addEventListener("resize", measure);
-    return () => {observer?.disconnect();window.removeEventListener("resize", measure);root.style.removeProperty("--portal-header-height");};
+    return () => {observer?.disconnect();window.removeEventListener("resize", measure);root.style.removeProperty("--portal-header-height");root.style.removeProperty("--header-h");};
   }, [view, account?.id, account?.tenant]);
 
   const allOffers = useMemo(
@@ -1432,7 +1432,7 @@ export default function App() {
     isMember && !nativeApp && !["center", "center-login", "login", "signup", "reset-password", "home"].includes(view) && !/^(booking|clinic)\//.test(view);
   if (view === "center" || view.startsWith("center-pro/")) return <Suspense fallback={<p role="status" style={{padding:24}}>Loading center workspace…</p>}><CenterProApp /></Suspense>;
   return (
-    <div onClick={click} onSubmit={submit} ref={form} className={"app-root " + (nativeApp ? "native-app " : "") + (view === "center" ? "center-dashboard-active" : view === "dashboard" && account && account.tenant !== "guest" ? "dashboard-active" : linkedBooking ? "booking-link-layout" : "")}>
+    <div onClick={click} onSubmit={submit} ref={form} className={"app-root " + (nativeApp ? "native-app " : memberFrame ? "member-workspace " : "") + (view === "center" ? "center-dashboard-active" : view === "dashboard" && account && account.tenant !== "guest" ? "dashboard-active" : linkedBooking ? "booking-link-layout" : "")}>
       {nativeApp ? <NativeAppHeader account={account} view={view} busy={busy||boot} onSearch={()=>openNativeSearch()} onHome={()=>navigate("home")} onDirectory={()=>setDialog({type:"directory"})} onSignOut={logout}/> : (
       <header className="site-header">
         {(memberFrame || (view === "center" && centerSession)) && <button type="button" className="side-toggle" aria-label="Open menu" aria-expanded={sideOpen} onClick={()=>view === "center" ? window.dispatchEvent(new Event("msp-side-toggle")) : setSideOpen(o=>!o)}>â˜°</button>}

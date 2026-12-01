@@ -369,3 +369,24 @@ main.shell:has(.confirmed-request-page){max-width:1200px;width:100%}
 .confirmed-request-columns .flow-card-actions>a{flex:1;min-width:130px}
 .confirmed-request-page .flow-page-actions{position:static;max-width:400px;margin:24px auto 0}
 @media(max-width:900px){.confirmed-request-columns{grid-template-columns:minmax(0,1fr);gap:18px}.confirmed-request-columns>.flow-card{padding:20px}}
+
+/* One navbar geometry across every signed-in member route. */
+html{scrollbar-gutter:stable}
+.app-root.member-workspace{--header-h:88px}
+.app-root.member-workspace>.site-header{position:sticky;top:0;z-index:20;flex:none;width:100%;height:88px;min-height:88px;padding:16px 24px;gap:16px;flex-wrap:nowrap;box-sizing:border-box}
+.member-workspace>.site-header>.brand{flex:none}
+.member-workspace>.site-header>nav{display:flex;width:auto;margin-left:auto;gap:12px;flex-wrap:nowrap;align-items:center}
+.member-workspace>.site-header .brand-logo{width:44px;height:44px}
+.member-workspace>.site-header .brand-name{font-size:26px}
+.member-workspace .member-sidebar{top:var(--header-h);height:calc(100dvh - var(--header-h))}
+@media(max-width:700px){
+.app-root.member-workspace{--header-h:128px}
+.app-root.member-workspace>.site-header{height:128px;min-height:128px;display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:44px 44px;gap:12px;padding:14px 16px}
+.member-workspace>.site-header>.side-toggle{margin:0;width:44px;height:44px}
+.member-workspace>.site-header>.brand{min-width:0}
+.member-workspace>.site-header .brand-logo{width:34px;height:34px}
+.member-workspace>.site-header .brand-name{font-size:23px}
+.member-workspace>.site-header>nav{grid-column:1 / -1;justify-content:flex-end;gap:10px;width:100%;margin:0}
+.member-workspace .member-sidebar{top:0;height:100dvh}
+.member-workspace .notification-panel{top:calc(var(--header-h) + 8px)}
+}
