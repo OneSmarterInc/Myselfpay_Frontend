@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import RequestNotifications from "./RequestNotifications.jsx";
 
 export function AppIcon({ name, ...props }) {
   const paths = {
@@ -42,6 +43,9 @@ export function NativeAppHeader({
   onHome,
   onDirectory,
   onSignOut,
+  onRequests,
+  onProfile,
+  dashboardTab,
 }) {
   const drawer = useRef(null),
     [open, setOpen] = useState(false);
@@ -51,7 +55,7 @@ export function NativeAppHeader({
     setOpen(false);
   };
   const title =
-    view === "about"
+    view === "account-faq" ? "FAQ" : view === "about"
       ? "About MySelfPay"
       : view === "privacy-terms"
         ? "Terms & Privacy"
@@ -64,7 +68,7 @@ export function NativeAppHeader({
               : view === "home"
                 ? "MySelfPay"
                 : view === "dashboard"
-                  ? "My requests"
+                  ? (dashboardTab === "profile" ? "My profile" : "My requests")
                   : view === "login"
                     ? "Log in"
                     : view === "signup"
@@ -78,7 +82,7 @@ export function NativeAppHeader({
                             : "Find imaging options";
   return (
     <>
-      <header className="native-app-header">
+      <header className={`native-app-header${member ? " has-notifications" : ""}`}>
         <button
           type="button"
           aria-label="Open navigation"
@@ -92,6 +96,7 @@ export function NativeAppHeader({
           <AppIcon name="menu" />
         </button>
         <span className="native-app-title">{title}</span>
+        {member && <RequestNotifications key={account.id} accountId={account.id} onAll={onRequests}/>}
         <button
           type="button"
           aria-label="Search imaging centers"
@@ -150,9 +155,11 @@ export function NativeAppHeader({
             </button>
           )}
           {member ? (
-            <a href="#dashboard" onClick={close}>
-              My requests
-            </a>
+            <>
+              <button type="button" onClick={() => { close(); onRequests(); }}>My requests</button>
+              <button type="button" onClick={() => { close(); onProfile(); }}>My profile</button>
+              <a href="#account-faq" onClick={close}>FAQ</a>
+            </>
           ) : (
             <>
               <a href="#login" onClick={close}>
