@@ -50,20 +50,17 @@ export default function RequestDetails({ center, id, navigate }) {
     }
   }
   const slot = availability.data?.flatMap(s => s.slots || [s]).find((s) => String(s.id) === selected);
+  const confirmed = booking.data?.status === "confirmed" && !booking.loading && !booking.error;
   return (
-    <>
-      {booking.data?.status === "confirmed" && !booking.loading && !booking.error && <section className="panel request-confirmed-top">
-        <h2>Appointment confirmed</h2>
-        <ConfirmedAppointment request={booking.data} center={center}/>
-        <button onClick={() => navigate("schedule")}>View confirmed requests</button>
-      </section>}
+    <div className={`request-details-page${confirmed ? " is-confirmed" : ""}`}>
+      <div className="request-details-main">
       <button className="text-button" onClick={() => navigate("requests")}>
         <Icon name="back" /> Back to requests
       </button>
-      <div className="page-heading request-heading">
+      {!confirmed && <div className="page-heading request-heading">
         <h1>Request details</h1>
         <p>All appointment times use {center.timezone}.</p>
-      </div>
+      </div>}
       {saved && (
         <Alert>
           Appointment confirmed. Patient notification has not been sent.
@@ -195,7 +192,13 @@ export default function RequestDetails({ center, id, navigate }) {
           </div>
         )
       )}
-    </>
+      </div>
+      {booking.data?.status === "confirmed" && !booking.loading && !booking.error && <section className="panel request-confirmed-top">
+        <h2>Appointment confirmed</h2>
+        <ConfirmedAppointment request={booking.data} center={center}/>
+        <button onClick={() => navigate("schedule")}>View confirmed requests</button>
+      </section>}
+    </div>
   );
 }
 
