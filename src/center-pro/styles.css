@@ -1655,3 +1655,9 @@
 .center-pro-root .working-time-input select:last-child{flex:0 1 76px;font-weight:600}
 .center-pro-root .working-time-input:has(select:disabled){background:#f4f5f7;color:#64748b}
 .center-pro-root .working-time-input select:focus-visible{outline-offset:0}
+
+.center-pro-root .preferred-slot-setup{margin-top:16px;padding-top:14px;border-top:1px solid #e5e9ef}
+.center-pro-root .preferred-slot-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:14px}
+.center-pro-root .preferred-slot-fields label{display:flex;flex-direction:column;gap:7px;font-size:13px;min-width:0}
+.center-pro-root .preferred-slot-fields label:last-child{grid-column:1 / -1}
+@media(max-width:600px){.center-pro-root .preferred-slot-fields{grid-template-columns:minmax(0,1fr)}}

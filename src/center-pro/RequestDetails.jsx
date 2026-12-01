@@ -170,7 +170,7 @@ export default function RequestDetails({ center, id, navigate }) {
                   <fieldset className="patient-choices">
                     <legend>Patient's preferred times</legend>
                     {availability.data.map((s, index) => s.slots ? (
-                      <PeriodChoice key={s.id} group={s} index={index} selected={selected} onSelect={setSelected} timezone={center.timezone} onPage={page => { setSelected(""); setReview(false); setPreferencePages(pages => pages.map((value,i) => i === index ? page : value)); }} />
+                      <PeriodChoice center={center} onCreated={slotId=>{setSelected(String(slotId));setReview(false);setRefresh(n=>n+1)}} key={s.id} group={s} index={index} selected={selected} onSelect={setSelected} timezone={center.timezone} onPage={page => { setSelected(""); setReview(false); setPreferencePages(pages => pages.map((value,i) => i === index ? page : value)); }} />
                     ) : (
                       <div className={"patient-choice choice-card " + (s.conflict ? "has-conflict" : !s.selectable ? "is-unavailable" : "is-available") + (selected === String(s.id) ? " is-selected" : "")} key={s.id}>
                         <div className="choice-topline">
@@ -223,13 +223,13 @@ function SlotOverlaps({ slot, timezone }) {
   </div>;
 }
 
-function PeriodChoice({ group, index, selected, onSelect, timezone, onPage }) {
+function PeriodChoice({ center, onCreated, group, index, selected, onSelect, timezone, onPage }) {
   const slot=group.slots.find(s => String(s.id) === selected);
   const date = new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(group.date+'T12:00:00Z'));
   return <div className={"patient-choice choice-card period-choice" + (group.detail ? " is-unavailable" : "")}>
-    <div className="choice-topline"><strong>Choice {index + 1} / {date}</strong><span className={"badge " + (group.detail ? "pending" : "success")}>{group.detail ? "Unavailable" : "Choose time"}</span></div>
-    <small>{group.period === "morning" ? "Morning / 8 AM - 12 PM" : "Afternoon / 12 - 5 PM"}</small>
-    {group.detail ? <p className="preference-unavailable">No available appointment in this period. Choose an alternative time below.</p> : <>
+    <div className="choice-topline"><strong>Choice {index + 1} / {date}</strong><span className={"badge " + (group.detail ? "pending" : "success")}>{group.detail ? (group.can_add_slot ? "Set exact time" : "Unavailable") : "Choose time"}</span></div>
+    <small>{group.period === "morning" ? "Morning" : "Afternoon"}{group.starts_at&&group.ends_at ? ` / ${slotRange({starts_at:group.starts_at,ends_at:group.ends_at},timezone)}` : ""}</small>
+    {group.detail ? <p className="preference-unavailable">{group.can_add_slot ? "No exact appointment slots have been added for this window yet." : group.detail}</p> : <>
       <label className="field">Exact appointment time
         <select value={slot ? selected : ""} onChange={e => onSelect(e.target.value)}>
           <option value="">Select a center slot</option>
@@ -239,9 +239,27 @@ function PeriodChoice({ group, index, selected, onSelect, timezone, onPage }) {
       {group.count > group.page_size && <Pagination count={group.count} page={group.page} size={group.page_size} onPage={onPage} />}
       {slot && <><p className={slot.selectable ? "no-overlap" : "choice-conflict"}>{slot.selectable ? "Available for confirmation" : "Unavailable. Select another time."}</p><SlotOverlaps slot={slot} timezone={timezone} /></>}
     </>}
+    {center.role==='staff'&&group.can_add_slot&&<PreferredSlotSetup group={group} center={center} onCreated={onCreated}/>}
   </div>;
 }
 
+function localTime(value,zone){const parts=new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(value));return `${parts.find(p=>p.type==='hour').value}:${parts.find(p=>p.type==='minute').value}`}
+function PreferredSlotSetup({group,center,onCreated}){
+ const [open,setOpen]=useState(false),[start,setStart]=useState(''),[end,setEnd]=useState(''),[resource,setResource]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ const min=localTime(group.starts_at,center.timezone),max=localTime(group.ends_at,center.timezone);
+ async function create(){
+  if(!start||!end||!resource.trim()){setError('Enter a start time, end time and scanner or resource.');return}
+  if(start<min||end>max||end<=start){setError(`Choose a start and end within this preferred window (${min}–${max}).`);return}
+  setBusy(true);setError('');try{
+   const saved=await api(`/centers/${center.id}/availability`,{method:'POST',body:{starts_at:`${group.date}T${start}:00`,ends_at:`${group.date}T${end}:00`,resource:resource.trim()}});
+   setOpen(false);onCreated(saved.id);
+  }catch(error){setError(error.message)}finally{setBusy(false)}
+ }
+ return <div className="preferred-slot-setup">{!open?<button type="button" onClick={()=>setOpen(true)}>Add exact time in this window</button>:<>
+  <div className="preferred-slot-fields"><label>Start time<input type="time" value={start} min={min} max={max} disabled={busy} onChange={e=>setStart(e.target.value)}/></label><label>End time<input type="time" value={end} min={start||min} max={max} disabled={busy} onChange={e=>setEnd(e.target.value)}/></label><label>Scanner / resource<input value={resource} maxLength={80} placeholder="e.g. CT scanner" disabled={busy} onChange={e=>setResource(e.target.value)}/></label></div>
+  {error&&<Alert error>{error}</Alert>}<div className="actions"><button type="button" className="primary" disabled={busy} onClick={create}>{busy?'Adding…':'Add and select time'}</button><button type="button" disabled={busy} onClick={()=>setOpen(false)}>Cancel</button></div>
+ </>}</div>;
+}
 
 function AlternativeTime({center,id,onSaved}) {
   const [form,setForm]=useState({starts_at:'',ends_at:'',resource:'',reason:'',patient_agreed:false});
