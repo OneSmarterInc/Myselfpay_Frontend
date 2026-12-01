@@ -1244,9 +1244,6 @@ function RequestDetail({ request, busy, onBack, onAction, onSave }) {
           )}
         </aside>
       </div>
-      {request.status !== "expired" && (
-        <Records request={request} busy={busy} onSave={onSave} />
-      )}
       {!request.contact_hidden && (
         <section className="cw-decision">
           <div>
