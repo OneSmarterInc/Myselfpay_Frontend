@@ -104,13 +104,13 @@ export default function RequestDetails({ center, id, navigate }) {
             </section>
             <section className="panel request-scheduling">
               <h2>
-                {booking.data.status === "confirmed"
+                {booking.data.status === "closed" ? (booking.data.closed_status === "cancelled" ? "Request canceled" : "Request closed") : booking.data.status === "confirmed"
                   ? "Appointment confirmed"
                   : review
                     ? "Review appointment"
                     : "Choose a patient slot"}
               </h2>
-              {booking.data.status === "confirmed" ? (
+              {booking.data.status === "closed" ? <ClosedRequest request={booking.data} center={center}/> : booking.data.status === "confirmed" ? (
                 <>
                   <ConfirmedAppointment request={booking.data} center={center}/>
                   <button onClick={() => navigate("schedule")}>
@@ -206,6 +206,13 @@ export default function RequestDetails({ center, id, navigate }) {
       )}
     </>
   );
+}
+
+function ClosedRequest({request,center}) {
+ const cancelled=request.closed_status==='cancelled';
+ const reason=({patient_cancelled:'The patient canceled this request.',scheduled_elsewhere:'The patient booked this exam at another facility.',no_openings:'The facility had no openings.',not_offered:'The facility does not offer this exam.',other:'The facility could not schedule this request.'})[request.closed_reason];
+ return <div className="closed-request-summary"><p className="closed-request-notice" role="status">{cancelled?'This request was canceled.':request.closed_status==='expired'?'This request has expired.':request.closed_status==='unable'?'The facility could not schedule this request.':'This request is closed.'} It cannot be confirmed.</p>
+ <dl><dt>Request</dt><dd>{request.reference}</dd><dt>Patient</dt><dd>{request.patient_name}</dd><dt>Exam</dt><dd>{request.exam}</dd><dt>Agreed price</dt><dd>{money(request.price_snapshot)}</dd><dt>{cancelled?'Canceled on':'Closed on'}</dt><dd>{request.closed_at?dateTime(request.closed_at,center.timezone):'Not recorded'}</dd><dt>Reason</dt><dd>{reason||'Not recorded'}</dd><dt>Request received</dt><dd>{dateTime(request.created_at,center.timezone)}</dd><dt>Preferred times</dt><dd>{request.preferred_windows.map(value=>typeof value==='object'?`${value.date} / ${value.period==='morning'?'Morning':'Afternoon'}`:value).join('; ')||'Not recorded'}</dd></dl></div>;
 }
 
 function ConfirmedAppointment({request,center}) {

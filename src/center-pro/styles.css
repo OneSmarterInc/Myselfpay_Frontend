@@ -1672,3 +1672,5 @@
 .center-pro-root .confirmed-appointment-time>p{font-size:22px;font-weight:650;line-height:1.4;margin:6px 0;color:#18523b}
 .center-pro-root .confirmed-appointment-time>span{font-size:13px;color:#52627a}
 .center-pro-root .confirmed-appointment-summary dl{margin-bottom:24px}
+
+.center-pro-root .closed-request-notice{padding:16px 18px;background:#fff3e3;border:1px solid #efdbb7;border-radius:8px;color:#714b16;font-size:14px;line-height:1.6;margin:18px 0 22px}
