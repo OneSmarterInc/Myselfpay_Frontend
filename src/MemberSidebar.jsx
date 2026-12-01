@@ -60,7 +60,7 @@ export default function MemberSidebar({ initials, name, detail, current, onGo, o
   };
   return (
     <aside className={"dashboard-sidebar member-sidebar" + (open ? " is-open" : "")} aria-label={label}>
-      <div className="dashboard-account-mini">
+      {groups !== memberGroups && <div className="dashboard-account-mini">
         <span className="dashboard-avatar" aria-hidden="true">
           {initials}
         </span>
@@ -68,7 +68,7 @@ export default function MemberSidebar({ initials, name, detail, current, onGo, o
           <strong>{name}</strong>
           <span>{detail}</span>
         </div>
-      </div>
+      </div>}
       <nav className="dashboard-tabs" aria-label={navLabel}>
         {groups.map((group) =>
           group.items.length === 0 ? (
@@ -121,7 +121,6 @@ export default function MemberSidebar({ initials, name, detail, current, onGo, o
           ),
         )}
       </nav>
-      {groups === memberGroups && <a className="member-download-app" href="https://play.google.com/store/apps/details?id=com.onesmarter.myselfpay" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg>Download app</a>}
       <button type="button" className="side-signout" onClick={() => go("signout")}>
         Sign out
       </button>
