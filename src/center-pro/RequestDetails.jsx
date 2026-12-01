@@ -57,11 +57,6 @@ export default function RequestDetails({ center, id, navigate }) {
       </button>
       <div className="page-heading request-heading">
         <h1>Request details</h1>
-        {["staff", "owner"].includes(center.role) && (
-          <button onClick={() => navigate("estimate/" + id)}>
-            Estimate drafts
-          </button>
-        )}
         <p>All appointment times use {center.timezone}.</p>
       </div>
       {saved && (
