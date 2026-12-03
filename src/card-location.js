@@ -1,6 +1,12 @@
 // Display only ZIP codes saved on the center, never the visitor's search ZIP.
 export function cardLocation(offer) {
   const entry = offer.entry || {};
+  if (entry.main_data_values) {
+    const d = entry.main_data_values;
+    const state = String(d.center_state || "").trim();
+    const zip = String(d.center_zip || "").trim();
+    return [state, zip ? "ZIP " + zip : ""].filter(Boolean).join(" · ");
+  }
   // A reviewed state change supersedes old offer labels and unverified ZIPs.
   const saved = entry.locations || [];
   if (saved.length === 1 && saved[0].precision === 'state' && saved[0].state) {
@@ -18,6 +24,7 @@ export function cardLocation(offer) {
 
 // Approved portal edits publish to address; coverage remains descriptive text.
 export function cardAddress(entry = {}) {
+  if (entry.main_data_values) return String(entry.main_data_values.center_address || '').trim();
   const address = String(entry.address || '').trim();
   if (address) return address;
   const coverage = String(entry.coverage || '').replace(/\(?\d{3}\)?[-. ]?\d{3}[-. ]\d{4}/g, '').replace(/[.\s]+$/, '').trim();

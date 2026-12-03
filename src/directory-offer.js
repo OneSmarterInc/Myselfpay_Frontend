@@ -7,8 +7,17 @@ export function storedPrices(entry, service = "") {
         ["CT", "ct"],
         ["Other imaging", "other"],
       ];
+  if (entry.main_data_values) {
+    const lines = String(entry.main_data_values.center_price || "").split(/\r?\n/);
+    const summaries = lines.map(line => line.trim()).filter(line => /^.+ starts at \$[\d,]+(?:\.\d+)?$/.test(line));
+    return summaries.filter(line => !service || new RegExp("^" + service + "\\b", "i").test(line)).map(text => ({service: /^MRI\b/i.test(text) ? "MRI" : /^CT\b/i.test(text) ? "CT" : "Other imaging", text}));
+  }
   return fields.flatMap(([label, key]) => {
-    const text = String(entry[key] || "").trim();
+    const full = String(entry[key] || "").trim();
+    const summaries = full.split("\n").filter(line => /^.+ starts at \$[\d,]+(?:\.\d+)?$/.test(line));
+    const text = entry.main_data_values
+      ? (summaries.length ? summaries.join("\n") : full.split("\n").find(line => /\$\s*\d/.test(line)) || "")
+      : full;
     return /(?:\$\s*\d|\bUSD\s*\d|\b\d[\d,.]*\s*USD\b)/i.test(text)
       ? [{ service: label, text }]
       : [];
@@ -165,6 +174,7 @@ export function cardPriceSummary(offer) {
   if (!offer.directory_only || !offer.published_prices?.length) return null;
 
 
+  if (offer.entry?.main_data_values) return offer.published_prices.map(price => price.text).join("\n");
   if (offer.entry?.workbook_prices) return lowestScanPrices(offer.published_prices).join("\n") || "Ask for a price";
   const services = offer.published_prices.filter((price) =>
     ["MRI", "CT"].includes(price.service),
