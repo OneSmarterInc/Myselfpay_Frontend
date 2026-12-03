@@ -1,3 +1,4 @@
+import { importedStartingPrices } from "./center-price-prefill.js";
 import {centerStates} from './center-state-options.js';
 import CenterEmails from './center-pro/CenterEmails.jsx';
 import { useEffect, useRef, useState } from "react";
@@ -266,11 +267,13 @@ const day = (stamp) =>
 
 export function PriceForm({ center, submissions, live = [], onSaved }) {
   const mine=live.filter(item=>item.entry_key===center.id);
+  const imported=importedStartingPrices(center);
+  const importedFor=(exam,contrast)=>imported.find(item=>item.exam.toLowerCase()===exam.toLowerCase()&&item.contrast===contrast);
   const pending=(submissions||[]).filter(item=>item.entry_key===center.id&&item.status==='pending');
   const liveFor=(exam,contrast)=>mine.find(item=>item.exam.toLowerCase()===exam.toLowerCase()&&item.contrast===contrast);
   const rows=[['without','Without contrast'],['with','With contrast'],['either','Same price with or without contrast'],['unknown','Contrast not specified']];
-  const initialExams=[...new Set(['MRI','CT',...OTHER_EXAMS,...mine.map(item=>item.exam),...pending.map(item=>item.exam)])];
-  const cell=(exam,contrast)=>{const item=liveFor(exam,contrast)||pending.find(item=>item.exam===exam&&item.contrast===contrast);return item?(item.amount_cents/100).toFixed(2):''};
+  const initialExams=[...new Set(['MRI','CT',...OTHER_EXAMS,...mine.map(item=>item.exam),...pending.map(item=>item.exam),...imported.map(item=>item.exam)])];
+  const cell=(exam,contrast)=>{const item=pending.find(item=>item.exam.toLowerCase()===exam.toLowerCase()&&item.contrast===contrast)||liveFor(exam,contrast)||importedFor(exam,contrast);return item?(item.amount_cents/100).toFixed(2):''};
   const [exams,setExams]=useState(initialExams),[newExam,setNewExam]=useState(''),[examError,setExamError]=useState('');
   const priceTable=useRef(null),addedExam=useRef(null);
   useEffect(()=>{if(!addedExam.current)return;const row=[...priceTable.current.querySelectorAll('tbody tr')].find(row=>row.dataset.exam===addedExam.current);row?.querySelector('input')?.focus();addedExam.current=null},[exams]);
@@ -294,7 +297,7 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
       return {
         exam,
         amount: value.trim(),
-        price_type: liveFor(exam, contrast)?.price_type || "fixed",
+        price_type: pending.find(item=>item.exam===exam&&item.contrast===contrast)?.price_type || liveFor(exam, contrast)?.price_type || importedFor(exam, contrast)?.price_type || "fixed",
         contrast,
         interpretation_included: liveFor(exam, contrast)?.interpretation_included || pending.find(item=>item.exam===exam&&item.contrast===contrast)?.interpretation_included || "unknown",
       };
@@ -302,7 +305,8 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
   const cleared=item=>Object.hasOwn(amounts,`${item.exam}:${item.contrast}`)&&!amounts[`${item.exam}:${item.contrast}`].trim();
   const offerIds=mine.filter(cleared).map(item=>item.id),submissionIds=pending.filter(cleared).map(item=>item.id);
   const hasRemovals=offerIds.length>0||submissionIds.length>0;
-  const ready = consent && (prices.length>0||hasRemovals) && entries.every(([,v])=>valid(v));
+  const clearedImported=imported.filter(item=>!liveFor(item.exam,item.contrast)&&!pending.some(p=>p.exam===item.exam&&p.contrast===item.contrast)&&Object.hasOwn(amounts,`${item.exam}:${item.contrast}`)&&!amounts[`${item.exam}:${item.contrast}`].trim());
+  const ready = consent && clearedImported.length===0 && (prices.length>0||hasRemovals) && entries.every(([,v])=>valid(v));
   async function submit(event) {
     event.preventDefault();
     setBusy(true);
@@ -380,7 +384,7 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
           </tbody>
         </table>
         <p className="cw-price-hint">
-          Enter prices in the applicable columns. Clear an existing price to remove it immediately when you save.
+          Starting prices without contrast information appear in “Contrast not specified”. Edit a price to submit a change for review. Clear an existing reviewed price to remove it when you save.
         </p>
       </div>
       <label className="cw-price-consent">
@@ -398,6 +402,7 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
         </p>
       )}
       {done && <p role="status">{done}</p>}
+      {clearedImported.length>0&&<p className="center-error" role="alert">Enter a replacement price for {clearedImported.map(item=>item.exam).join(", ")} before submitting.</p>}
       <button className="primary" disabled={busy || !ready}>
         {busy
           ? "Please wait…"
