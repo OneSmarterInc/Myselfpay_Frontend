@@ -401,3 +401,9 @@ html{scrollbar-gutter:stable}
 
 .confirmed-request-page .flow-status-hero{padding-top:0}
 .confirmed-request-page .flow-status-hero .flow-success-icon{margin-top:0}
+
+/* Keep price provenance readable above the starting-price panel. */
+.card .price.compact-service-prices:has(.price-source-note){padding:0;background:transparent}
+.price-source-note{margin:0 0 10px;color:#53647b;font-size:12px;font-weight:400;line-height:1.5;white-space:normal;letter-spacing:normal}
+.price-starting-values{padding:14px 18px;background:#f7f7f6;border-radius:10px}
+@media(max-width:600px){.price-starting-values{padding:12px 14px}}
