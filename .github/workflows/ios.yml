@@ -12,7 +12,7 @@ on:
         type: string
         default: "1.0.0"
       build_number:
-        description: Unique numeric build number (blank uses Actions run number)
+        description: Unique numeric build number (blank uses 100 plus Actions run number)
         type: string
         default: ""
 permissions:
@@ -48,7 +48,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import os,re
-          version=os.environ['INPUT_VERSION']; build=os.environ['INPUT_BUILD'] or os.environ['GITHUB_RUN_NUMBER']
+          version=os.environ['INPUT_VERSION']; build=os.environ['INPUT_BUILD'] or str(100+int(os.environ['GITHUB_RUN_NUMBER']))
           assert re.fullmatch(r'\d+\.\d+\.\d+',version), 'Use an x.y.z version'
           assert re.fullmatch(r'[1-9]\d*',build), 'Use a positive numeric build number'
           with open(os.environ['GITHUB_ENV'],'a') as f:f.write(f'IOS_VERSION={version}\nIOS_BUILD={build}\n')
