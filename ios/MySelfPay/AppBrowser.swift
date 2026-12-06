@@ -10,7 +10,6 @@ final class AppBrowser: NSObject, ObservableObject, WKNavigationDelegate, WKUIDe
     @Published var isOffline = false
     @Published var canGoForward = false
     @Published var failure: String?
-    @Published var sharedPage: SharedPage?
     private weak var web: WKWebView?
     private var currentURL = RoutePolicy.home
     private let monitor = NWPathMonitor()
@@ -40,6 +39,9 @@ final class AppBrowser: NSObject, ObservableObject, WKNavigationDelegate, WKUIDe
         view.isOpaque = false; view.backgroundColor = .systemBackground
         view.scrollView.backgroundColor = .systemBackground
         view.scrollView.contentInsetAdjustmentBehavior = .never
+        let edge = UIScreenEdgePanGestureRecognizer(target: self, action: #selector(edgeBack(_:)))
+        edge.edges = .left
+        view.addGestureRecognizer(edge)
         self.web = view
         view.load(URLRequest(url: currentURL, cachePolicy: .reloadIgnoringLocalCacheData))
         return view
@@ -60,11 +62,8 @@ final class AppBrowser: NSObject, ObservableObject, WKNavigationDelegate, WKUIDe
         }
     }
     func forward() { web?.goForward() }
-    func share() {
-        web?.evaluateJavaScript("location.href") { [weak self] value, _ in
-            guard let self, let raw = value as? String, let url = URL(string: raw), RoutePolicy.isTrusted(url) else { return }
-            self.sharedPage = SharedPage(url: url)
-        }
+    @objc private func edgeBack(_ gesture: UIScreenEdgePanGestureRecognizer) {
+        if gesture.state == .ended && gesture.translation(in: gesture.view).x > 45 { back() }
     }
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
         guard message.frameInfo.isMainFrame, let origin = message.frameInfo.request.url, RoutePolicy.isTrusted(origin), let raw = message.body as? String, let url = URL(string: raw), RoutePolicy.isTrusted(url) else { return }

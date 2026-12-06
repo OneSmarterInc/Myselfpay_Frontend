@@ -4,7 +4,7 @@ Bundle ID: `com.onesmarter.myselfpay`
 Apple team: `73J498V493`  
 Initial iOS version: `1.0.0`
 
-The iOS app uses the live MySelfPay website over HTTPS in WKWebView, with the same native mobile UI as Android. It adds native Back/Forward controls, a share sheet, secure external links, connectivity recovery, location permission text, and iPhone/iPad safe areas. Account cookies remain in Apple's persistent WebKit store. There is no offline directory download. Private request URLs are not saved as the last launch screen.
+The iOS app uses the live MySelfPay website over HTTPS in WKWebView, with the same native mobile UI as Android. It keeps the Android screens unchanged and adds an iOS edge-swipe Back gesture, secure external links, connection recovery, location permission text, and iPhone/iPad safe areas. There is no extra bottom toolbar. Account cookies remain in Apple's persistent WebKit store. There is no offline directory download. Private request URLs are not saved as the last launch screen.
 
 The website must include this commit's `MySelfPayiOS/` user-agent support before testing the app. GitHub Actions does not deploy the website itself; the existing website deployment follows the frontend repository.
 
@@ -43,7 +43,7 @@ Create an iOS app record for **MySelfPay** in App Store Connect using bundle ID 
 
 ## TestFlight and App Store checks
 
-Test on a real iPhone through TestFlight: SMS code autofill, guest search, member sign-in, search → results → Back, center sign-in, location opt-in, links/phone/email, sharing, account deletion, request booking and cancellation. No real booking should be made without the tester's authorization.
+Test on a real iPhone through TestFlight: SMS code autofill, guest search, member sign-in, search → results → Back, center sign-in, location opt-in, links/phone/email, account deletion, request booking and cancellation. No real booking should be made without the tester's authorization.
 
 The current profile has **no APNs entitlement**. In-app request updates work through the website; iOS background push delivery is not implemented in this initial project. Enabling it requires an APNs-enabled App ID/profile and a server-side device-token/push integration. Android's periodic background polling is not used on iOS.
 
