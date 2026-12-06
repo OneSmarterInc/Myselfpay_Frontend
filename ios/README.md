@@ -37,7 +37,7 @@ Existing local profile: `MySelfPay-AppStore`, expires **2027-10-14**. It must ma
 
 ## If you have not created an App Store Connect key
 
-Open https://appstoreconnect.apple.com/ → **Users and Access → Integrations → App Store Connect API**. An Account Holder may need to enable API access first. Create a **team key** with the **App Manager** role, download its `.p8`, and record the Key ID and Issuer ID. Store the private file securely. Apple permits downloading the private key only once; if an old key cannot be recovered, create a new one rather than sharing another person's credentials.
+Open https://appstoreconnect.apple.com/ → **Users and Access → Integrations → App Store Connect API**. An Account Holder may need to enable API access first. Create a **team key** with the **Developer** role, download its `.p8`, and record the Key ID and Issuer ID. Store the private file securely. Apple permits downloading the private key only once; if an old key cannot be recovered, create a new one rather than sharing another person's credentials.
 
 Create an iOS app record for **MySelfPay** in App Store Connect using bundle ID `com.onesmarter.myselfpay` before uploading. Pick a unique SKU such as `myselfpay-ios`. Use a new build number for every successful upload; leave the workflow build-number field empty to use its Actions run number, or set a larger number if needed.
 
