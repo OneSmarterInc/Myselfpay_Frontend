@@ -1,0 +1,58 @@
+name: Upload signed iOS build to TestFlight
+on:
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: Successful iOS archive workflow run ID
+        required: true
+        default: '47615960927'
+      artifact_name:
+        description: Artifact containing the signed IPA
+        required: true
+        default: MySelfPay-iOS-5
+      ipa_sha256:
+        description: SHA-256 of the verified IPA
+        required: true
+        default: baf6945139b10eb78d9fd6f75d8a617c588972d0c752287b7b2c7ba5b95acccd
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ios-testflight-upload
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: macos-26-intel
+    timeout-minutes: 20
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact_name }}
+          run-id: ${{ inputs.source_run }}
+          github-token: ${{ github.token }}
+          path: ios/build
+      - name: Verify exact signed release
+        env:
+          EXPECTED_SHA: ${{ inputs.ipa_sha256 }}
+        run: |
+          python3 - <<'PY'
+          import hashlib,os,pathlib,plistlib,zipfile
+          files=list(pathlib.Path('ios/build/export').glob('*.ipa'))
+          assert len(files)==1, 'Expected exactly one signed IPA'
+          payload=files[0].read_bytes()
+          assert hashlib.sha256(payload).hexdigest()==os.environ['EXPECTED_SHA'], 'IPA checksum mismatch'
+          with zipfile.ZipFile(files[0]) as archive:
+              name=next(n for n in archive.namelist() if n.startswith('Payload/') and n.count('/')==2 and n.endswith('/Info.plist'))
+              info=plistlib.loads(archive.read(name))
+          assert info['CFBundleIdentifier']=='com.onesmarter.myselfpay'
+          print('Verified MySelfPay version '+info['CFBundleShortVersionString']+' build '+info['CFBundleVersion'])
+          PY
+      - name: Upload to TestFlight
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY_BASE64: ${{ secrets.ASC_PRIVATE_KEY_BASE64 }}
+        run: python3 ios/scripts/upload_testflight.py
