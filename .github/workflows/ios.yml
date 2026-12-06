@@ -64,6 +64,8 @@ jobs:
           "$RUNNER_TEMP/signing-python/bin/pip" install "cryptography==46.0.3"
           "$RUNNER_TEMP/signing-python/bin/python" ios/scripts/install_signing.py
       - name: Build and test on iPhone simulator
+        if: inputs.mode == 'simulator'
+        timeout-minutes: 20
         run: |
           device=$(python3 ios/scripts/select_simulator.py)
           xcodebuild test -jobs 2 -parallel-testing-enabled NO -project ios/MySelfPay.xcodeproj -scheme MySelfPay -destination "platform=iOS Simulator,id=$device" -derivedDataPath ios/DerivedData -resultBundlePath ios/build/SimulatorTests.xcresult CODE_SIGNING_ALLOWED=NO MARKETING_VERSION="$IOS_VERSION" CURRENT_PROJECT_VERSION="$IOS_BUILD"
@@ -71,6 +73,7 @@ jobs:
         if: inputs.mode == 'simulator'
         run: ditto -c -k --keepParent ios/DerivedData/Build/Products/Debug-iphonesimulator/MySelfPay.app ios/build/MySelfPay-simulator.zip
       - name: Archive and export signed IPA
+        timeout-minutes: 15
         if: inputs.mode != 'simulator'
         run: |
           xcodebuild archive -jobs 2 -project ios/MySelfPay.xcodeproj -scheme MySelfPay -configuration Release -destination 'generic/platform=iOS' -archivePath ios/build/MySelfPay.xcarchive MARKETING_VERSION="$IOS_VERSION" CURRENT_PROJECT_VERSION="$IOS_BUILD" DEVELOPMENT_TEAM=73J498V493 CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY='Apple Distribution' PROVISIONING_PROFILE_SPECIFIER="$IOS_PROFILE_UUID" OTHER_CODE_SIGN_FLAGS="--keychain $IOS_KEYCHAIN_PATH"
