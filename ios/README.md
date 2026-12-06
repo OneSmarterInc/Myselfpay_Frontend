@@ -16,7 +16,7 @@ The website must include this commit's `MySelfPayiOS/` user-agent support before
 4. Configure the signing secrets below to build a signed IPA. Choose `archive` to export it without uploading to Apple.
 5. Choose `testflight` only when the App Store Connect record and upload key are ready. This uploads the IPA for TestFlight processing; it does not submit an App Store release for review.
 
-The workflow uses `macos-26` and requires Xcode 26 or later. A paid GitHub runner allowance or remaining included Actions minutes may be needed for this private repository. Builds are manual so pushes do not automatically start a Mac build.
+The workflow uses `macos-26-intel` and requires Xcode 26 or later. A paid GitHub runner allowance or remaining included Actions minutes may be needed for this private repository. Builds are manual so pushes do not automatically start a Mac build.
 
 ## Signing secrets
 
