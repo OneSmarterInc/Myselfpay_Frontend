@@ -5,3 +5,13 @@ dist/
 !.env.example
 playwright-report/
 test-results/
+
+# Generated Apple projects and signing credentials
+ios/*.xcodeproj/
+ios/build/
+ios/DerivedData/
+*.p8
+*.p12
+*.mobileprovision
+*.key
+*.ipa

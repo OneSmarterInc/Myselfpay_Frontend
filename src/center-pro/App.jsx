@@ -1,3 +1,4 @@
+import { AppIcon, NativeAppHeader } from "../NativeAppShell.jsx";
 import Audit from './Audit.jsx';
 import ManageStaff from './ManageStaff.jsx';
 import PreviousScans from "./PreviousScans.jsx";
@@ -129,13 +130,25 @@ export default function App() {
   }, [session, center, isPublic]);
   const authed = session?.user;
   const showMenu = (center || admin) && !isPublic;
+  const nativeApp = /MySelfPay(?:Android|iOS)\//.test(navigator.userAgent);
+  const nativeTitle = /^request\//.test(route) ? "Request details" : ({
+    overview: "Overview", inbox: "Requests", requests: "Requests", schedule: "Requests",
+    staff: "Manage staff", "working-hours": "Working hours", availability: "Working hours",
+    "previous-scans": "Radiology count", "nearby-companies": "Nearby companies",
+    pricing: "Self-pay prices", "self-pay-prices": "Self-pay prices", profiles: "Center profiles",
+    audit: "Activity log", market: "Price comparison", help: "Help", "sign-in": "Center sign in",
+  }[route] || "Center workspace");
   const returnToSession = (value) => {
     setSession(value);
     chooseCenter("");
   };
   return (
-    <div className={"center-pro-root" + (showMenu ? " workspace-layout" : "") + (/^request\/\d+$/.test(route) ? " appointment-layout" : "")}>
-      <header className="site-header">
+    <div className={"center-pro-root" + (/MySelfPay(?:Android|iOS)\//.test(navigator.userAgent) ? " native-center" : "") + (showMenu ? " workspace-layout" : "") + (/^request\/\d+$/.test(route) ? " appointment-layout" : "")}>
+      {nativeApp ? (showMenu ? <header className="native-app-header native-workspace-header">
+        <button type="button" aria-label="Open navigation" aria-expanded={menu} onClick={()=>setMenu(true)}><AppIcon name="menu" /></button>
+        <span className="native-app-title">{nativeTitle}</span>
+        <button type="button" aria-label="Search imaging centers" onClick={()=>{location.hash="search";}}><AppIcon name="search" /></button>
+      </header> : <div className="native-app native-center-public-header"><NativeAppHeader account={null} view="center" titleOverride={authed ? nativeTitle : "Center sign in"} busy={busy} onHome={()=>{location.hash="home";}} onSearch={()=>{location.hash="search";}} /></div>) : <header className="site-header">
         <div className="header-brand">
           {showMenu && (
             <button
@@ -171,15 +184,12 @@ export default function App() {
         <div className="header-actions">
           {center && !isPublic ? <span className="navbar-center-name" title={`${center.name} - ${center.role} - ${center.timezone}`}>{center.name}</span> : <a href={admin ? "/admin/" : "#search"} className="text-button">{admin ? "Back to admin" : "Find imaging"}</a>}{admin && session.centers.length>0 && <button onClick={()=>switchWorkspace('center')}>Center workspace</button>}
           {!admin && session?.can_admin && <button onClick={()=>switchWorkspace('admin')}>Admin workspace</button>}
-          {authed && !isPublic && (
-            <button className="icon-button" disabled={busy} onClick={signOut} aria-label="Sign out" title="Sign out">
-              <Icon name="signout" />
-            </button>
-          )}
         </div>
-      </header>
+      </header>}
       {showMenu && (
         <Drawer
+          onSignOut={signOut}
+          busy={busy}
           open={menu}
           onClose={() => setMenu(false)}
           onNavigate={navigate}

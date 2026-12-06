@@ -1,3 +1,4 @@
+import "./native-app.css";
 import { useRef, useState } from "react";
 import RequestNotifications from "./RequestNotifications.jsx";
 
@@ -10,6 +11,7 @@ export function AppIcon({ name, ...props }) {
         <path d="m16 16 5 5" />
       </>
     ),
+    signout: <><path d="M9 4H5v16h4" /><path d="M12 12h9m-4-4 4 4-4 4" /></>,
     close: <path d="m6 6 12 12M18 6 6 18" />,
     chat: (
       <>
@@ -46,6 +48,8 @@ export function NativeAppHeader({
   onRequests,
   onProfile,
   dashboardTab,
+  titleOverride,
+  hideSearch = false,
 }) {
   const drawer = useRef(null),
     [open, setOpen] = useState(false);
@@ -95,16 +99,16 @@ export function NativeAppHeader({
         >
           <AppIcon name="menu" />
         </button>
-        <span className="native-app-title">{title}</span>
+        <span className="native-app-title">{titleOverride || title}</span>
         {member && <RequestNotifications key={account.id} accountId={account.id} onAll={onRequests}/>}
-        <button
+        {!hideSearch && <button
           type="button"
           aria-label="Search imaging centers"
           disabled={busy}
           onClick={onSearch}
         >
           <AppIcon name="search" />
-        </button>
+        </button>}
       </header>
       <dialog
         ref={drawer}
@@ -143,17 +147,6 @@ export function NativeAppHeader({
           >
             Find imaging options
           </button>
-          {account && (
-            <button
-              type="button"
-              onClick={() => {
-                close();
-                onDirectory();
-              }}
-            >
-              Directory
-            </button>
-          )}
           {member ? (
             <>
               <button type="button" onClick={() => { close(); onRequests(); }}>My requests</button>
@@ -170,18 +163,6 @@ export function NativeAppHeader({
               </a>
             </>
           )}
-          {account && (
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => {
-                close();
-                onSignOut();
-              }}
-            >
-              Sign out
-            </button>
-          )}
           <div className="native-menu-divider" />
           <a href="#about" onClick={close}>
             About
@@ -195,9 +176,22 @@ export function NativeAppHeader({
           <a href="#for-imaging-centers" onClick={close}>
             For imaging centers
           </a>
-          <a href="#center" onClick={close}>
-            Center portal
-          </a>
+          {!member && <a href="#center" onClick={close}>Center portal</a>}
+          {member && (
+            <button
+              type="button"
+              className="native-signout"
+              disabled={busy}
+              onClick={() => {
+                close();
+                onSignOut();
+              }}
+            >
+              <AppIcon name="signout" width="20" height="20" />
+              <span>Sign out</span>
+            </button>
+          )}
+
         </nav>
       </dialog>
     </>
@@ -247,9 +241,6 @@ export function NativeWelcome({ onStart, onCenterLogin, busy, member }) {
               : "Find imaging options"}
         </button>
         <p>No account needed</p>
-        <button type="button" onClick={onCenterLogin}>
-          Center login
-        </button>
         <small>Confirm the exact exam and total with the facility.</small>
       </div>
     </section>

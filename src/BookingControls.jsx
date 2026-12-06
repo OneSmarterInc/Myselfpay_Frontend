@@ -1,8 +1,38 @@
 import { workingWindow, workingWindowLabel } from "./booking-working-hours.js";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function OTPInput({ id, value, onChange, disabled, label }) {
   const refs = useRef([]);
+  const [pasteError, setPasteError] = useState("");
+  const changeRef = useRef(onChange);
+  changeRef.current = onChange;
+  useEffect(() => {
+    if (!("OTPCredential" in window) || disabled) return;
+    const controller = new AbortController();
+    navigator.credentials.get({otp:{transport:["sms"]},signal:controller.signal})
+      .then(otp=>{if(otp?.code)changeRef.current(otp.code.replace(/\D/g,"").slice(0,6));})
+      .catch(()=>{});
+    return ()=>controller.abort();
+  }, [disabled]);
+  useEffect(() => {
+    const receive = event => {
+      if (!disabled && /^\d{6}$/.test(event.detail || "")) {changeRef.current(event.detail);setPasteError("");}
+    };
+    window.addEventListener("myselfpay-otp-paste", receive);
+    return ()=>window.removeEventListener("myselfpay-otp-paste", receive);
+  }, [disabled]);
+  async function pasteCode() {
+    if (/MySelfPayAndroid\//.test(navigator.userAgent)) {
+      location.href = "https://myselfpay.onesmarter.com/__app/paste-otp";
+      return;
+    }
+    try {
+      const text = await navigator.clipboard.readText();
+      const code = text.match(/(?:^|\D)(\d{6})(?!\d)/)?.[1];
+      if (!code) throw Error();
+      onChange(code); setPasteError("");
+    } catch {setPasteError("Press and hold the first box to paste your six-digit code.");refs.current[0]?.focus();}
+  }
   const digits = value.padEnd(6, " ").slice(0, 6).split("");
   function enter(index, text) {
     const clean = text.replace(/\D/g, "").slice(0, 6 - index);
@@ -16,7 +46,7 @@ export function OTPInput({ id, value, onChange, disabled, label }) {
     refs.current[Math.min(5, index + clean.length)]?.focus();
   }
   return (
-    <div className="otp-input-group" role="group" aria-label={label}>
+    <><div className="otp-input-group" role="group" aria-label={label}>
       {digits.map((digit, index) => (
         <input
           key={index}
@@ -54,7 +84,7 @@ export function OTPInput({ id, value, onChange, disabled, label }) {
           }}
         />
       ))}
-    </div>
+    </div><button type="button" className="link-button otp-paste" disabled={disabled} onClick={pasteCode}>Paste code</button>{pasteError && <p role="status" className="flow-help">{pasteError}</p>}</>
   );
 }
 

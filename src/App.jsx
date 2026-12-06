@@ -1,3 +1,5 @@
+import { readNativeSearch, saveNativeSearch, pushNativeSearchScreen } from './native-navigation.js';
+import { centerStates } from "./center-state-options.js";
 import { lazy, Suspense } from 'react';
 const CenterProApp = lazy(() => import('./center-pro/App.jsx'));
 import { programCHRContext, chrLocation, isCalifornia, isDelaware, isVermont, isAlaska, isPennsylvania, isLouisiana, isMichigan, isHawaii, isColorado, isArkansas, isNewMexico, isIllinois, isIndiana, isAlabama, isKentucky, isNorthDakota, isRhodeIsland, isTennessee, isDistrictOfColumbia, isSouthDakota, isOklahoma, isWisconsin, isMontana, isIowa, isGeorgia, isAmericanSamoa, isConnecticut, isNebraska, isIdaho, isNewJersey, isSouthCarolina, isPuertoRico, isVirginia, isNewHampshire, isWashington, isNewYork, isOregon, isMaine, isArizona, isMississippi, isMassachusetts, isMinnesota, isNevada, isGuam, isVirginIslands, isWyoming, isMaryland, isKansas, isWestVirginia, isMissouri, isUtah, isNorthCarolina, isTexas, isFlorida } from './chr-location.js';
@@ -43,7 +45,7 @@ import { formatPhone } from "./center-phone.js";
 import MemberSidebar, { currentKey } from "./MemberSidebar.jsx";
 import HospitalRates from "./HospitalRates.jsx";
 
-const nativeApp = /MySelfPayAndroid\//.test(globalThis.navigator?.userAgent || "");
+const nativeApp = /MySelfPay(?:Android|iOS)\//.test(globalThis.navigator?.userAgent || "");
 
 const initialState = () => ({
   mod: "",
@@ -160,7 +162,7 @@ export function OriginalHTML({ html, onInput, replace, disabled = false }) {
   return parse(html, options);
 }
 
-function Dialog({ children, onClose, booking = false, chr = false, compact = false }) {
+function Dialog({ children, onClose, booking = false, chr = false, compact = false, compare = false, mobileChoice = false }) {
   const ref = useRef(null);
   useEffect(() => {
     ref.current?.showModal();
@@ -169,7 +171,7 @@ function Dialog({ children, onClose, booking = false, chr = false, compact = fal
   return (
     <dialog
       id="modal"
-      className={booking ? "booking-flow-dialog" : chr ? "chr-index-dialog" + (compact ? " chr-unavailable-dialog" : "") : undefined}
+      className={mobileChoice ? "native-booking-choice-dialog" : booking ? "booking-flow-dialog" : chr ? "chr-index-dialog" + (compact ? " chr-unavailable-dialog" : "") : compare ? "compare-dialog" : undefined}
       ref={ref}
       aria-labelledby="dialogTitle"
       onCancel={(event) => {
@@ -180,7 +182,7 @@ function Dialog({ children, onClose, booking = false, chr = false, compact = fal
       <div className="modal-header row between" hidden={booking}>
         <span className="eyebrow">MYSELFPAY</span>
         <button id="closeModal" aria-label="Close dialog" onClick={onClose}>
-          Close
+          {mobileChoice ? <AppIcon name="close" width="22" height="22" /> : "Close"}
         </button>
       </div>
       <div className="modal-body" id="modalBody" tabIndex={chr ? 0 : undefined} role={chr ? "region" : undefined} aria-label={chr ? "CHR comparison content" : undefined}>
@@ -192,11 +194,14 @@ function Dialog({ children, onClose, booking = false, chr = false, compact = fal
 
 export default function App() {
   useNativeKeyboard(nativeApp);
+  const [savedNativeSearch] = useState(()=>nativeApp ? readNativeSearch() : null);
+  const nativeRestored = useRef(false);
   const [pendingBooking, setPendingBooking] = useState(null);
-  const [nativeFiltersOpen,setNativeFiltersOpen] = useState(true);
+  const [nativeFiltersOpen,setNativeFiltersOpen] = useState(savedNativeSearch?.filtersOpen ?? true);
   const [account, setAccount] = useState(null),
     [state, setState] = useState(() => ({
       ...initialState(),
+      ...(savedNativeSearch?.filters || {}),
       mode: route() === "agent" ? "agent" : "classic",
     })),
     [catalog, setCatalog] = useState(initialCatalog),
@@ -368,6 +373,7 @@ export default function App() {
     summary,
   });
   function navigate(next) {
+    if(nativeApp)saveNativeSearch(stateRef.current,nativeFiltersOpen,viewRef.current==='search'?window.scrollY:searchScroll.current);
     location.hash = next;
   }
   function clear() {
@@ -413,13 +419,17 @@ export default function App() {
       }
       setView(next);
       if (next === "search") {
+        if(nativeApp && history.state?.mspSearchScreen) {
+          filtersOpenRef.current=history.state.mspSearchScreen==='filters';
+          setNativeFiltersOpen(filtersOpenRef.current);
+        } else if(nativeApp && (viewRef.current === "dashboard" || !stateRef.current.searched)) setNativeFiltersOpen(true);
         try {
           sessionStorage.removeItem("msp-back");
         } catch {
           /* storage can be unavailable */
         }
       }
-      if (next === "search" && searchScroll.current > 0) {
+      if (next === "search" && searchScroll.current > 0 && !(nativeApp && history.state?.mspSearchScreen === "filters")) {
         const y = searchScroll.current;
         setTimeout(() => window.scrollTo({ top: y, behavior: "instant" }), 80);
       }
@@ -434,11 +444,11 @@ export default function App() {
         }));
       setDialog(null);
       setMap(null);
-      if (!(next === "search" && searchScroll.current > 0))
+      if (!(next === "search" && searchScroll.current > 0 && !(nativeApp && history.state?.mspSearchScreen === "filters")))
         window.scrollTo({ top: 0, behavior: "instant" });
     };
     const rememberScroll = () => {
-      if (route() === "search") searchScroll.current = window.scrollY;
+      if (route() === "search" && (!nativeApp || !filtersOpenRef.current)) searchScroll.current = window.scrollY;
     };
     window.addEventListener("scroll", rememberScroll, { passive: true });
     const expired = () => {
@@ -446,10 +456,12 @@ export default function App() {
       setToast("Your session expired. Start a new search or log in again.");
     };
     window.addEventListener("hashchange", change);
+    window.addEventListener("popstate", change);
     window.addEventListener("selfpay:session-expired", expired);
     return () => {
       window.removeEventListener("scroll", rememberScroll);
       window.removeEventListener("hashchange", change);
+      window.removeEventListener("popstate", change);
       window.removeEventListener("selfpay:session-expired", expired);
     };
   }, []);
@@ -475,7 +487,7 @@ export default function App() {
         if (active) setAccount(value.member);
       })
       .catch((error) => {
-        if (active && error.status !== 401) setToast(error.message);
+        if (active && error.status !== 401 && navigator.onLine !== false) setToast(nativeApp && !error.status ? "Connection unavailable. Connect to the internet and try again." : error.message);
       })
       .finally(() => {
         if (active) setBoot(false);
@@ -499,7 +511,7 @@ export default function App() {
         .catch((error) => {
           if (active) {
             setCatalogError(error.message);
-            if (error.status !== 401) setToast(error.message);
+            if (error.status !== 401) setToast(nativeApp && error.name === "TypeError" ? "Connection unavailable. Check your internet connection and try again." : error.message);
           }
         });
     api("/guest-usage")
@@ -511,7 +523,39 @@ export default function App() {
       active = false;
     };
   }, [account?.id, account?.tenant]);
+  useEffect(()=>{
+    if(!nativeApp || boot || nativeRestored.current)return;
+    if(!account)return;
+    nativeRestored.current=true;
+    if(savedNativeSearch?.searched && /^(search|facility\/)/.test(route())) {
+      api('/search',payload({...initialState(),...savedNativeSearch.filters})).then(data=>{
+        acceptResults(data);
+        setNativeFiltersOpen(savedNativeSearch.filtersOpen);
+        setState(old=>({...old,resultsPage:savedNativeSearch.filters.resultsPage || 0}));
+        searchScroll.current=savedNativeSearch.scroll || 0;
+        if(route()==='search')setTimeout(()=>window.scrollTo(0,searchScroll.current),120);
+      }).catch(()=>{});
+    }
+  },[boot,account?.id]);
+  useEffect(()=>{
+    if(!nativeApp || boot || !nativeRestored.current)return;
+    const timer=setTimeout(()=>saveNativeSearch(state,nativeFiltersOpen,view==='search'?window.scrollY:searchScroll.current),250);
+    return()=>clearTimeout(timer);
+  },[state,nativeFiltersOpen,view,boot]);
+  useEffect(()=>{
+    if(!nativeApp)return;
+    const remember=()=>{if(viewRef.current==='search')saveNativeSearch(stateRef.current,nativeFiltersOpen,window.scrollY);};
+    window.addEventListener('pagehide',remember);
+    return()=>{window.removeEventListener('pagehide',remember);};
+  },[nativeFiltersOpen]);
+  const nativeGuestAttempted=useRef(false);
+  useEffect(()=>{
+    if(!nativeApp || boot || account || nativeGuestAttempted.current || !/^(search|agent|facility\/)/.test(view))return;
+    nativeGuestAttempted.current=true;
+    void run(async()=>{const value=await establishSession('/guest',{});setAccount(value.member);});
+  },[boot,account?.id,view]);
   async function run(action) {
+    setToast("");
     setBusy(true);
     try {
       return await action();
@@ -522,6 +566,8 @@ export default function App() {
     }
   }
   function openNativeSearch(service) {
+    pushNativeSearchScreen("filters");
+    filtersOpenRef.current=true;
     setNativeFiltersOpen(true);
     if(typeof service === "string") setState(old=>({...old,mod:service}));
     void enter();
@@ -530,7 +576,9 @@ export default function App() {
   useEffect(()=>{
     if(!nativeApp) return;
     const closeOverlay=()=>{
-      if(nativeFiltersOpen&&state.searched&&(view==="search"||view==="agent")){setNativeFiltersOpen(false);return true;}
+      if(view==='search' && state.searched && !nativeFiltersOpen && !history.state?.mspSearchScreen){
+        pushNativeSearchScreen('results');history.back();return true;
+      }
       if(view==="agent"){setState(old=>({...old,mode:"classic"}));navigate("search");return true;}
       return false;
     };
@@ -551,6 +599,10 @@ export default function App() {
     });
   }
   const searchScroll = useRef(0);
+  const filtersOpenRef = useRef(nativeFiltersOpen);
+  filtersOpenRef.current=nativeFiltersOpen;
+  const viewRef = useRef(view);
+  viewRef.current = view;
   const stateRef = useRef(state);
   const searchRef = useRef(null);
   stateRef.current = state;
@@ -634,7 +686,11 @@ export default function App() {
   }
   function acceptResults(data) {
     data = visibleDirectoryData(data);
-    if(nativeApp) {setNativeFiltersOpen(!!(data.location_suggestions?.length || (data.resolved_location === null && data.search?.location?.toLowerCase() !== "national")));window.scrollTo(0,0);}
+    if(nativeApp) {
+      const filters=!!(data.location_suggestions?.length || (data.resolved_location === null && data.search?.location?.toLowerCase() !== "national"));
+      pushNativeSearchScreen(filters?'filters':'results');
+      filtersOpenRef.current=filters;setNativeFiltersOpen(filters);window.scrollTo(0,0);
+    }
     saveLastSearch(data.search);
     setResults(data.offers || []);
     setState((old) => ({
@@ -828,7 +884,7 @@ export default function App() {
   }
   function click(event) {
     const nativeAction=event.target.closest("[data-native-action]");
-    if(nativeAction){event.preventDefault();const action=nativeAction.dataset.nativeAction;if(action==="filters")setNativeFiltersOpen(true);if(action==="close-filters")setNativeFiltersOpen(false);window.scrollTo(0,0);return;}
+    if(nativeAction){event.preventDefault();const action=nativeAction.dataset.nativeAction;if(action==="quick"){setState(old=>({...old,mode:"agent"}));navigate("agent");}if(action==="filters"){pushNativeSearchScreen("filters");filtersOpenRef.current=true;setNativeFiltersOpen(true);}if(action==="close-filters")setNativeFiltersOpen(false);window.scrollTo(0,0);return;}
     if (event.target.closest(".near-info-icon")) {
       event.preventDefault();
       setState(old => ({ ...old, nearInfoOpen: !old.nearInfoOpen }));
@@ -1171,7 +1227,7 @@ export default function App() {
   );
   const pages = Math.max(1, Math.ceil(matches.length / 10)),
     directoryPage = Math.min(state.directoryPage, pages - 1);
-  const choices = [...new Set(catalog.locations || [])].filter(
+  const choices = [...new Set([...(nativeApp ? centerStates.map(s=>s.name) : []), ...(catalog.locations || [])])].filter(
     (label) =>
       locationAll ||
       !state.location.trim() ||
@@ -1180,7 +1236,7 @@ export default function App() {
   function replace(node, options) {
     const id = node.attribs.id;
     if (node.attribs["data-hospital-rates"] !== undefined)
-      return <HospitalRates zip={node.attribs["data-zip"]} modality={node.attribs["data-modality"]} prices={node.attribs["data-prices"]} />;
+      return nativeApp ? <></> : <HospitalRates zip={node.attribs["data-zip"]} modality={node.attribs["data-modality"]} prices={node.attribs["data-prices"]} />;
     if (id === "locationPicker")
       return (
         <div
@@ -1410,7 +1466,7 @@ export default function App() {
     markup = ui.auth(view === "signup");
   else if (view.startsWith("facility/") && account)
     markup = ui.detail(view.slice(9));
-  else if ((view === "search" || view === "agent") && account)
+  else if ((view === "search" || view === "agent") && (account || nativeApp))
     markup = ui.search();
   else markup = ui.home();
   let dialogHTML = "";
@@ -1511,14 +1567,20 @@ export default function App() {
       {memberFrame && <MemberSidebar initials={memberLabel(account).initial} name={String(account.name || "").trim().split(/\s+/)[0] || memberLabel(account).text} detail={account.phone ? formatPhone(account.phone) : "Personal account"} current={currentKey(view, dashTab)} onGo={sidebarGo} open={sideOpen} onClose={()=>setSideOpen(false)}/>}
       <main className={"shell" + (view.startsWith("account-") ? " account-info-shell" : view === "center" ? " center-shell" : view === "dashboard" && account && account.tenant !== "guest" ? " dashboard-shell" : view === "search" && state.searched ? " results-shell" : "")} id="app">
         {account?.setup_required && view !== "login" && view !== "signup" && <p className="panel" role="status">Complete your account setup to request a time. <a href="#login">Verify your mobile number</a></p>}
-        {view === "reset-password" ? <PasswordReset onReset={clear}/> : (view === "login" || view === "signup") ? <MobileAccount key={view} signup={view === "signup"} facility={pendingBooking?.entry?.name} account={account} onDone={async member=>{setAccount(member);navigate("search");setToast("You are signed in.");if(member.zip_code && !pendingBooking) await search({...initialState(),location:member.zip_code,sort:"distance"});}}/> : ["account-faq", "account-about", "account-contact", "account-privacy-terms"].includes(view) ? <AccountInfoPage page={view.slice(8)}/> : nativeApp && isNativeInfo(view) ? <NativeInfoPage route={view} onBack={()=>navigate(account ? "search" : "home")}/> : view === "center-legacy" ? <CenterPortal onLogin={()=>navigate("center-pro/sign-in")}/> : nativeApp && view === "home" ? <NativeWelcome onCenterLogin={()=>navigate("center-pro/sign-in")} onStart={openNativeSearch} busy={busy||boot} member={account&&account.tenant!=="guest"}/> : view === "dashboard" ? <UserDashboard key={account?.id || "guest"} account={account} onAccountChanged={done=>setAccount(old=>({...old,...done}))} /> : linkedBooking ? (
+        {view === "reset-password" ? <PasswordReset onReset={clear}/> : (view === "login" || view === "signup") ? <MobileAccount key={view} signup={view === "signup"} facility={pendingBooking?.entry?.name} account={account} onDone={async member=>{setAccount(member);if(nativeApp){setNativeFiltersOpen(true);setState(old=>({...old,mode:"classic",location:member.zip_code||old.location}));}navigate("search");setToast("You are signed in.");if(!nativeApp && member.zip_code && !pendingBooking) await search({...initialState(),location:member.zip_code,sort:"distance"});}}/> : ["account-faq", "account-about", "account-contact", "account-privacy-terms"].includes(view) ? <AccountInfoPage page={view.slice(8)}/> : nativeApp && isNativeInfo(view) ? <NativeInfoPage route={view} onBack={()=>navigate(account ? "search" : "home")}/> : view === "center-legacy" ? <CenterPortal onLogin={()=>navigate("center-pro/sign-in")}/> : nativeApp && view === "home" ? <NativeWelcome onCenterLogin={()=>navigate("center-pro/sign-in")} onStart={openNativeSearch} busy={busy||boot} member={account&&account.tenant!=="guest"}/> : view === "dashboard" ? <UserDashboard key={account?.id || "guest"} account={account} onAccountChanged={done=>setAccount(old=>({...old,...done}))} /> : linkedBooking ? (
           <OriginalBookingLink route={view} ui={ui} />
+        ) : nativeApp && !account && (view === "search" || view === "agent" || view.startsWith("facility/")) ? (
+          <section className="native-session-notice" role="status">
+            <h1>{boot || busy ? "Opening search…" : "Connect to continue"}</h1>
+            <p>{boot || busy ? "Please wait while we connect to MySelfPay." : "An internet connection is required to load current facilities and prices."}</p>
+            {!boot && !busy && <button type="button" onClick={()=>void enter()}>Try again</button>}
+          </section>
         ) : (
           <OriginalHTML html={markup} onInput={input} replace={replace} />
         )}
       </main>
       </div>
-      {nativeApp && account && (view==="search"||view==="agent") && state.mode!=="agent" && !dialog && <button type="button" className="native-chat-fab" aria-label="Quick searches" onClick={()=>{setState(old=>({...old,mode:"agent"}));navigate("agent");window.scrollTo(0,0);}}><AppIcon name="chat"/><span>Quick searches</span></button>}
+      {nativeApp && account && (view==="search"||view==="agent") && !nativeFiltersOpen && state.mode!=="agent" && !dialog && <button type="button" className="native-chat-fab" aria-label="Quick searches" onClick={()=>{setState(old=>({...old,mode:"agent"}));navigate("agent");window.scrollTo(0,0);}}><AppIcon name="chat"/><span>Quick searches</span></button>}
       {nativeApp && <NativeLoading waiting={view === "search" && state.spatialLoading}/> }
       {!nativeApp && !isMember && <footer className="site-footer">
         <span className="footer-brand">
@@ -1536,11 +1598,12 @@ export default function App() {
         </span>
       </footer>}
       {dialog && (
-        <Dialog onClose={close} booking={dialog.type === "booking"} chr={dialog.type === "chr-index"} compact={dialog.type === "chr-index" && !chrLocation(dialog.offer).ohio && !isCalifornia(dialog.offer) && !isDelaware(dialog.offer) && !isVermont(dialog.offer) && !isAlaska(dialog.offer) && !isPennsylvania(dialog.offer) && !isLouisiana(dialog.offer) && !isMichigan(dialog.offer) && !isHawaii(dialog.offer) && !isColorado(dialog.offer) && !isArkansas(dialog.offer) && !isNewMexico(dialog.offer) && !isIllinois(dialog.offer) && !isIndiana(dialog.offer) && !isAlabama(dialog.offer) && !isKentucky(dialog.offer) && !isNorthDakota(dialog.offer) && !isRhodeIsland(dialog.offer) && !isTennessee(dialog.offer) && !isDistrictOfColumbia(dialog.offer) && !isSouthDakota(dialog.offer) && !isOklahoma(dialog.offer) && !isWisconsin(dialog.offer) && !isMontana(dialog.offer) && !isIowa(dialog.offer) && !isGeorgia(dialog.offer) && !isAmericanSamoa(dialog.offer) && !isConnecticut(dialog.offer) && !isNebraska(dialog.offer) && !isIdaho(dialog.offer) && !isNewJersey(dialog.offer) && !isSouthCarolina(dialog.offer) && !isPuertoRico(dialog.offer) && !isVirginia(dialog.offer) && !isNewHampshire(dialog.offer) && !isWashington(dialog.offer) && !isNewYork(dialog.offer) && !isOregon(dialog.offer) && !isMaine(dialog.offer) && !isArizona(dialog.offer) && !isMississippi(dialog.offer) && !isMassachusetts(dialog.offer) && !isMinnesota(dialog.offer) && !isNevada(dialog.offer) && !isGuam(dialog.offer) && !isVirginIslands(dialog.offer) && !isWyoming(dialog.offer) && !isMaryland(dialog.offer) && !isKansas(dialog.offer) && !isWestVirginia(dialog.offer) && !isMissouri(dialog.offer) && !isUtah(dialog.offer) && !isNorthCarolina(dialog.offer) && !isTexas(dialog.offer) && !isFlorida(dialog.offer)}>
+        <Dialog onClose={close} mobileChoice={nativeApp && dialog.type === "booking-login"} compare={nativeApp && dialog.type === "compare"} booking={dialog.type === "booking"} chr={dialog.type === "chr-index"} compact={dialog.type === "chr-index" && !chrLocation(dialog.offer).ohio && !isCalifornia(dialog.offer) && !isDelaware(dialog.offer) && !isVermont(dialog.offer) && !isAlaska(dialog.offer) && !isPennsylvania(dialog.offer) && !isLouisiana(dialog.offer) && !isMichigan(dialog.offer) && !isHawaii(dialog.offer) && !isColorado(dialog.offer) && !isArkansas(dialog.offer) && !isNewMexico(dialog.offer) && !isIllinois(dialog.offer) && !isIndiana(dialog.offer) && !isAlabama(dialog.offer) && !isKentucky(dialog.offer) && !isNorthDakota(dialog.offer) && !isRhodeIsland(dialog.offer) && !isTennessee(dialog.offer) && !isDistrictOfColumbia(dialog.offer) && !isSouthDakota(dialog.offer) && !isOklahoma(dialog.offer) && !isWisconsin(dialog.offer) && !isMontana(dialog.offer) && !isIowa(dialog.offer) && !isGeorgia(dialog.offer) && !isAmericanSamoa(dialog.offer) && !isConnecticut(dialog.offer) && !isNebraska(dialog.offer) && !isIdaho(dialog.offer) && !isNewJersey(dialog.offer) && !isSouthCarolina(dialog.offer) && !isPuertoRico(dialog.offer) && !isVirginia(dialog.offer) && !isNewHampshire(dialog.offer) && !isWashington(dialog.offer) && !isNewYork(dialog.offer) && !isOregon(dialog.offer) && !isMaine(dialog.offer) && !isArizona(dialog.offer) && !isMississippi(dialog.offer) && !isMassachusetts(dialog.offer) && !isMinnesota(dialog.offer) && !isNevada(dialog.offer) && !isGuam(dialog.offer) && !isVirginIslands(dialog.offer) && !isWyoming(dialog.offer) && !isMaryland(dialog.offer) && !isKansas(dialog.offer) && !isWestVirginia(dialog.offer) && !isMissouri(dialog.offer) && !isUtah(dialog.offer) && !isNorthCarolina(dialog.offer) && !isTexas(dialog.offer) && !isFlorida(dialog.offer)}>
           {dialog.type === "chr-index" ? <CHRIndex offer={dialog.offer}/> : dialog.type === "booking-login" ? <section className="booking-account-choice">
-            <h2 id="dialogTitle">{pendingBooking?.entry?.name ? `Request a time at ${pendingBooking.entry.name}` : "Request a time"}</h2>
+            <h2 id="dialogTitle">{nativeApp ? "Request a time" : pendingBooking?.entry?.name ? `Request a time at ${pendingBooking.entry.name}` : "Request a time"}</h2>
+            {nativeApp && pendingBooking?.entry?.name && <p className="booking-choice-center">{pendingBooking.entry.name}</p>}
             <p>Enter your mobile number and we text you a code. No password.</p>
-            {pendingBooking?.entry?.name && <p>We'll hold your spot with {pendingBooking.entry.name}.</p>}
+            {!nativeApp && pendingBooking?.entry?.name && <p>We'll hold your spot with {pendingBooking.entry.name}.</p>}
             <div className="actions">
               <button className="primary" onClick={()=>navigate("signup")}>Continue with my phone</button>
               <button className="text-link" onClick={close}>Cancel</button>

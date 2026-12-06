@@ -38,6 +38,8 @@ export default function NativeInfoPage({ route, onBack }) {
           });
         });
         main.querySelectorAll("a[href]").forEach((a) => {
+          const href = a.getAttribute("href");
+          if (href.startsWith("#")) {a.setAttribute("data-native-anchor", href.slice(1));return;}
           const url = new URL(a.getAttribute("href"), location.origin);
           if (!["https:", "http:", "mailto:", "tel:"].includes(url.protocol)) {
             a.removeAttribute("href");
@@ -45,7 +47,8 @@ export default function NativeInfoPage({ route, onBack }) {
           }
           if (url.origin === location.origin) {
             const path = url.pathname.replace(/^\/|\/$/g, "");
-            if (pages[path]) a.setAttribute("href", "#" + path);
+            if (path === "center-login") { a.setAttribute("href", "#center-pro/sign-in"); }
+            else if (pages[path]) a.setAttribute("href", "#" + path);
             else if (!path) a.setAttribute("href", url.hash || "#home");
           } else if (url.protocol === "https:") {
             a.setAttribute("target", "_blank");
@@ -72,10 +75,7 @@ export default function NativeInfoPage({ route, onBack }) {
     };
   }, [route, attempt]);
   return (
-    <section className="native-info-page">
-      <button className="native-info-back" type="button" aria-label="Back" onClick={onBack}>
-        ← Back
-      </button>
+    <section className={`native-info-page native-info-${route}`}>
       {error ? (
         <div role="alert">
           <h1>{pages[route][0]}</h1>
@@ -85,7 +85,13 @@ export default function NativeInfoPage({ route, onBack }) {
           </button>
         </div>
       ) : html ? (
-        <article>{parse(html)}</article>
+        <article onClick={event=>{
+          const anchor=event.target.closest("a[data-native-anchor]");
+          if(!anchor)return;
+          event.preventDefault();event.stopPropagation();
+          const target=[...event.currentTarget.querySelectorAll("[id]")].find(node=>node.id===anchor.dataset.nativeAnchor);
+          target?.scrollIntoView({block:"start"});
+        }}>{parse(html)}</article>
       ) : (
         <p role="status">Loading {pages[route][0]}…</p>
       )}
