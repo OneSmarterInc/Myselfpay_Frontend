@@ -10,3 +10,13 @@ it('keeps nearest first when no matching ZIP exists and preserves unknown distan
  const r=arrangeZipResults(rows,'45432');expect(r.exact).toBe(false);expect(r.offers.map(o=>o.id)).toEqual(['near','far','unknown']);
  expect(searchZip('Cincinnati, OH')).toBe('');expect(arrangeZipResults(rows,'Ohio').offers).toBe(rows);
 });
+
+it('follows the requested plus-one minus-one ZIP sequence using imported ZIP fields',()=>{
+ const rows=['44120','44124','44121','44123','44122'].map(zip=>({id:zip,entry:{zip_codes:zip,main_data_values:{center_zip:zip}}}));
+ expect(arrangeZipResults(rows,'44122').offers.map(o=>o.id)).toEqual(['44122','44123','44121','44124','44120']);
+ expect(arrangeZipResults(rows.filter(o=>o.id!=='44122'),'44122').offers.map(o=>o.id)).toEqual(['44123','44121','44124','44120']);
+});
+it('preserves leading zero ZIPs and reads multiple stored ZIPs',()=>{
+ const rows=[{id:'lower',entry:{zip_codes:'01002'}},{id:'higher',entry:{main_data_values:{center_zip:'01004; 01005'}}}];
+ expect(arrangeZipResults(rows,'01003').offers.map(o=>o.id)).toEqual(['higher','lower']);
+});

@@ -70,12 +70,12 @@ function groupedCards(found){
  const miles=o=>Number.isFinite(o.distance_miles)?o.distance_miles:Infinity;
  listings.sort((a,b)=>(isPriced(b)-isPriced(a))||((!state.sort||state.sort==='distance')?(miles(a)<miles(b)?-1:miles(a)>miles(b)?1:0):0));
  const zipResults=arrangeZipResults(listings,state.spatialActive ? "" : state.location);
- listings=(!state.nearToMe && (!state.sort || state.sort==='distance')) ? mostPricesFirst(zipResults.offers) : zipResults.offers;
+ listings=(!zipResults.zip && !state.nearToMe && (!state.sort || state.sort==='distance')) ? mostPricesFirst(zipResults.offers) : zipResults.offers;
  const page=paginateGroups([listings],state.resultsPage||0);
  if(!page.total)return '';
  const [cards]=page.items;
  const pagination=page.pages>1?`<nav class="row between" aria-label="Imaging center results pages"><span role="status">Showing ${page.start}–${page.end} of ${page.total} listings · Page ${page.current+1} of ${page.pages}</span><div class="row"><button type="button" data-results-page="${page.current-1}" ${page.current===0?'disabled':''}>Previous</button><button type="button" data-results-page="${page.current+1}" ${page.current===page.pages-1?'disabled':''}>Next</button></div></nav>`:'';
- const notice=zipResults.zip&&!zipResults.exact&&page.current===0?`<div class="notice zip-results-notice" role="status"><strong>No matching listings in ZIP ${esc(zipResults.zip)}</strong><p>We don’t have any fixed-price centers in our database for this ZIP code. Showing nearby centers and hospitals.</p></div>`:'';
+ const notice=zipResults.zip&&!zipResults.exact&&page.current===0?`<div class="notice zip-results-notice" role="status"><strong>No matching centers in ZIP ${esc(zipResults.zip)}</strong><p>Showing centers from surrounding ZIP codes, ordered by ZIP number.</p></div>`:'';
  return notice+cards.map(card).join('')+pagination;
 }
 function catalogStatus(){if(!catalogReady&&!summary?.spatial_api_version&&summary?.listing_count)return `Directory available: ${summary.listing_count} researched entries. Browse the directory for full details.`;return catalogReady?`Directory loaded: ${catalogCounts?.entry_count??DIRECTORY.length} researched entries · ${catalogCounts?.offer_count??offers.filter(o=>!o.directory_only).length} mapped price offers. Entries can represent facilities, branches or programs; coverage is limited.`:catalogError?'The full directory is temporarily unavailable. You can still search; choose Browse all facilities to retry.':'The full directory is loading. You can search now using your city, state or ZIP.'}
