@@ -1288,6 +1288,10 @@ export default function App() {
               ? ""
               : state.locationNotice
                   ?.replace(
+                    "Budget compares the highest price displayed on each center card. Centers without a displayed numeric price are excluded. Confirm the exact exam and final price with the center.",
+                    "",
+                  )
+                  ?.replace(
                     /^Showing indexed imaging centers across the selected state\. Optional filters apply\.\s*/,
                     "",
                   )
