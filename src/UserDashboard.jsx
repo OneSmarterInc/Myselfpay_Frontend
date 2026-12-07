@@ -243,6 +243,22 @@ function ProfileEdit({ profile, onSaved }) {
   async function save(event){event.preventDefault();setBusy(true);setError('');try{const done=await api('/account/profile',{name:name.trim()});onSaved(done);setEditing(false)}catch(error){setError(error.message)}finally{setBusy(false)}}
   return <section className="profile-setting"><div><h3>Name</h3><p>{profile.name||'Not provided'}</p></div>{!editing?<button type="button" className="flow-outline" onClick={()=>{setName(profile.name||'');setError('');setEditing(true)}}>Change name</button>:<form className="profile-setting-form" onSubmit={save}><label htmlFor="accountName">New name</label><input id="accountName" value={name} required maxLength={100} autoComplete="name" onChange={e=>setName(e.target.value)} disabled={busy}/>{error&&<p role="alert" className="flow-error">{error}</p>}<div className="profile-setting-actions"><button type="submit" className="flow-dark" disabled={busy||!name.trim()}>{busy?'Saving…':'Save name'}</button><button type="button" className="flow-outline" disabled={busy} onClick={()=>setEditing(false)}>Cancel</button></div></form>}</section>;
 }
+function ProfileZip({ profile, onSaved }) {
+  const [editing,setEditing]=useState(false),[zip,setZip]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
+  async function save(event) {
+    event.preventDefault();
+    if (!/^[0-9]{5}$/.test(zip)) { setError('Enter a five-digit ZIP code.'); return; }
+    setBusy(true);setError('');
+    try { const done=await api('/account/profile',{zip_code:zip});onSaved(done);setEditing(false); }
+    catch(error) { setError(error.message); }
+    finally { setBusy(false); }
+  }
+  return <section className="profile-setting"><div><h3>ZIP code</h3><p>{profile.zip_code||'Not provided'}</p></div>{!editing?<button type="button" className="flow-outline" onClick={()=>{setZip(profile.zip_code||'');setError('');setEditing(true)}}>{profile.zip_code?'Change ZIP code':'Add ZIP code'}</button>:<form className="profile-setting-form" onSubmit={save}>
+    <label htmlFor="profileZipCode">Your ZIP code</label><input id="profileZipCode" type="text" inputMode="numeric" autoComplete="postal-code" maxLength={5} pattern="[0-9]{5}" required value={zip} disabled={busy} onChange={e=>setZip(e.target.value)} aria-invalid={error?true:undefined} aria-describedby={error?'profileZipError':undefined}/>
+    {error&&<p id="profileZipError" role="alert" className="flow-error">{error}</p>}
+    <div className="profile-setting-actions"><button type="submit" className="flow-dark" disabled={busy||!/^[0-9]{5}$/.test(zip)}>{busy?'Saving…':'Save ZIP code'}</button><button type="button" className="flow-outline" disabled={busy} onClick={()=>setEditing(false)}>Cancel</button></div>
+  </form>}</section>;
+}
 function ProfileMobile({ profile, onSaved }) {
   const [step,setStep]=useState('idle'),[phone,setPhone]=useState(''),[ident,setIdent]=useState(''),[code,setCode]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
   async function send(event){event.preventDefault();setBusy(true);setError('');try{const sent=await api('/account/mobile/code',{phone:phone.trim()});setIdent(sent.verification_id);setCode('');setStep('code')}catch(error){setError(error.message)}finally{setBusy(false)}}
@@ -360,6 +376,7 @@ export default function UserDashboard({ account, onAccountChanged }) {
                 <section className="dashboard-profile">
                   <ProfileEdit profile={value.profile} onSaved={done=>{setValue(old=>({...old,profile:{...old.profile,...done}}));onAccountChanged?.(done)}}/>
                   <ProfileMobile profile={value.profile} onSaved={done=>{setValue(old=>({...old,profile:{...old.profile,...done}}));onAccountChanged?.(done)}}/>
+                  <ProfileZip profile={value.profile} onSaved={done=>{setValue(old=>({...old,profile:{...old.profile,...done}}));onAccountChanged?.(done)}}/>
                   <dl>
                     {[["Joined",new Date(value.profile.created*1000).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})]].map(([label,text])=><div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}
                   </dl>
