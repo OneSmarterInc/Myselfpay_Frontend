@@ -10,3 +10,5 @@
 .near-location-options span{display:block;font-size:14px;line-height:1.5;color:#53647b;margin-top:4px}
 .near-location-cancel{display:block;margin:18px auto 0;min-height:44px}
 @media(max-width:480px){.near-location-dialog>.modal-body{padding:8px 20px 20px}.near-location-choice h2{font-size:22px}}
+
+.near-saved-option{position:relative}.near-saved-option>button:first-child{width:100%;min-height:76px;text-align:left;white-space:normal;padding:14px 62px 14px 16px}.near-saved-option>button.near-edit-zip{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:40px;height:40px;min-height:40px;padding:0;border:0;background:transparent;color:#a51929;border-radius:8px}.near-saved-option>button.near-edit-zip:hover{background:#fbeef0}

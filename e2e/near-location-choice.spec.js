@@ -103,3 +103,12 @@ test('guests choosing saved ZIP are directed to login before profile editing',as
   await expect(page.getByText('Log in to add a ZIP code to My profile.',{exact:true})).toBeVisible();
   expect(await page.evaluate(()=>window.testGeoRequests)).toBe(0);
 });
+
+test('saved ZIP pencil opens the profile ZIP editor',async({page})=>{
+ await fixture(page);
+ await page.getByRole('switch',{name:'Near me',exact:true}).click();
+ await page.getByRole('button',{name:'Edit saved ZIP code',exact:true}).click();
+ await expect(page.getByRole('dialog')).toHaveCount(0);
+ await expect(page.getByText('Update your ZIP code here.',{exact:true})).toBeVisible();
+ await expect(page.locator('input[autocomplete="postal-code"]')).toHaveValue('45459');
+});

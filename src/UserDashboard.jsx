@@ -244,7 +244,7 @@ function ProfileEdit({ profile, onSaved }) {
   return <section className="profile-setting"><div><h3>Name</h3><p>{profile.name||'Not provided'}</p></div>{!editing?<button type="button" className="flow-outline" onClick={()=>{setName(profile.name||'');setError('');setEditing(true)}}>Change name</button>:<form className="profile-setting-form" onSubmit={save}><label htmlFor="accountName">New name</label><input id="accountName" value={name} required maxLength={100} autoComplete="name" onChange={e=>setName(e.target.value)} disabled={busy}/>{error&&<p role="alert" className="flow-error">{error}</p>}<div className="profile-setting-actions"><button type="submit" className="flow-dark" disabled={busy||!name.trim()}>{busy?'Saving…':'Save name'}</button><button type="button" className="flow-outline" disabled={busy} onClick={()=>setEditing(false)}>Cancel</button></div></form>}</section>;
 }
 function ProfileZip({ profile, onSaved, prompt }) {
-  const [editing,setEditing]=useState(!!prompt),[zip,setZip]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
+  const [editing,setEditing]=useState(!!prompt),[zip,setZip]=useState(profile.zip_code||''),[busy,setBusy]=useState(false),[error,setError]=useState('');
   async function save(event) {
     event.preventDefault();
     if (!/^[0-9]{5}$/.test(zip)) { setError('Enter a five-digit ZIP code.'); return; }
@@ -254,7 +254,7 @@ function ProfileZip({ profile, onSaved, prompt }) {
     finally { setBusy(false); }
   }
   return <section className="profile-setting"><div><h3>ZIP code</h3><p>{profile.zip_code||'Not provided'}</p></div>{!editing?<button type="button" className="flow-outline" onClick={()=>{setZip(profile.zip_code||'');setError('');setEditing(true)}}>{profile.zip_code?'Change ZIP code':'Add ZIP code'}</button>:<form className="profile-setting-form" onSubmit={save}>
-    <p role="status" className="profile-setting-note" hidden={!prompt||!!profile.zip_code}>{prompt}</p>
+    <p role="status" className="profile-setting-note" hidden={!prompt}>{prompt}</p>
     <label htmlFor="profileZipCode">Your ZIP code</label><input id="profileZipCode" autoFocus={!!prompt} type="text" inputMode="numeric" autoComplete="postal-code" maxLength={5} pattern="[0-9]{5}" required value={zip} disabled={busy} onChange={e=>setZip(e.target.value)} aria-invalid={error?true:undefined} aria-describedby={error?'profileZipError':undefined}/>
     {error&&<p id="profileZipError" role="alert" className="flow-error">{error}</p>}
     <div className="profile-setting-actions"><button type="submit" className="flow-dark" disabled={busy||!/^[0-9]{5}$/.test(zip)}>{busy?'Saving…':'Save ZIP code'}</button><button type="button" className="flow-outline" disabled={busy} onClick={()=>setEditing(false)}>Cancel</button></div>
