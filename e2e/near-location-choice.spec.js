@@ -112,3 +112,17 @@ test('saved ZIP pencil opens the profile ZIP editor',async({page})=>{
  await expect(page.getByText('Update your ZIP code here.',{exact:true})).toBeVisible();
  await expect(page.locator('input[autocomplete="postal-code"]')).toHaveValue('45459');
 });
+
+test('sign out requires confirmation and cancel preserves the session',async({page})=>{
+ await fixture(page);let logouts=0;
+ await page.route('**/api/logout',async route=>{logouts++;await route.fulfill({json:{}});});
+ await page.getByRole('button',{name:'Sign out',exact:true}).first().click();
+ const dialog=page.getByRole('dialog');
+ await expect(dialog.getByRole('heading',{name:'Log out?',exact:true})).toBeVisible();
+ expect(logouts).toBe(0);
+ await dialog.getByRole('button',{name:'Cancel',exact:true}).click();
+ await expect(dialog).toHaveCount(0);expect(logouts).toBe(0);
+ await page.getByRole('button',{name:'Sign out',exact:true}).first().click();
+ await page.getByRole('dialog').getByRole('button',{name:'Log out',exact:true}).click();
+ await expect.poll(()=>logouts).toBe(1);
+});

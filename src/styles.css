@@ -408,3 +408,5 @@ html{scrollbar-gutter:stable}
 .card .price .price-source-note{margin:0 0 8px;color:#53647b;font-size:11px!important;font-weight:400;line-height:1.5;white-space:normal;letter-spacing:normal}
 .price-starting-values{padding:14px 18px;background:#f7f7f6;border-radius:10px}
 @media(max-width:600px){.price-starting-values{padding:12px 14px}}
+
+.logout-confirm{max-width:400px;margin:auto}.logout-confirm h2{margin:0 0 12px;font-size:24px}.logout-confirm p{color:#53647b;line-height:1.5}.logout-confirm .actions{justify-content:flex-end;gap:12px;margin-top:24px}.logout-confirm button.danger{background:#b01b23;border-color:#b01b23;color:#fff}
