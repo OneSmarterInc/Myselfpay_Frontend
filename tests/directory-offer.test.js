@@ -269,3 +269,7 @@ it("uses the highest displayed scan price for CHR comparison and no price return
  expect(highestDisplayedPrice(directoryOffer({workbook_prices:true,mri:"$300",ct:"$400",other:"Ultrasound $750"}))).toBe(750);
  expect(highestDisplayedPrice(directoryOffer({mri:"Quote required"}))).toBeNull();
 });
+
+it("highest displayed price includes the upper end of a mapped range", () => {
+  expect(highestDisplayedPrice({type:"range",amount:100,max:700,entry:{}})).toBe(700);
+});

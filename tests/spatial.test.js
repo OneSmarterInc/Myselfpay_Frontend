@@ -193,3 +193,16 @@ describe("private browser spatial search", () => {
     ).toBe(350);
   });
 });
+
+it("Near me budget checks the highest displayed starting price, not a detailed price", () => {
+  const records = [
+    {entry_key:"under",entry:{name:"Under",mri:"Available",ct:"Available",main_data_values:{center_price:"MRI starts at $500\nCT starts at $300\nMRI knee $9000"}}},
+    {entry_key:"equal",entry:{name:"Equal",mri:"Available",main_data_values:{center_price:"MRI starts at $600"}}},
+    {entry_key:"over",entry:{name:"Over",mri:"Available",ct:"Available",main_data_values:{center_price:"MRI starts at $900\nCT starts at $100"}}},
+    {entry_key:"unpriced",entry:{name:"Unpriced",mri:"Available"}},
+  ];
+  const search={mod:"",contrast:"unknown",type:"all",budget:600};
+  expect(spatialOffers(records,search).map(o=>o.entry.name)).toEqual(["Under","Equal"]);
+  expect(spatialOffers(records,{...search,budget:0})).toHaveLength(4);
+  expect(spatialOffers(records,{...search,mod:"CT"}).map(o=>o.entry.name)).toEqual(["Under","Over"]);
+});

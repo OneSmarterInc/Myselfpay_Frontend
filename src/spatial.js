@@ -7,7 +7,7 @@ import {
   isValidCell,
   getResolution,
 } from "h3-js";
-import { directoryOffer } from "./directory-offer.js";
+import { directoryOffer, highestDisplayedPrice } from "./directory-offer.js";
 
 export function locationCells(latitude, longitude) {
   if (
@@ -257,8 +257,8 @@ export function spatialOffers(records, search) {
             offer.contrast === search.contrast) &&
           (search.type === "all" || offer.type === search.type) &&
           (!search.budget ||
-            (typeof offer.amount === "number" &&
-              offer.amount <= search.budget &&
+            (highestDisplayedPrice({...offer, entry}) !== null &&
+              highestDisplayedPrice({...offer, entry}) <= search.budget &&
               !["quote", "conflict"].includes(offer.type))),
       )
       .map((offer) => ({
@@ -269,7 +269,11 @@ export function spatialOffers(records, search) {
       }));
     if (mapped.length) return mapped;
     const offer = directoryOffer(entry, search);
-    if (search.budget || !["all", "quote"].includes(search.type)) return [];
+    if (!["all", "quote"].includes(search.type)) return [];
+    if (search.budget) {
+      const highest = highestDisplayedPrice(offer);
+      if (highest === null || highest > search.budget) return [];
+    }
     if (search.contrast !== "unknown") {
       const details = search.mod
         ? text

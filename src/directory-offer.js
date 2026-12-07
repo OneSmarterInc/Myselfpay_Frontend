@@ -200,8 +200,9 @@ export function mostPricesFirst(offers) {
 
 
 export function highestDisplayedPrice(offer) {
-  const summary = offer.card_prices?.join("\n") || cardPriceSummary(offer) || cardPriceSummary(directoryOffer(offer.entry || {})) || "";
+  const summary = offer.card_prices?.join("\n") || cardPriceSummary(offer) || (offer.directory_only ? cardPriceSummary(directoryOffer(offer.entry || {})) : "") || "";
   const prices = [...summary.matchAll(/\$\s*(\d[\d,]*(?:\.\d{1,2})?)/g)].map(match=>Number(match[1].replaceAll(",", ""))).filter(value=>Number.isFinite(value)&&value>0);
   if (!offer.directory_only && Number.isFinite(offer.amount) && offer.amount>0 && !["quote","conflict"].includes(offer.type)) prices.push(offer.amount);
+  if (!offer.directory_only && offer.type === "range" && Number.isFinite(offer.max) && offer.max > 0) prices.push(offer.max);
   return prices.length ? Math.max(...prices) : null;
 }
