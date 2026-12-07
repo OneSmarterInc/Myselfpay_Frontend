@@ -1519,9 +1519,6 @@ export default function App() {
           <button id="history" hidden>
             Saved conversations
           </button>
-          <button id="directory" hidden={!account || isMember}>
-            Directory
-          </button>
           <button
             id="accountLogin"
             hidden={!!account && account.tenant !== "guest"}
