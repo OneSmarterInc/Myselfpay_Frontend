@@ -137,6 +137,7 @@ test("denied location permission provides a usable manual-search fallback", asyn
   await page
     .getByRole("switch", { name: "Near me", exact: true })
     .click();
+  await page.getByRole("button", { name: /Use current location/ }).click();
   await expect(
     page.getByText("Location permission was denied.", { exact: false }),
   ).toBeVisible();
