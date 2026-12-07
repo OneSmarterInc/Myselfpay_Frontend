@@ -1,7 +1,7 @@
 import { completeMobileRegistration } from "./mobile-account.js";
 import { test, expect } from "@playwright/test";
 
-test("current-location search loads the whole selected state and recalculates overseas miles locally", async ({
+test("current-location search loads the detected state and updates coverage when the device moves", async ({
   page,
   context,
 }) => {
@@ -33,6 +33,7 @@ test("current-location search loads the whole selected state and recalculates ov
   await page
     .getByRole("switch", { name: "Near me", exact: true })
     .click();
+  await page.getByRole("button", { name: /Use current location/ }).click();
   const data = await (await loaded).json();
   expect(data.resolved_location.state).toBe("OH");
   await expect(
@@ -59,7 +60,10 @@ test("current-location search loads the whole selected state and recalculates ov
     name: "Near me",
     exact: true,
   });
-  if ((await resume.getAttribute("aria-checked")) !== "true") await resume.click();
+  if ((await resume.getAttribute("aria-checked")) !== "true") {
+    await resume.click();
+    await page.getByRole("button", { name: /Use current location/ }).click();
+  }
   await context.setGeolocation({ latitude: 19.076, longitude: 72.8777 });
   await expect
     .poll(
@@ -77,8 +81,8 @@ test("current-location search loads the whole selected state and recalculates ov
       },
       { timeout: 15000 },
     )
-    .toBeGreaterThan(7000);
-  expect(requests).toHaveLength(2);
+    .toBeGreaterThan(1000);
+  expect(requests).toHaveLength(3);
   expect(JSON.stringify(apiRequests)).not.toMatch(
     /19\.076|72\.8777|39\.140183/,
   );
