@@ -5,7 +5,7 @@ permissions:
   contents: read
 jobs:
   capture:
-    runs-on: macos-26-intel
+    runs-on: macos-26
     timeout-minutes: 20
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
@@ -30,8 +30,8 @@ jobs:
           PYCODE
           )
           xcrun simctl boot "$device"
-          xcrun simctl bootstatus "$device" -b
           xcodebuild build -quiet -jobs 2 -project ios/MySelfPay.xcodeproj -scheme MySelfPay -destination "platform=iOS Simulator,id=$device" -derivedDataPath ios/DerivedData CODE_SIGNING_ALLOWED=NO
+          python3 -c 'import subprocess,sys;subprocess.run(["xcrun","simctl","bootstatus",sys.argv[1],"-b"],check=True,timeout=240)' "$device"
           xcrun simctl install "$device" ios/DerivedData/Build/Products/Debug-iphonesimulator/MySelfPay.app
           xcrun simctl status_bar "$device" override --time '9:41' --dataNetwork wifi --wifiMode active --wifiBars 3 --batteryState charged --batteryLevel 100
           xcrun simctl launch "$device" com.onesmarter.myselfpay -lastPublicRoute home
