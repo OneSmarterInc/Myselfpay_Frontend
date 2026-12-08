@@ -1,0 +1,48 @@
+name: iPad App Store screenshots
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: macos-26-intel
+    timeout-minutes: 20
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate simulator project
+        run: |
+          brew install xcodegen
+          xcodegen generate --spec ios/project.yml
+      - name: Capture real iPad app screens
+        run: |
+          mkdir -p ipad-screenshots
+          device=$(python3 - <<'PYCODE'
+          import json,subprocess
+          value=json.loads(subprocess.check_output(['xcrun','simctl','list','devices','available','--json']))
+          for runtime,devices in value['devices'].items():
+              if 'iOS' not in runtime: continue
+              for device in devices:
+                  if 'iPad' in device['name'] and ('13-inch' in device['name'] or '12.9-inch' in device['name']):
+                      print(device['udid']);raise SystemExit(0)
+          raise SystemExit('No 13-inch iPad simulator installed')
+          PYCODE
+          )
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device" -b
+          xcodebuild build -quiet -jobs 2 -project ios/MySelfPay.xcodeproj -scheme MySelfPay -destination "platform=iOS Simulator,id=$device" -derivedDataPath ios/DerivedData CODE_SIGNING_ALLOWED=NO
+          xcrun simctl install "$device" ios/DerivedData/Build/Products/Debug-iphonesimulator/MySelfPay.app
+          xcrun simctl status_bar "$device" override --time '9:41' --dataNetwork wifi --wifiMode active --wifiBars 3 --batteryState charged --batteryLevel 100
+          xcrun simctl launch "$device" com.onesmarter.myselfpay -lastPublicRoute home
+          sleep 35
+          xcrun simctl io "$device" screenshot --type=png ipad-screenshots/MySelfPay-iPad-Home.png
+          xcrun simctl terminate "$device" com.onesmarter.myselfpay
+          xcrun simctl launch "$device" com.onesmarter.myselfpay -lastPublicRoute search
+          sleep 25
+          xcrun simctl io "$device" screenshot --type=png ipad-screenshots/MySelfPay-iPad-Search.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: MySelfPay-iPad-Screenshots
+          path: ipad-screenshots/*
