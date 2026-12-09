@@ -126,3 +126,31 @@ test('sign out requires confirmation and cancel preserves the session',async({pa
  await page.getByRole('dialog').getByRole('button',{name:'Log out',exact:true}).click();
  await expect.poll(()=>logouts).toBe(1);
 });
+
+for(const native of [false,true]) test(`profile account deletion requires confirmation and verification (${native?'iPhone':'desktop'})`,async({page})=>{
+ await page.setViewportSize({width:native?390:1440,height:900});
+ if(native)await page.context().addInitScript(()=>Object.defineProperty(navigator,'userAgent',{value:'Mozilla/5.0 MySelfPayiOS/1.0'}));
+ await fixture(page);let issued=0,attempts=0;
+ await page.route('**/api/account/forget',async route=>{
+  const data=route.request().postDataJSON();
+  if(!data.code){issued++;return route.fulfill({json:{verification_id:'synthetic-delete',expires_in:600}});}
+  attempts++;
+  if(data.code!=='739184')return route.fulfill({status:400,json:{error:'Incorrect verification code.'}});
+  await route.fulfill({json:{deleted:true}});
+ });
+ await page.getByRole('switch',{name:'Near me',exact:true}).click();
+ await page.getByRole('button',{name:'Edit saved ZIP code',exact:true}).click();
+ await page.getByRole('button',{name:'Delete my account',exact:true}).click();
+ const section=page.locator('.profile-delete-account');
+ await section.getByRole('button',{name:'Cancel',exact:true}).click();expect(issued).toBe(0);expect(attempts).toBe(0);
+ await page.getByRole('button',{name:'Delete my account',exact:true}).click();
+ await section.getByRole('button',{name:'Send verification code',exact:true}).click();
+ await expect.poll(()=>issued).toBe(1);
+ await page.locator('#deleteAccountCode').fill('000000');
+ await section.getByRole('button',{name:'Permanently delete account',exact:true}).click();
+ await expect(section.getByRole('alert')).toBeVisible();
+ await page.locator('#deleteAccountCode').fill('739184');
+ await section.getByRole('button',{name:'Permanently delete account',exact:true}).click();
+ await expect(page.getByRole('status').filter({hasText:'Your account has been deleted.'})).toBeVisible();
+ expect(attempts).toBe(2);
+});

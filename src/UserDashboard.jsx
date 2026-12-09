@@ -1,3 +1,4 @@
+import DeleteAccount from "./DeleteAccount.jsx";
 import { Fragment, useEffect, useState } from "react";
 import { api } from "./api.js";
 import { approvedSlotLabel } from "./approved-slot.js";
@@ -278,7 +279,7 @@ function takeRequestedTab() {
     return "all";
   }
 }
-export default function UserDashboard({ account, onAccountChanged, zipPrompt="" }) {
+export default function UserDashboard({ account, onAccountChanged, onDeleted, zipPrompt="" }) {
   const [tab, setTab] = useState(() => takeRequestedTab()),
     [page, setPage] = useState(1),
     [value, setValue] = useState(null),
@@ -378,6 +379,7 @@ export default function UserDashboard({ account, onAccountChanged, zipPrompt="" 
                   <ProfileEdit profile={value.profile} onSaved={done=>{setValue(old=>({...old,profile:{...old.profile,...done}}));onAccountChanged?.(done)}}/>
                   <ProfileMobile profile={value.profile} onSaved={done=>{setValue(old=>({...old,profile:{...old.profile,...done}}));onAccountChanged?.(done)}}/>
                   <ProfileZip profile={value.profile} prompt={zipPrompt} onSaved={done=>{setValue(old=>({...old,profile:{...old.profile,...done}}));onAccountChanged?.(done)}}/>
+                  <DeleteAccount onDeleted={onDeleted}/>
                   <dl>
                     {[["Joined",new Date(value.profile.created*1000).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})]].map(([label,text])=><div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}
                   </dl>
