@@ -33,7 +33,7 @@ export default function RequestDetails({ center, id, navigate }) {
     try {
       await api(`/centers/${center.id}/requests/${id}/confirm`, {
         method: "POST",
-        body: { slot_id: Number(selected) },
+        body: slot?.preferred_index!=null ? {preferred_index:slot.preferred_index} : { slot_id: Number(selected) },
       });
       setSaved(true);
       setReview(false);
@@ -49,7 +49,8 @@ export default function RequestDetails({ center, id, navigate }) {
       setBusy(false);
     }
   }
-  const slot = availability.data?.flatMap(s => s.slots || [s]).find((s) => String(s.id) === selected);
+  const preferredGroup=availability.data?.find(group=>group.id===selected&&group.direct_selectable);
+  const slot = preferredGroup ? {id:preferredGroup.id,starts_at:preferredGroup.window_starts_at,ends_at:preferredGroup.window_ends_at,preferred_index:preferredGroup.preferred_index,period:preferredGroup.period,resource:'Patient preferred window',selectable:true} : availability.data?.flatMap(s => s.slots || [s]).find((s) => String(s.id) === selected);
   const ready = Boolean(booking.data) && !booking.loading && !booking.error;
   return (
     <div className={`request-details-page${ready ? " is-ready" : ""}`}>
@@ -127,14 +128,13 @@ export default function RequestDetails({ center, id, navigate }) {
               ) : review && slot ? (
                 <>
                   <dl>
-                    <dt>Appointment</dt>
-                    <dd>{dateTime(slot.starts_at, center.timezone)}</dd>
-                    <dt>Resource</dt>
-                    <dd>{slot.resource}</dd>
+                    <dt>{slot.preferred_index!=null?'Patient preferred window':'Appointment'}</dt>
+                    <dd>{slot.preferred_index!=null ? `${new Intl.DateTimeFormat('en-US',{timeZone:center.timezone,dateStyle:'medium'}).format(new Date(slot.starts_at))} / ${slot.period==='morning'?'Morning':'Afternoon'}` : dateTime(slot.starts_at, center.timezone)}</dd>
+                    {slot.preferred_index==null&&<><dt>Resource</dt><dd>{slot.resource}</dd></>}
                     <dt>Price</dt>
                     <dd>{money(booking.data.price_snapshot)}</dd>
                   </dl>
-                  <SlotOverlaps slot={slot} timezone={center.timezone} />
+                  {slot.preferred_index==null&&<SlotOverlaps slot={slot} timezone={center.timezone} />}
                   <p>
                     Check the appointment details before confirming.
                   </p>
@@ -187,7 +187,7 @@ export default function RequestDetails({ center, id, navigate }) {
                     ))}
                   </fieldset>
                   <p>Patient payments are handled outside Center Pro.</p>
-                  {availability.data.some(group => group.slots ? group.slots.some(item=>item.selectable) : group.selectable) && <button className="primary" type="submit" disabled={!slot?.selectable}>
+                  {availability.data.some(group => group.slots ? group.direct_selectable || group.slots.some(item=>item.selectable) : group.selectable) && <button className="primary" type="submit" disabled={!slot?.selectable}>
                     <Icon name="check" /> Review confirmation
                   </button>}
                 </form>
@@ -242,10 +242,11 @@ function SlotOverlaps({ slot, timezone }) {
 function PeriodChoice({ center, onCreated, group, index, selected, onSelect, timezone, onPage }) {
   const slot=group.slots.find(s => String(s.id) === selected);
   const date = new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(group.date+'T12:00:00Z'));
-  return <div className={"patient-choice choice-card period-choice" + (group.detail ? " is-unavailable" : "")}>
-    <div className="choice-topline"><strong>Choice {index + 1} / {date}</strong><span className={"badge " + (group.detail ? "pending" : "success")}>{group.detail ? (group.can_add_slot ? "Set exact time" : "Unavailable") : "Choose time"}</span></div>
+  return <div className={"patient-choice choice-card period-choice" + (group.detail && !group.direct_selectable ? " is-unavailable" : "")}>
+    <div className="choice-topline"><strong>Choice {index + 1} / {date}</strong><span className={"badge " + (group.detail && !group.direct_selectable ? "pending" : "success")}>{group.direct_selectable ? (selected===group.id ? "Selected" : "Available") : group.detail ? (group.can_add_slot ? "Set exact time" : "Unavailable") : "Choose time"}</span></div>
+    {group.direct_selectable&&<label className="check-label"><input type="radio" name="patient-slot" value={group.id} checked={selected===group.id} onChange={()=>onSelect(group.id)}/><span>Confirm this patient choice</span></label>}
     <small>{group.period === "morning" ? "Morning" : "Afternoon"}{group.starts_at&&group.ends_at ? ` / ${slotRange({starts_at:group.starts_at,ends_at:group.ends_at},timezone)}` : ""}</small>
-    {group.detail ? <p className="preference-unavailable">{group.can_add_slot ? "No exact appointment slots have been added for this window yet." : group.detail}</p> : <>
+    {group.detail ? <p className="preference-unavailable">{group.direct_selectable ? "You can confirm this preferred window directly. Setting an exact time is optional." : group.can_add_slot ? "No exact appointment slots have been added for this window yet." : group.detail}</p> : <>
       <label className="field">Exact appointment time
         <select value={slot ? selected : ""} onChange={e => onSelect(e.target.value)}>
           <option value="">Select a center slot</option>
