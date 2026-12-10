@@ -16,14 +16,14 @@ export default function Audit({center}) {
    <form className="filters audit-filters" onSubmit={apply}>
     <label>From date<input type="date" value={from} max={to||undefined} onChange={event=>setFrom(event.target.value)}/></label>
     <label>To date<input type="date" value={to} min={from||undefined} onChange={event=>setTo(event.target.value)}/></label>
-    <div className="actions"><button type="submit" disabled={loading}>Apply dates</button><button type="button" onClick={clear} disabled={loading||(!from&&!to&&!dates.from&&!dates.to)}>Clear</button></div>
+    <div className="actions"><button type="submit" className="primary" disabled={loading}>Apply dates</button><button type="button" onClick={clear} disabled={loading||(!from&&!to&&!dates.from&&!dates.to)}>Clear</button></div>
     <label>Rows per page<select value={size} onChange={event=>{setSize(Number(event.target.value));setPage(1)}}><option value={10}>10</option><option value={20}>20</option></select></label>
    </form>
-   {loading?<div className="table-state" role="status">Loading activity…</div>:error?<Alert error>{error}</Alert>:data&&!data.count?<div className="table-state">{dates.from||dates.to?'No activity in this date range.':'No activity yet.'}</div>:data&&<>
+   {loading?<div className="table-state" role="status">Loading activityâ€¦</div>:error?<Alert error>{error}</Alert>:data&&!data.count?<div className="table-state">{dates.from||dates.to?'No activity in this date range.':'No activity yet.'}</div>:data&&<>
     <table><thead><tr><th>Time</th><th>Performed by</th><th>Activity and details</th></tr></thead><tbody>{data.results.map(row=><tr key={row.id}>
      <td data-label="Time">{dateTime(row.created_at,center.timezone)}</td>
      <td data-label="Performed by"><span>{row.performed_by||'Not recorded'}</span>{row.actor_email&&row.actor_email!==row.performed_by&&<span className="cell-note">{row.actor_email}</span>}</td>
-     <td data-label="Activity and details"><strong className="audit-event">{activityLabel(row.action)}</strong><span className="cell-note">{activityCategory(row.action)}</span>{activityDetails(row).map((line,index)=><span className="audit-change" key={index}>{line}</span>)}{row.reason&&<span className="audit-change">Reason: {row.reason}</span>}</td>
+     <td data-label="Activity and details"><strong className="audit-event">{activityLabel(row.action)}</strong><span className="audit-category">{activityCategory(row.action)}</span>{activityDetails(row).map((line,index)=><span className="audit-change" key={index}>{line}</span>)}{row.reason&&<span className="audit-change">Reason: {row.reason}</span>}</td>
     </tr>)}</tbody></table><Pagination count={data.count} page={page} size={size} onPage={setPage}/>
    </>}
   </section>

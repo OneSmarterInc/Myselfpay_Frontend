@@ -186,3 +186,25 @@
  .center-pro-root.workspace-layout .chr-screen-compact .hc-hospital-table th:first-child{width:34%}
  .center-pro-root.workspace-layout .chr-screen-compact .hc-compact-pages .hc-button{min-height:32px;padding:6px 10px;font-size:12px}
 }
+
+/* Classic activity ledger: quiet filters, clear columns, compact rows. */
+.center-pro-root.workspace-layout .audit-panel{border-color:#dce3eb;border-radius:10px}
+.center-pro-root.workspace-layout .audit-panel .audit-filters{padding:16px 18px;background:#fafbfc;gap:12px;border-bottom:1px solid #e1e6ed;margin:0}
+.center-pro-root.workspace-layout .audit-panel .audit-filters label{font-size:12px;font-weight:600;color:#586a7e;gap:6px;flex-basis:180px}
+.center-pro-root.workspace-layout .audit-panel .audit-filters label:last-child{flex-basis:115px}
+.center-pro-root.workspace-layout .audit-panel .audit-filters :is(input,select){font-size:13px;min-height:36px;height:36px;padding:7px 10px;border-radius:6px;background:#fff;border-color:#d4dce6}
+.center-pro-root.workspace-layout .audit-panel .audit-filters button{font-size:12px;min-height:36px;padding:7px 12px;border-radius:6px}
+.center-pro-root.workspace-layout .audit-panel table thead th{font-size:12px;font-weight:600;background:#f3f6f9;padding:11px 18px;border-bottom:1px solid #dce3eb;color:#526277}
+.center-pro-root.workspace-layout .audit-panel th:nth-child(1){width:23%}
+.center-pro-root.workspace-layout .audit-panel th:nth-child(2){width:23%}
+.center-pro-root.workspace-layout .audit-panel th:nth-child(3){width:54%}
+.center-pro-root.workspace-layout .audit-panel table tbody td{font-size:12px;padding:12px 18px;line-height:1.45;border-bottom:1px solid #e8ecf1;background:transparent;color:#293d53}
+.center-pro-root.workspace-layout .audit-panel table tbody tr:nth-child(even){background:#fcfdfe}
+.center-pro-root.workspace-layout .audit-panel table tbody tr:hover{background:#f7f9fc}
+.center-pro-root.workspace-layout .audit-panel .audit-event{display:inline;font-size:13px;font-weight:600;color:#1e334a}
+.center-pro-root.workspace-layout .audit-panel .audit-category{display:inline-block;margin-left:9px;padding:2px 6px;border:1px solid #e0e6ed;border-radius:4px;font-size:10px;font-weight:500;line-height:1.35;color:#52677e;background:#f6f8fb;vertical-align:middle}
+.center-pro-root.workspace-layout .audit-panel .audit-change{font-size:12px;line-height:1.45;margin-top:5px;color:#586b80}
+.center-pro-root.workspace-layout .audit-panel .cell-note{font-size:11px;color:#65778a}
+.center-pro-root.workspace-layout .audit-panel .pagination{padding:12px 18px;background:#fafbfc;margin:0;font-size:12px;border-top:1px solid #e1e6ed}
+.center-pro-root.workspace-layout .audit-panel .pagination button{font-size:12px;min-height:34px;padding:6px 10px}
+@media(max-width:600px){.center-pro-root.workspace-layout .audit-panel .audit-filters{padding:14px;gap:10px}.center-pro-root.workspace-layout .audit-panel .audit-filters label{flex:1 1 130px}.center-pro-root.workspace-layout .audit-panel .audit-filters label:last-child{margin-left:0;flex:1 1 100%}.center-pro-root.workspace-layout .audit-panel .audit-filters :is(input,select,button){min-height:44px;height:auto}.center-pro-root.workspace-layout .audit-panel table tbody td{padding:8px 14px}.center-pro-root.workspace-layout .audit-panel .audit-category{margin-left:6px}}
