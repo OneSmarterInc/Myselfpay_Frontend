@@ -54,3 +54,12 @@
 .public-facility .facility-bottom-grid :is(p,li){font-size:13px;line-height:1.65;color:#61758a}
 @media(max-width:850px){.public-facility .facility-bottom-grid{grid-template-columns:minmax(0,1fr);gap:18px}}
 @media(max-width:600px){.public-facility .facility-bottom-grid>.flow-card{padding:20px}}
+
+/* Facility identity, prices and contact actions share one card. */
+.public-facility .facility-combined-card{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,1fr);gap:26px;align-items:start}
+.public-facility .facility-profile-main{min-width:0}
+.public-facility .facility-profile-main>p{font-size:13px;line-height:1.65;color:#61758a;margin:12px 0}
+.public-facility .facility-profile-main>p strong{color:#354d66;font-weight:600}
+.public-facility .facility-combined-card>.facility-contact-card{border-left:1px solid #e1e8f0;padding-left:26px;min-width:0}
+.public-facility .facility-bottom-grid{grid-template-columns:minmax(0,1fr)}
+@media(max-width:850px){.public-facility .facility-combined-card{grid-template-columns:minmax(0,1fr);gap:20px}.public-facility .facility-combined-card>.facility-contact-card{padding-left:0;padding-top:20px;border-left:0;border-top:1px solid #e1e8f0}}
