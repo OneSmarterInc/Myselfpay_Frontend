@@ -1,5 +1,19 @@
 import { useState } from "react";
 
+const memberIconPaths = {
+  search: 'M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
+  'requests:all': 'M5 4h14v17H5zM9 2v4M15 2v4M8 11h8M8 15h6',
+  profile: 'M20 21v-2a6 6 0 0 0-6-6h-4a6 6 0 0 0-6 6v2M16 6a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
+  faq: 'M9 9a3 3 0 1 1 5 2c-2 1-2 2-2 3M12 17h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',
+  about: 'M12 11v6M12 7h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',
+  contact: 'M3 5h18v14H3zM3 5l9 7 9-7',
+  'privacy-terms': 'M12 2l8 4v6c0 5-8 10-8 10S4 17 4 12V6zM9 12l2 2 4-4',
+  signout: 'M9 21H3V3h6M9 12h12M16 7l5 5-5 5',
+};
+function MemberNavIcon({name}) {
+  return <svg className="member-nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={memberIconPaths[name] || memberIconPaths.about} /></svg>;
+}
+
 export const memberGroups = [
   { key: "search", label: "Search", items: [] },
   {
@@ -81,6 +95,7 @@ export default function MemberSidebar({ initials, name, detail, current, onGo, o
               aria-current={current === group.key ? "page" : undefined}
               onClick={() => go(group.key)}
             >
+              {groups === memberGroups && <MemberNavIcon name={group.key} />}
               {group.label}
             </button>
           ) : (
@@ -123,6 +138,7 @@ export default function MemberSidebar({ initials, name, detail, current, onGo, o
         )}
       </nav>
       <button type="button" className="side-signout" onClick={() => go("signout")}>
+        {groups === memberGroups && <MemberNavIcon name="signout" />}
         Sign out
       </button>
     </aside>

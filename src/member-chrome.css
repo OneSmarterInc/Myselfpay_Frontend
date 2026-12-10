@@ -1,0 +1,40 @@
+/* Signed-in web workspace: consistent navigation, center-portal rhythm. */
+.app-root.member-workspace:not(.native-app){--header-h:76px;padding-top:76px;background:#f5f7fa}
+.app-root.member-workspace:not(.native-app)>.site-header{position:fixed;inset:0 0 auto;z-index:25;height:76px;min-height:76px;padding:12px 24px;gap:20px;border-bottom:1px solid #dfe5ec;background:#fff;flex-wrap:nowrap}
+.app-root.member-workspace:not(.native-app)>.site-header .brand-logo{width:42px;height:42px}
+.app-root.member-workspace:not(.native-app)>.site-header .brand-name{font-size:26px;letter-spacing:-.025em}
+.app-root.member-workspace:not(.native-app)>.site-header .brand-by{font-size:11px;color:#607086}
+.app-root.member-workspace:not(.native-app)>.site-header>nav{gap:10px;align-items:center;flex-wrap:nowrap}
+.app-root.member-workspace:not(.native-app)>.site-header .center-door{display:inline-flex;align-items:center;min-height:38px;padding:8px 13px;border:1px solid #ac1931;border-radius:7px;color:#a71930;font-size:13px;font-weight:600;line-height:20px;text-decoration:none;background:#fff}
+.app-root.member-workspace:not(.native-app) .account-menu-button{min-height:40px;padding:5px 12px 5px 6px;gap:9px;border:1px solid #d5dee8;border-radius:8px;background:#fff;color:#263d54;font-size:13px}
+.app-root.member-workspace:not(.native-app) .account-initial{width:28px;height:28px;font-size:12px;background:#faedf1;color:#a71930}
+.app-root.member-workspace:not(.native-app) .account-menu-list{border-color:#dce4ed;border-radius:10px;padding:6px}
+.app-root.member-workspace:not(.native-app) .account-menu-list button{font-size:13px;font-weight:500;min-height:40px}
+.app-root.member-workspace:not(.native-app) .member-frame{grid-template-columns:224px minmax(0,1fr)}
+.app-root.member-workspace:not(.native-app) .member-sidebar{top:76px;height:calc(100dvh - 76px);scrollbar-width:none;border-right:1px solid #dfe5ec}
+.app-root.member-workspace:not(.native-app) .member-sidebar::-webkit-scrollbar{display:none}
+.app-root.member-workspace:not(.native-app) .member-sidebar .dashboard-tabs{padding:18px 12px;gap:5px}
+.app-root.member-workspace:not(.native-app) .member-sidebar .side-parent{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:44px;padding:11px 14px;font-size:13px;font-weight:500;color:#465d75;border-radius:7px;white-space:normal}
+.app-root.member-workspace:not(.native-app) .member-nav-icon{flex:none;color:#6b7f94}
+.app-root.member-workspace:not(.native-app) .member-sidebar .side-parent[aria-current=page]{background:#faedf1;color:#a71930;font-weight:600}
+.app-root.member-workspace:not(.native-app) .member-sidebar .side-parent[aria-current=page] .member-nav-icon{color:inherit}
+.app-root.member-workspace:not(.native-app) .member-sidebar .side-signout{display:flex;justify-content:center;align-items:center;gap:10px;color:#ac1931;border-color:#dcadba;border-radius:7px;font-size:13px;min-height:40px;margin: auto 12px 18px;background:#fff}
+.app-root.member-workspace:not(.native-app) .member-sidebar .side-signout .member-nav-icon{color:inherit}
+.app-root.member-workspace:not(.native-app) .member-frame>main.shell{padding:24px;background:#f5f7fa}
+.app-root.member-workspace:not(.native-app) .dashboard-shell .dashboard-content{padding:24px;background:#f5f7fa}
+.app-root.member-workspace:not(.native-app) .member-frame>main.dashboard-shell{padding:0}
+@media(max-width:1100px) and (min-width:701px){.app-root.member-workspace:not(.native-app) .member-frame{grid-template-columns:200px minmax(0,1fr)}}
+@media(max-width:700px){
+.app-root.member-workspace:not(.native-app){--header-h:126px;padding-top:126px}
+.app-root.member-workspace:not(.native-app)>.site-header{height:126px;min-height:126px;padding:10px 16px;display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:48px 44px;gap:10px}
+.app-root.member-workspace:not(.native-app)>.site-header .brand-logo{width:36px;height:36px}
+.app-root.member-workspace:not(.native-app)>.site-header .brand-name{font-size:24px}
+.app-root.member-workspace:not(.native-app)>.site-header>nav{grid-column:1 / -1;width:100%;margin:0;justify-content:flex-end;gap:8px}
+.app-root.member-workspace:not(.native-app)>.site-header .center-door{min-height:44px;font-size:12px;padding:10px 12px}
+.app-root.member-workspace:not(.native-app) .account-menu-button{min-height:44px}
+.app-root.member-workspace:not(.native-app) .member-sidebar{top:0;height:100dvh;z-index:40}
+.app-root.member-workspace:not(.native-app) .side-scrim{z-index:39}
+.app-root.member-workspace:not(.native-app) .member-frame{display:block}
+.app-root.member-workspace:not(.native-app) .member-frame>main.shell,.app-root.member-workspace:not(.native-app) .dashboard-shell .dashboard-content{padding:20px 16px}
+.app-root.member-workspace:not(.native-app) .member-frame>main.dashboard-shell{padding:0}
+}

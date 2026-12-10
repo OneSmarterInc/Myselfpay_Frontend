@@ -38,6 +38,7 @@ import "./search-polish.css";
 import "./home-polish.css";
 import "./facility-polish.css";
 import "./public-chrome.css";
+import "./member-chrome.css";
 import { readLastSearch, saveLastSearch } from "./last-search.js";
 import {
   memberLabel,
