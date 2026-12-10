@@ -174,8 +174,8 @@
 /* Compact single-line center search. */
 .app-root.public-search .center-name-search{display:flex;align-items:center;gap:8px;padding:0;background:transparent;border:0;border-radius:0;width:100%;max-width:540px;margin:0}
 .app-root.public-search .center-name-search input{flex:1;min-width:0;width:auto;min-height:36px;height:36px;padding:8px 11px;font-size:12px;border:1px solid #cbd7e4;border-radius:6px;background:#fff}
-.app-root.public-search .center-name-search button{flex:none;min-height:36px;padding:8px 16px;font-size:12px;font-weight:600;border:1px solid #aa1931;border-radius:6px;background:#aa1931;color:#fff}
-.app-root.public-search .center-name-search button:hover{background:#8d1429;border-color:#8d1429}
+.app-root.public-search .center-name-search button{flex:none;min-height:36px;padding:8px 16px;font-size:12px;font-weight:600;border:1px solid #202020;border-radius:6px;background:#fff;color:#202020}
+.app-root.public-search .center-name-search button:hover{background:#f2f2f2;border-color:#202020;color:#202020}
 @media(max-width:600px){.app-root.public-search .center-name-search{gap:7px;max-width:none}.app-root.public-search .center-name-search input{height:44px;min-height:44px;font-size:16px}.app-root.public-search .center-name-search button{min-height:44px;padding:10px 12px}}
 
 /* Search and location controls share one row; count and comparison guidance another. */
