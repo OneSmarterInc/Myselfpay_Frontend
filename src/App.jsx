@@ -84,6 +84,7 @@ const initialState = () => ({
   directoryPriced: false,
   directoryExam: "",
   centerNameQuery: "",
+  centerNameDraft: "",
   resultsPage: 0,
   detailsOpen: false,
   searched: false,
@@ -839,7 +840,7 @@ export default function App() {
       return;
     }
     if (id === "centerNameSearch") {
-      setState(old => ({...old, centerNameQuery: element.value, resultsPage: 0}));
+      setState(old => ({...old, centerNameDraft: element.value, ...(element.value ? {} : {centerNameQuery: "", resultsPage: 0})}));
       return;
     }
     if (id === "dirSearch") {
@@ -918,6 +919,10 @@ export default function App() {
   async function submit(event) {
     event.preventDefault();
     const target = event.target;
+    if (target.id === "centerNameSearchForm") {
+      setState(old => ({...old, centerNameQuery: (old.centerNameDraft || "").trim(), resultsPage: 0}));
+      return;
+    }
     if (target.id === "searchForm") return search();
     if (target.id === "chatForm") {
       const message = target.querySelector("#message").value;
@@ -1427,7 +1432,7 @@ export default function App() {
           <option value="CT">CT</option>
         </select>
       );
-    if (id === "centerNameSearch") return <input type="search" id="centerNameSearch" placeholder="Enter a center or hospital name" aria-describedby="centerNameSearchHint" autoComplete="off" value={state.centerNameQuery || ""} onChange={input} />;
+    if (id === "centerNameSearch") return <input type="search" id="centerNameSearch" placeholder="Search center name" aria-label="Search by center name" autoComplete="off" value={state.centerNameDraft ?? state.centerNameQuery ?? ""} onChange={input} />;
     if (id === "dirSearch")
       return (
         <input
