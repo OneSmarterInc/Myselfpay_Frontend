@@ -168,3 +168,36 @@
 .app-root.member-workspace:not(.native-app)>.site-header .account-initial{background:#3c424a;color:#fff}
 .app-root.member-workspace:not(.native-app)>.site-header .notification-trigger svg{color:#fff;stroke:currentColor}
 @media(max-width:700px){.app-root.member-workspace:not(.native-app)>.site-header .account-menu-button,.app-root.member-workspace:not(.native-app)>.site-header .notification-trigger{min-height:44px}.app-root.member-workspace:not(.native-app)>.site-header .notification-trigger{width:44px;height:44px}}
+
+/* Expanded request: compact summary and actions with readable supporting details. */
+.app-root.member-workspace:not(.native-app) .patient-details-row>td{padding:16px 18px;background:#f5f8fb}
+.app-root.member-workspace:not(.native-app) .reference-dashboard-request{padding:22px;background:#fff;border:1px solid #dce4ed;border-radius:10px;margin:0}
+.app-root.member-workspace:not(.native-app) .reference-dashboard-title{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid #e6ebf2}
+.app-root.member-workspace:not(.native-app) .reference-dashboard-title h3{font-size:17px;font-weight:600;line-height:1.4;margin:0;color:#29425b}
+.app-root.member-workspace:not(.native-app) .reference-dashboard-title .request-code{display:inline-flex;align-items:center;gap:10px;font-size:11px;color:#65798e;flex-wrap:wrap}
+.app-root.member-workspace:not(.native-app) .reference-dashboard-title .request-id{font-size:11px;font-weight:500;letter-spacing:.025em;overflow-wrap:anywhere}
+.app-root.member-workspace:not(.native-app) .reference-dashboard-title .request-copy{min-height:30px;font-size:11px;padding:5px 9px;border:1px solid #d6dfe9;border-radius:5px;text-decoration:none;color:#48627d;background:#fff}
+.app-root.member-workspace:not(.native-app) .reference-dashboard-request .reference-dashboard-exam{font-size:14px;font-weight:600;margin:0 0 6px;color:#304960}
+.app-root.member-workspace:not(.native-app) .reference-dashboard-request .reference-dashboard-price,.app-root.member-workspace:not(.native-app) .reference-dashboard-request .reference-dashboard-slots{font-size:13px;line-height:1.7;color:#5b7187;margin:0 0 8px}
+.app-root.member-workspace:not(.native-app) .reference-dashboard-request>.request-status{font-size:11px;padding:5px 8px;border-radius:5px;margin:6px 0 0}
+.app-root.member-workspace:not(.native-app) .reference-dashboard-request .reference-dashboard-sent{font-size:11px;line-height:1.7;color:#6a7d91;margin:14px 0}
+.app-root.member-workspace:not(.native-app) .reference-dashboard-request .dashboard-request-details{margin:12px 0 0}
+.app-root.member-workspace:not(.native-app) .reference-dashboard-request .dashboard-request-details summary{min-height:36px;padding:8px 0;font-size:12px;font-weight:500;color:#49637d}
+.app-root.member-workspace:not(.native-app) .reference-dashboard-request .dashboard-request-details dl{display:grid;grid-template-columns:140px minmax(0,1fr);gap:10px 20px;padding:16px 0;margin:0;border:0;font-size:12px;line-height:1.6}
+.app-root.member-workspace:not(.native-app) .reference-dashboard-request .dashboard-request-details dt{font-weight:500;color:#64798e}
+.app-root.member-workspace:not(.native-app) .reference-dashboard-request .dashboard-request-details dd{margin:0;color:#324d67;overflow-wrap:anywhere}
+.app-root.member-workspace:not(.native-app) .reference-dashboard-request .request-card-footer{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:10px;margin:16px 0 0;padding:16px 0 0;border-top:1px solid #e6ebf2}
+.app-root.member-workspace:not(.native-app) .reference-dashboard-request .request-card-footer>a{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:auto;min-width:0;min-height:38px;padding:9px 16px;font-size:12px;font-weight:500;line-height:1.5;border-radius:6px;text-decoration:none}
+.app-root.member-workspace:not(.native-app) .reference-dashboard-request .request-card-footer .request-open{background:#24282d;border:1px solid #24282d;color:#fff}
+.app-root.member-workspace:not(.native-app) .reference-dashboard-request .request-cancel-link{min-height:38px;padding:8px 10px;font-size:12px;margin-left:auto;color:#a71930;text-underline-offset:3px}
+.app-root.member-workspace:not(.native-app) .reference-dashboard-request .request-cancel{margin-top:16px;padding:16px;background:#fff6f7;border:1px solid #ecd7de;border-radius:7px;font-size:12px}
+@media(max-width:700px){
+.app-root.member-workspace:not(.native-app) .patient-details-row>td{padding:12px}
+.app-root.member-workspace:not(.native-app) .reference-dashboard-request{padding:18px}
+.app-root.member-workspace:not(.native-app) .reference-dashboard-title{align-items:flex-start;flex-direction:column}
+.app-root.member-workspace:not(.native-app) .reference-dashboard-title h3{font-size:16px}
+.app-root.member-workspace:not(.native-app) .reference-dashboard-title .request-copy{min-height:44px}
+.app-root.member-workspace:not(.native-app) .reference-dashboard-request .request-card-footer>a{min-height:44px;flex:1 1 auto;padding:10px 12px}
+.app-root.member-workspace:not(.native-app) .reference-dashboard-request .request-cancel-link{min-height:44px;margin-left:0}
+.app-root.member-workspace:not(.native-app) .reference-dashboard-request .dashboard-request-details dl{grid-template-columns:100px minmax(0,1fr);gap:10px 12px}
+}
