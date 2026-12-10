@@ -1606,7 +1606,7 @@ export default function App() {
             <h2 id="dialogTitle">{nativeApp ? "Request a time" : pendingBooking?.entry?.name ? `Request a time at ${pendingBooking.entry.name}` : "Request a time"}</h2>
             {nativeApp && pendingBooking?.entry?.name && <p className="booking-choice-center">{pendingBooking.entry.name}</p>}
             <p>Enter your mobile number and we text you a code. No password.</p>
-            {!nativeApp && pendingBooking?.entry?.name && <p>We'll hold your spot with {pendingBooking.entry.name}.</p>}
+            {!nativeApp && pendingBooking?.entry?.name && <p className="booking-choice-note">The facility will confirm your appointment time.</p>}
             <div className="actions">
               <button className="primary" onClick={()=>navigate("signup")}>Continue with my phone</button>
               <button className="text-link" onClick={close}>Cancel</button>
