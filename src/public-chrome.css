@@ -143,3 +143,20 @@
 .app-root:not(.native-app) #modal.chr-index-dialog .hc-hospital-table :is(th,td){padding:8px;line-height:1.5}
 .app-root:not(.native-app) #modal.chr-index-dialog .hc-hospital-table thead th{font-size:10px}
 @media(max-width:600px){.app-root:not(.native-app) #modal.chr-index-dialog{width:calc(100vw - 20px);max-height:90dvh}.app-root:not(.native-app) #modal.chr-index-dialog .modal-body{padding:14px}.app-root:not(.native-app) #modal.chr-index-dialog .hc-range{grid-template-columns:minmax(0,1fr);gap:4px}.app-root:not(.native-app) #modal.chr-index-dialog .hc-marker-heading,.app-root:not(.native-app) #modal.chr-index-dialog .hc-axis{margin-left:0}}
+
+/* Compact location choice for the public and member web searches. */
+.app-root:not(.native-app) #modal.near-location-dialog{width:min(400px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border:1px solid #dce4ed;border-radius:14px;background:#fff;color:#263d55;overflow:hidden}
+.app-root:not(.native-app) #modal.near-location-dialog::backdrop{background:#172b4066}
+.app-root:not(.native-app) #modal.near-location-dialog>.modal-header{padding:10px 16px 0;min-height:42px}
+.app-root:not(.native-app) #modal.near-location-dialog>.modal-header button{min-height:30px;padding:5px 9px;font-size:12px;line-height:1.5;border:1px solid #d2dce7;border-radius:6px;color:#5d7187;background:#fff}
+.app-root:not(.native-app) #modal.near-location-dialog>.modal-body{padding:10px 22px 22px}
+.app-root:not(.native-app) .near-location-choice h2{font-size:21px;font-weight:650;line-height:1.35;letter-spacing:-.02em;margin:0 0 8px;color:#263d55}
+.app-root:not(.native-app) .near-location-choice>p{font-size:13px;line-height:1.65;color:#64788d;margin:0 0 18px}
+.app-root:not(.native-app) .near-location-options{gap:9px}
+.app-root:not(.native-app) .near-location-options>button,.app-root:not(.native-app) .near-saved-option>button:first-child{min-height:64px;padding:12px 14px;border:1px solid #d3dce7;border-radius:8px;background:#fff;color:#304960}
+.app-root:not(.native-app) .near-saved-option:has(.near-edit-zip)>button:first-child{padding-right:58px}
+.app-root:not(.native-app) .near-location-options strong{font-size:13px;font-weight:600;line-height:1.5}
+.app-root:not(.native-app) .near-location-options span{font-size:12px;line-height:1.6;color:#64788d;margin-top:3px}
+.app-root:not(.native-app) .near-location-options>button:hover,.app-root:not(.native-app) .near-saved-option>button:first-child:hover{background:#f6f8fb;border-color:#aebfd2}
+.app-root:not(.native-app) .near-location-cancel{margin:18px 0 0 auto;min-height:36px;padding:8px 14px;font-size:12px;text-decoration:none;border:1px solid #d2dce7;border-radius:6px;background:#fff;color:#526a83}
+@media(max-width:600px){.app-root:not(.native-app) #modal.near-location-dialog>.modal-header button,.app-root:not(.native-app) .near-location-cancel{min-height:44px}}
