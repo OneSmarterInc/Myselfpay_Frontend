@@ -40,3 +40,35 @@
 @media(max-width:960px){.public-center-page .center-landing-hero,.public-center-page .center-details{gap:32px}.public-center-page .center-steps{grid-template-columns:1fr 1fr;gap:20px 0}.public-center-page .center-steps li:nth-child(2){border-right:0}.public-center-page .center-steps li:nth-child(3){padding-left:0}}
 @media(max-width:700px){.public-center-page>header{padding:14px 20px;gap:14px}.public-center-page>header .brand-name{font-size:24px}.public-center-page>header nav{width:100%;justify-content:space-between;gap:12px}.public-center-page main.shell.info-page{width:calc(100% - 40px);margin:28px auto 40px}.public-center-page .center-landing-hero,.public-center-page .center-details{grid-template-columns:1fr;gap:32px}.public-center-page .center-intro{padding:0}.public-center-page h1{font-size:36px;max-width:16ch;letter-spacing:-1px;margin-bottom:18px}.public-center-page .welcome-lead{font-size:17px}.public-center-page .sample-row .sample-listing{padding:20px}.public-center-page .center-steps{margin:32px 0}.public-center-page .center-details{gap:32px}.public-center-page .site-footer{padding:24px 20px}}
 @media(max-width:420px){.public-center-page .center-intro .actions>a{flex:1 1 100%}.public-center-page .center-steps{grid-template-columns:1fr;gap:0;padding:0}.public-center-page .center-steps li,.public-center-page .center-steps li:first-child,.public-center-page .center-steps li:last-child{padding:14px 0;border:0;border-bottom:1px solid #dce2ea}.public-center-page .center-steps li:last-child{border-bottom:0}.public-center-page .sample-listing .card-actions a{flex:1 1 calc(50% - 8px)}}
+
+/* Compact center introduction with a balanced listing preview. */
+.public-center-page>header{min-height:76px;padding:12px max(24px,calc((100% - 1100px)/2))}
+.public-center-page>header .brand-logo{width:42px;height:42px}
+.public-center-page>header .brand-name{font-size:26px}
+.public-center-page>header nav a{font-size:13px}
+.public-center-page>header nav a.button{min-height:38px;padding:8px 13px;border-radius:7px;font-weight:500}
+.public-center-page main.shell.info-page{max-width:1100px;margin:32px auto 44px}
+.public-center-page .center-landing-hero{gap:40px;align-items:start}
+.public-center-page .center-intro{padding-top:12px}
+.public-center-page h1{font-size:36px;line-height:1.2;letter-spacing:-.025em;margin-bottom:18px;max-width:18ch}
+.public-center-page .welcome-lead{font-size:16px;line-height:1.7;max-width:44ch}
+.public-center-page .center-intro .actions{margin:22px 0 18px;gap:10px}
+.public-center-page .actions .button{min-height:40px;padding:10px 15px;border-radius:7px;font-size:13px;font-weight:600}
+.public-center-page .center-intro .actions .primary{background:#aa1931;border-color:#aa1931;color:#fff}
+.public-center-page .center-help{font-size:12px;line-height:1.75;margin:10px 0}
+.public-center-page .sample-text h2{font-size:18px;margin-bottom:9px}
+.public-center-page .sample-text p{font-size:13px;line-height:1.7;margin-bottom:16px}
+.public-center-page .sample-row .sample-listing{padding:20px;border-radius:12px}
+.public-center-page .sample-listing .badge{font-size:10px;padding:4px 7px}
+.public-center-page .sample-listing h3{font-size:18px;margin:12px 0 6px}
+.public-center-page .sample-listing p{font-size:12px;line-height:1.7;margin:8px 0}
+.public-center-page .sample-listing .price{font-size:28px;margin:16px 0 10px;letter-spacing:-.02em}
+.public-center-page .sample-listing .card-actions{gap:7px;margin-top:16px;padding-top:14px}
+.public-center-page .sample-listing .card-actions a{min-height:36px;padding:8px 10px;font-size:11px;font-weight:500;border-radius:6px}
+.public-center-page .center-steps{padding:20px 0;margin:28px 0}
+.public-center-page .center-steps li{font-size:12px;gap:9px;padding:0 14px;font-weight:500}
+.public-center-page .center-steps li:before{width:26px;height:26px;flex-basis:26px;font-size:12px}
+.public-center-page .center-details{gap:40px}
+.public-center-page .center-details h2{font-size:19px;margin-bottom:12px}
+.public-center-page .center-details p{font-size:13px;line-height:1.8;margin:10px 0}
+@media(max-width:700px){.public-center-page>header{padding:12px 18px}.public-center-page main.shell.info-page{width:calc(100% - 32px);margin:24px auto 32px}.public-center-page .center-landing-hero,.public-center-page .center-details{gap:26px}.public-center-page h1{font-size:30px}.public-center-page .center-intro{padding-top:0}.public-center-page .center-steps{margin:24px 0}.public-center-page .actions .button,.public-center-page>header nav a.button,.public-center-page .sample-listing .card-actions a{min-height:44px}}
