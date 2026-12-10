@@ -2,6 +2,7 @@ import {describe,it,expect} from 'vitest';
 import {cardAddress} from '../src/card-location.js';
 import {directoryOffer} from '../src/directory-offer.js';
 import {originalUI} from '../src/original-ui.js';
+const visibleText=html=>html.replace(/<[^>]*>/g,'');
 function render(entry,nativeApp=false){
  const offer=directoryOffer(entry);
  const ui=originalUI({state:{nativeApp,searched:true,selected:[],location:'National',mod:'',messages:[],nearbyUnpriced:[entry]},DIRECTORY:[entry],offers:[offer],results:[]});
@@ -33,13 +34,13 @@ describe('approved center address display',()=>{
 it('keeps workbook email off public cards and preserves prices and network ZIPs',()=>{
  const entry={name:'Network',booking_id:'net',area:'AL; GA; SC',states:'AL; GA; SC',workbook_prices:true,price_verification:'unverified',email:'info@example.test',email_scope:'Scheduling',zip_codes:'29169; 30092; 35242',mri:'Without contrast $499; with contrast $599',source:'https://example.test',locations:[{zip:'29169',state:'SC'},{zip:'30092',state:'GA'}]};
  const {search,detail}=render(entry);
- expect(search).toContain('Unverified source prices');expect(search).not.toContain('mailto:info@example.test');expect(search).not.toContain('<strong>Email</strong>');expect(search).toContain('MRI $499 without contrast');expect(search).not.toContain('MRI $599 with contrast');expect(detail).toContain('with contrast $599');expect(search).not.toContain('(29169)');expect(detail).toContain('29169; 30092; 35242');
+ expect(search).toContain('Unverified source prices');expect(search).not.toContain('mailto:info@example.test');expect(search).not.toContain('<strong>Email</strong>');expect(visibleText(search)).toContain('MRI $499 without contrast');expect(visibleText(search)).not.toContain('MRI $599 with contrast');expect(detail).toContain('with contrast $599');expect(search).not.toContain('(29169)');expect(detail).toContain('29169; 30092; 35242');
 });
 
 
 it('uses compact styling for a single price while keeping ask-for-price styling',()=>{
  const priced=render({name:'Priced',booking_id:'priced',workbook_prices:true,mri:'From $350'}).search;
- expect(priced).toContain('class="price compact-service-prices published-prices"');expect(priced).toContain('MRI from $350');
+ expect(priced).toContain('class="price compact-service-prices published-prices"');expect(visibleText(priced)).toContain('MRI from $350');
  const missing=render({name:'Missing',booking_id:'missing',workbook_prices:true}).search;
  expect(missing).toContain('Ask for a price');expect(missing).not.toContain('class="price compact-service-prices');
 });

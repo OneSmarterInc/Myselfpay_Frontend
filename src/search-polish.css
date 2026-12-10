@@ -59,3 +59,31 @@
 .public-search .agent-layout .search-result-cards>.row h2{font-size:22px;margin:0}
 .public-search .agent-layout .search-result-cards>p.small{font-size:12px;color:#64748b;margin:0}
 @media(max-width:760px){.public-search .quick-search-panel>.actions{grid-template-columns:minmax(0,1fr);gap:9px}.public-search .agent-layout .quick-search-panel{padding:20px}.public-search .quick-search-panel [data-starter]{min-height:48px;padding:11px 13px}.public-search .quick-search-panel h2{font-size:20px}.public-search .quick-search-panel .message{font-size:14px;padding:12px}.public-search .quick-search-panel .message.user{margin-left:6%}}
+
+/* Facility result card: identity, prices, requirements, then actions. */
+.public-search .search-result-cards>.facility-result-card{padding:22px;border-color:#dce4ed;border-radius:12px}
+.public-search .facility-result-card .facility-card-topline{gap:12px;align-items:center;margin-bottom:16px}
+.public-search .facility-result-card .badge{font-size:11px;font-weight:500;line-height:1.45;padding:5px 9px;border-radius:5px}
+.public-search .facility-result-card .compare-check{font-size:12px;font-weight:500;min-height:32px;gap:8px;color:#52677e}
+.public-search .facility-result-card .compare-check input{width:17px;height:17px;accent-color:#a91832}
+.public-search .facility-result-card .facility-card-summary{display:block;margin:0}
+.public-search .facility-result-card .facility-card-identity{margin-bottom:16px}
+.public-search .facility-result-card .facility-card-identity h3{font-size:20px;font-weight:650;letter-spacing:-.02em;line-height:1.35;margin:0 0 7px;color:#20374f}
+.public-search .facility-result-card .facility-card-identity .small{font-size:12px;line-height:1.6;color:#64778c}
+.public-search .facility-result-card .price.compact-service-prices{width:100%;max-width:none;font-size:14px!important;line-height:1.5;font-weight:400;white-space:normal}
+.public-search .facility-result-card .price .price-source-note{font-size:11px!important;line-height:1.55;color:#697c90;margin-bottom:12px;max-width:90ch}
+.public-search .facility-result-card .facility-price-list{background:#f7f9fc;border:1px solid #e4eaf1;border-radius:8px;padding:14px 16px}
+.public-search .facility-result-card .facility-price-heading{font-size:12px;font-weight:600;color:#5c7087;margin-bottom:8px}
+.public-search .facility-result-card .facility-price-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.public-search .facility-result-card .facility-service-price{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #e6ebf2;font-size:13px;color:#52677d;min-width:0}
+.public-search .facility-result-card .facility-service-price strong{font-size:17px;font-weight:650;color:#233b54;font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
+.public-search .facility-result-card .scope{font-size:12px;line-height:1.6;font-weight:400;color:#60748a;margin:12px 0}
+.public-search .facility-result-card .facts{margin:12px 0;gap:10px}
+.public-search .facility-result-card .fact{padding:10px 12px;background:#fafbfc;border-radius:6px;font-size:12px;line-height:1.55;color:#60748a}
+.public-search .facility-result-card .fact strong{font-weight:600;color:#3d536a}
+.public-search .facility-result-card .card-actions{gap:9px;align-items:center;border-top:1px solid #e5eaf0;padding-top:16px;margin-top:16px}
+.public-search .facility-result-card .card-actions :is(button,a){min-height:38px;padding:8px 12px;font-size:12px;font-weight:500;border-radius:6px;line-height:1.5}
+.public-search .facility-result-card .card-actions [data-appointment]{background:#ae1932;border-color:#ae1932;color:#fff;font-weight:600}
+.public-search .facility-result-card .card-actions [data-appointment]:hover{background:#8d1429}
+.public-search .facility-result-card .card-actions .details-button{margin-left:auto;color:#52677e}
+@media(max-width:600px){.public-search .search-result-cards>.facility-result-card{padding:18px}.public-search .facility-result-card .facility-card-topline{align-items:flex-start;gap:10px}.public-search .facility-result-card .badge{max-width:calc(100% - 90px)}.public-search .facility-result-card .facility-card-identity h3{font-size:18px}.public-search .facility-result-card .facility-price-grid{column-gap:16px}.public-search .facility-result-card .facility-price-list{padding:12px}.public-search .facility-result-card .facility-service-price{font-size:12px;flex-wrap:wrap;gap:4px}.public-search .facility-result-card .facility-service-price strong{font-size:16px}.public-search .facility-result-card .card-actions :is(button,a){min-height:44px}.public-search .facility-result-card .card-actions .details-button{margin-left:0}}
