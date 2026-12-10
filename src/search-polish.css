@@ -87,3 +87,9 @@
 .public-search .facility-result-card .card-actions [data-appointment]:hover{background:#8d1429}
 .public-search .facility-result-card .card-actions .details-button{margin-left:auto;color:#52677e}
 @media(max-width:600px){.public-search .search-result-cards>.facility-result-card{padding:18px}.public-search .facility-result-card .facility-card-topline{align-items:flex-start;gap:10px}.public-search .facility-result-card .badge{max-width:calc(100% - 90px)}.public-search .facility-result-card .facility-card-identity h3{font-size:18px}.public-search .facility-result-card .facility-price-grid{column-gap:16px}.public-search .facility-result-card .facility-price-list{padding:12px}.public-search .facility-result-card .facility-service-price{font-size:12px;flex-wrap:wrap;gap:4px}.public-search .facility-result-card .facility-service-price strong{font-size:16px}.public-search .facility-result-card .card-actions :is(button,a){min-height:44px}.public-search .facility-result-card .card-actions .details-button{margin-left:0}}
+
+/* Give search filters more room without narrowing mobile layouts. */
+@media(min-width:901px){.public-search .grid:not(.agent-layout){grid-template-columns:330px minmax(0,1fr)}.public-search .grid:not(.agent-layout)>.stack:first-child>aside.panel{padding:22px}}
+.public-search #searchForm :is(input:not([type=checkbox]),select){min-height:44px;padding:10px 12px;font-size:14px}
+.public-search #searchForm .field>label{font-size:13px}
+.public-search #searchForm #locationPicker>div>button{min-width:48px;min-height:44px}
