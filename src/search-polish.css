@@ -132,3 +132,11 @@
 .app-root.public-search .search-tabs button{width:auto;min-width:0;white-space:nowrap;text-align:center;font-size:12px;font-weight:500;border-radius:6px;padding:8px 14px;min-height:36px}
 .app-root.public-search .search-tabs button.active{background:#fff;color:#a71930;border:1px solid #d6dfeb;font-weight:600}
 @media(max-width:600px){.app-root.public-search .search-tabs{width:100%;max-width:360px}.app-root.public-search .search-tabs button{min-height:44px;padding:8px 10px}}
+
+/* A single price list replaces individual exam boxes. */
+.app-root.public-search .facility-result-card .facility-price-list{background:#f7f9fb;border:0;border-radius:8px;padding:14px 16px}
+.app-root.public-search .facility-result-card .facility-price-heading{font-size:12px;font-weight:600;color:#3c536b;margin-bottom:8px}
+.app-root.public-search .facility-result-card .facility-price-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.app-root.public-search .facility-result-card .facility-service-price{display:flex;flex-direction:row;align-items:baseline;justify-content:space-between;gap:12px;background:transparent;border:0;border-top:1px solid #e1e7ee;border-radius:0;padding:9px 0;font-size:12px;line-height:1.5;color:#566d84;min-width:0}
+.app-root.public-search .facility-result-card .facility-service-price strong{font-size:16px;font-weight:600;color:#263d55;letter-spacing:0;line-height:1.4;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.app-root.public-search .facility-result-card .facility-price-list{padding:12px}.app-root.public-search .facility-result-card .facility-price-grid{column-gap:18px}.app-root.public-search .facility-result-card .facility-service-price{flex-wrap:wrap;gap:3px 8px;padding:8px 0}.app-root.public-search .facility-result-card .facility-service-price strong{font-size:15px}}
