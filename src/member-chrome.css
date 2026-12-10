@@ -83,3 +83,4 @@
 .app-root.member-workspace:not(.native-app) .patient-request-table td{padding:0;font-size:13px}
 .app-root.member-workspace:not(.native-app) .patient-request-action button{min-height:44px}
 }
+.app-root.member-workspace:not(.native-app) .patient-request-search input:focus-visible{outline:none}
