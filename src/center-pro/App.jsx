@@ -1,3 +1,4 @@
+import LogoutDialog from './LogoutDialog.jsx';
 import { AppIcon, NativeAppHeader } from "../NativeAppShell.jsx";
 import Audit from './Audit.jsx';
 import ManageStaff from './ManageStaff.jsx';
@@ -44,6 +45,7 @@ export default function App() {
     [menu, setMenu] = useState(false),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
+  const [logoutOpen,setLogoutOpen]=useState(false),[logoutError,setLogoutError]=useState("");
   const center = session?.centers.find((c) => String(c.id) === centerId);
   const isPublic = /^(patient|referral)\//.test(route);
   const admin = session?.user?.is_admin;
@@ -109,17 +111,18 @@ export default function App() {
     sessionStorage.setItem('center-pro-mode',mode);chooseCenter('');setMenu(false);setSession(null);
     navigate(mode==='admin'?'admin-overview':'overview');await loadSession();
   }
-  async function signOut() {
-    if (!window.confirm("Log out of your center workspace?")) return;
+  function signOut(){setLogoutError("");setLogoutOpen(true);setMenu(false)}
+  async function performSignOut() {
     setBusy(true);
     try {
       await api("/logout", { method: "POST" });
+      setLogoutOpen(false);
       chooseCenter("");
       setMenu(false);
       await loadSession();
       navigate("overview");
     } catch (e) {
-      setError(e.message);
+      setLogoutError(e.message);
     } finally {
       setBusy(false);
     }
@@ -229,7 +232,7 @@ export default function App() {
         {isPublic ? (
           <PatientPage key={route} route={route} />
         ) : !session ? (
-          !error && <p role="status">Loading workspace…</p>
+          !error && <p role="status">Loading workspaceâ€¦</p>
         ) : route.startsWith("verify/") ? (
           <VerifyLink
             token={route.split("/")[1]}
@@ -281,7 +284,7 @@ export default function App() {
                     </option>
                     {session.centers.map((c) => (
                       <option value={c.id} key={c.id}>
-                        {c.name} · {c.role}
+                        {c.name} Â· {c.role}
                       </option>
                     ))}
                   </select>
@@ -344,6 +347,7 @@ export default function App() {
           </>
         )}
       </main>
+      <LogoutDialog open={logoutOpen} busy={busy} error={logoutError} onCancel={()=>setLogoutOpen(false)} onConfirm={performSignOut}/>
       <footer className="site-footer">
         <div className="footer-brand">
           <img src="/logo.png" alt="" width="28" height="28" />
