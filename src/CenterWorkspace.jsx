@@ -387,6 +387,7 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
           Starting prices without contrast information appear in “Contrast not specified”. Edit a price to submit a change for review. Clear an existing reviewed price to remove it when you save.
         </p>
       </div>
+      <div className="cw-price-footer">
       <label className="cw-price-consent">
         <input
           type="checkbox"
@@ -409,6 +410,7 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
           : hasRemovals ? (prices.length ? "Save changes" : "Remove prices") : "Submit prices for review"}
       </button>
       <p className="cw-subtle">Removals apply immediately. New or changed prices are reviewed within 1 business day.</p>
+      </div>
     </form>
   );
 }

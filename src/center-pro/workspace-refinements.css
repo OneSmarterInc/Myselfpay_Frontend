@@ -121,3 +121,24 @@
  .center-pro-root.workspace-layout .center-workspace .cw-price-consent input[type=checkbox]{width:16px;height:16px;margin:0}
  .center-pro-root.workspace-layout .center-workspace .cw-price-form>.cw-subtle{font-size:11px;line-height:1.4;margin:8px 0 0}
 }
+
+/* Price editor: clear table hierarchy and a single review action area. */
+.center-pro-root.workspace-layout .center-workspace .cw-price-form{border-top-color:#e5e9ef}
+.center-pro-root.workspace-layout .center-workspace .cw-price-table{border:1px solid #e1e6ed;border-radius:8px;border-collapse:separate;border-spacing:0;overflow:hidden;background:#fff}
+.center-pro-root.workspace-layout .center-workspace .cw-price-table thead th{background:#f4f6f9;color:#526277;font-weight:600;border-bottom:1px solid #dfe5ed}
+.center-pro-root.workspace-layout .center-workspace .cw-price-table tbody th{background:#fafbfc;color:#23374d;font-weight:600}
+.center-pro-root.workspace-layout .center-workspace .cw-price-table tbody td{background:#fff}
+.center-pro-root.workspace-layout .center-workspace .cw-price-table tbody tr:last-child :is(th,td){border-bottom:0}
+.center-pro-root.workspace-layout .center-workspace .cw-price-table tbody tr:focus-within td{background:#fffcfd}
+.center-pro-root.workspace-layout .center-workspace .cw-price-form .cw-money{border-color:#d5dce6;background:#fff;transition:border-color .15s}
+.center-pro-root.workspace-layout .center-workspace .cw-price-form .cw-money i{color:#64748b;font-weight:500}
+.center-pro-root.workspace-layout .center-workspace .cw-price-form .cw-money input{font-variant-numeric:tabular-nums;text-align:right;color:#20344b}
+.center-pro-root.workspace-layout .center-workspace .cw-price-form .cw-money:focus-within{border-color:#a91832;box-shadow:0 0 0 2px #a9183214}
+.center-pro-root.workspace-layout .center-workspace .cw-exam-toolbar button{border:1px solid #ccd5e0;background:#fff;color:#23374d;font-weight:600}
+.center-pro-root.workspace-layout .center-workspace .cw-price-footer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 20px;border-top:1px solid #e1e6ed;margin-top:14px;padding-top:14px;max-width:900px}
+.center-pro-root.workspace-layout .center-workspace .cw-price-footer .cw-price-consent{display:flex;flex-direction:row;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:500;line-height:1.5}
+.center-pro-root.workspace-layout .center-workspace .cw-price-footer>.primary{grid-column:2;grid-row:1;min-height:36px;padding:8px 14px;font-size:12px;background:#ac1932;border-color:#ac1932;color:#fff;font-weight:600}
+.center-pro-root.workspace-layout .center-workspace .cw-price-footer>.primary:disabled{background:#edf0f4;border-color:#dce2e9;color:#657286;opacity:1;cursor:not-allowed}
+.center-pro-root.workspace-layout .center-workspace .cw-price-footer>.cw-subtle{grid-column:1 / -1;margin:0;font-size:11px;line-height:1.5;color:#64748b}
+.center-pro-root.workspace-layout .center-workspace .cw-price-footer>[role]{grid-column:1 / -1;margin:4px 0}
+@media(max-width:600px){.center-pro-root.workspace-layout .center-workspace .cw-price-footer{grid-template-columns:minmax(0,1fr);gap:12px}.center-pro-root.workspace-layout .center-workspace .cw-price-footer>.primary{grid-column:1;grid-row:auto;min-height:44px;width:100%}.center-pro-root.workspace-layout .center-workspace .cw-price-footer .cw-price-consent{min-height:44px}}
