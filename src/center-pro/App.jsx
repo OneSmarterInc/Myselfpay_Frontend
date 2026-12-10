@@ -142,11 +142,25 @@ export default function App() {
     setSession(value);
     chooseCenter("");
   };
+  const switchCenter = () => {
+                  if (session.centers.length === 2) {
+                    const next = session.centers.find(c => String(c.id) !== centerId);
+                    chooseCenter(next.id);
+                    // Detail IDs and role-specific screens belong to the current workspace.
+                    if (route.includes("/") || next.role !== center.role) navigate("overview");
+                    else window.scrollTo({ top: 0, behavior: "instant" });
+                  } else {
+                    chooseCenter("");
+                  }
+                  setMenu(false);
+                };
+  const canSwitchCenter = showMenu && !admin && session.centers.length > 1;
   return (
     <div className={"center-pro-root" + (/MySelfPay(?:Android|iOS)\//.test(navigator.userAgent) ? " native-center" : "") + (showMenu ? " workspace-layout" : "") + (/^request\/\d+$/.test(route) ? " appointment-layout" : "")}>
       {nativeApp ? (showMenu ? <header className="native-app-header native-workspace-header">
         <button type="button" aria-label="Open navigation" aria-expanded={menu} onClick={()=>setMenu(true)}><AppIcon name="menu" /></button>
         <span className="native-app-title">{nativeTitle}</span>
+        {canSwitchCenter && <button type="button" className="navbar-switch-center" aria-label="Switch center" disabled={busy} onClick={switchCenter}><Icon name="switch" /></button>}
         <button type="button" aria-label="Search imaging centers" onClick={()=>{location.hash="search";}}><AppIcon name="search" /></button>
       </header> : <div className="native-app native-center-public-header"><NativeAppHeader account={null} view="center" titleOverride={authed ? nativeTitle : "Center sign in"} busy={busy} onHome={()=>{location.hash="home";}} onSearch={()=>{location.hash="search";}} /></div>) : <header className="site-header">
         <div className="header-brand">
@@ -182,6 +196,7 @@ export default function App() {
           </a>
         </div>
         <div className="header-actions">
+          {canSwitchCenter && <button type="button" disabled={busy} onClick={switchCenter}><Icon name="switch" /> Switch center</button>}
           {center && !isPublic ? <span className="navbar-center-name" title={`${center.name} - ${center.role} - ${center.timezone}`}>{center.name}</span> : <a href={admin ? "/admin/" : "#search"} className="text-button">{admin ? "Back to admin" : "Find imaging"}</a>}{admin && session.centers.length>0 && <button onClick={()=>switchWorkspace('center')}>Center workspace</button>}
           {!admin && session?.can_admin && <button onClick={()=>switchWorkspace('admin')}>Admin workspace</button>}
         </div>
@@ -189,18 +204,6 @@ export default function App() {
       {showMenu && (
         <Drawer
           onSignOut={signOut}
-          onSwitchCenter={!admin && session.centers.length > 1 ? () => {
-                  if (session.centers.length === 2) {
-                    const next = session.centers.find(c => String(c.id) !== centerId);
-                    chooseCenter(next.id);
-                    // Detail IDs and role-specific screens belong to the current workspace.
-                    if (route.includes("/") || next.role !== center.role) navigate("overview");
-                    else window.scrollTo({ top: 0, behavior: "instant" });
-                  } else {
-                    chooseCenter("");
-                  }
-                  setMenu(false);
-                } : undefined}
           busy={busy}
           open={menu}
           onClose={() => setMenu(false)}

@@ -1756,3 +1756,6 @@
 .center-pro-root.native-center .native-center-public-header .native-app-header{grid-template-columns:44px minmax(0,1fr) 44px}
 .center-pro-root.native-center .native-app-header>button{width:44px;height:44px;min-height:44px;display:grid;place-items:center;padding:0!important;border:0;border-radius:0;background:transparent!important;color:#202429}
 .center-pro-root.native-center .native-app-header>button:focus-visible{outline:2px solid #b71926;outline-offset:-2px}
+
+.center-pro-root.native-center .native-workspace-header:has(.navbar-switch-center){grid-template-columns:44px minmax(0,1fr) 44px}
+.center-pro-root.native-center .native-workspace-header>.navbar-switch-center{display:grid}
