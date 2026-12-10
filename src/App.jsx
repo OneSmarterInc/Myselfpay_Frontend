@@ -83,6 +83,7 @@ const initialState = () => ({
   directoryPage: 0,
   directoryPriced: false,
   directoryExam: "",
+  centerNameQuery: "",
   resultsPage: 0,
   detailsOpen: false,
   searched: false,
@@ -837,6 +838,10 @@ export default function App() {
       setState((old) => ({ ...old, selected }));
       return;
     }
+    if (id === "centerNameSearch") {
+      setState(old => ({...old, centerNameQuery: element.value, resultsPage: 0}));
+      return;
+    }
     if (id === "dirSearch") {
       setState((old) => ({
         ...old,
@@ -1422,6 +1427,7 @@ export default function App() {
           <option value="CT">CT</option>
         </select>
       );
+    if (id === "centerNameSearch") return <input type="search" id="centerNameSearch" placeholder="Enter a center or hospital name" aria-describedby="centerNameSearchHint" autoComplete="off" value={state.centerNameQuery || ""} onChange={input} />;
     if (id === "dirSearch")
       return (
         <input
