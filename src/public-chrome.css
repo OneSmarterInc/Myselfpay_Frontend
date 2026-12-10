@@ -115,3 +115,9 @@
 .app-root:not(.native-app) #modal.compare-dialog .card-actions{gap:6px}
 .app-root:not(.native-app) #modal.compare-dialog .card-actions :is(button,a){min-height:34px;padding:7px 9px;font-size:11px}
 @media(max-width:700px){.app-root:not(.native-app) #modal.compare-dialog{width:calc(100vw - 20px);max-height:90dvh}.app-root:not(.native-app) #modal.compare-dialog .compare-price{grid-template-columns:minmax(0,1fr)}.app-root:not(.native-app) #modal.compare-dialog .modal-body{padding:14px}.app-root:not(.native-app) #modal.compare-dialog .card-actions :is(button,a){min-height:44px}.app-root:not(.native-app) #modal.compare-dialog .comparison-table thead th:first-child{position:sticky;left:0}}
+
+/* Clear, simple separators between comparison rows and facilities. */
+.app-root:not(.native-app) #modal.compare-dialog .comparison-table{border-collapse:collapse;border:1px solid #252525}
+.app-root:not(.native-app) #modal.compare-dialog .comparison-table :is(th,td){border-bottom:1px solid #252525;border-right:1px solid #252525}
+.app-root:not(.native-app) #modal.compare-dialog .comparison-table tr>:last-child{border-right:0}
+.app-root:not(.native-app) #modal.compare-dialog .comparison-table tbody tr:last-child>:is(th,td){border-bottom:0}
