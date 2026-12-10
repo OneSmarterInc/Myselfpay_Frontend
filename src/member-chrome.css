@@ -38,3 +38,5 @@
 .app-root.member-workspace:not(.native-app) .member-frame>main.shell,.app-root.member-workspace:not(.native-app) .dashboard-shell .dashboard-content{padding:20px 16px}
 .app-root.member-workspace:not(.native-app) .member-frame>main.dashboard-shell{padding:0}
 }
+
+@media(max-width:700px){.app-root.member-workspace:not(.native-app) .member-sidebar:not(.is-open){visibility:hidden;pointer-events:none}.app-root.member-workspace:not(.native-app) .member-sidebar.is-open{visibility:visible;pointer-events:auto}}
