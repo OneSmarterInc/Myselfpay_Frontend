@@ -548,9 +548,9 @@ function ContactEditor({ field, current, entryId, onDone }) {
   );
 }
 
-function ProfileFieldEditor({ center, field, current, pending, onDone }) {
+function ProfileFieldEditor({ center, field, current, pending, onDone, heading = false }) {
   const isSite = field === "website",
-    label = isSite ? "website" : field === "state" ? "state" : field === "zip" ? "ZIP code" : "address",
+    label = field === "name" ? "name" : isSite ? "website" : field === "state" ? "state" : field === "zip" ? "ZIP code" : "address",
     [editing, setEditing] = useState(false),
     [value, setValue] = useState(current || ""),
     [busy, setBusy] = useState(false),
@@ -576,7 +576,7 @@ function ProfileFieldEditor({ center, field, current, pending, onDone }) {
   if (!editing)
     return (
       <span className="cw-contact-view">
-        <span>{field === "state" ? centerStates.find(state=>state.code===current)?.name || current || "Not listed" : current || "Not listed"}</span>
+        {heading ? <h3>{current}</h3> : <span>{field === "state" ? centerStates.find(state=>state.code===current)?.name || current || "Not listed" : current || "Not listed"}</span>}
         <button
           type="button"
           className="cw-edit-button"
@@ -599,16 +599,16 @@ function ProfileFieldEditor({ center, field, current, pending, onDone }) {
   return (
     <form className="cw-contact-form" onSubmit={send}>
       <label>
-        {isSite ? "Website" : field === "state" ? "State" : field === "zip" ? "ZIP code" : "Street address"}
+        {field === "name" ? "Center name" : isSite ? "Website" : field === "state" ? "State" : field === "zip" ? "ZIP code" : "Street address"}
         {field === "state" ? <select required value={centerStates.some(state=>state.code===value)?value:""} disabled={busy} onChange={event=>setValue(event.target.value)}><option value="">Select state or territory</option>{centerStates.map(state=><option key={state.code} value={state.code}>{state.name}</option>)}</select> : <input
           type={isSite ? "url" : "text"}
           value={value}
           disabled={busy}
-          maxLength={isSite ? 300 : field === "zip" ? 5 : 200}
+          maxLength={field === "name" ? 180 : isSite ? 300 : field === "zip" ? 5 : 200}
           inputMode={field === "zip" ? "numeric" : undefined}
           pattern={field === "zip" ? "[0-9]{5}" : undefined}
           required
-          placeholder={isSite ? "https://" : field === "zip" ? "e.g. 45432" : "Street, city, state, ZIP"}
+          placeholder={field === "name" ? "Center name" : isSite ? "https://" : field === "zip" ? "e.g. 45432" : "Street, city, state, ZIP"}
           onChange={(e) => setValue(e.target.value)}
         />}
       </label>
@@ -991,7 +991,7 @@ function Profile({
               <Icon name="building" width="24" height="24" />
             </span>
             <div>
-              <h3>{center.name}</h3>
+              <ProfileFieldEditor center={center} field="name" heading current={center.name} pending={profile.find(p=>p.entry_key===center.id && p.field==="name" && p.status==="pending")} onDone={result=>{setNote(result.message || "Name sent for review.");onSaved?.();}} />
               <p>
                 {center.entity || "Imaging center"}
                 {center.area ? ` · ${center.area}` : ""}
