@@ -45,3 +45,12 @@
 .public-facility .directory-price-break{height:16px}
 .public-facility .directory-price-text{white-space:pre-wrap;font-size:12px;line-height:1.7;margin:10px 0;color:#5d7288}
 @media(max-width:600px){.public-facility .directory-price-row{grid-template-columns:minmax(0,1fr);gap:4px;padding:12px 0}.public-facility .directory-price-row>strong{text-align:left;white-space:normal}}
+
+/* Supporting questions and contact actions close the facility page. */
+.public-facility .facility-summary-column,.public-facility .facility-lower-grid{grid-template-columns:minmax(0,1fr)}
+.public-facility .facility-bottom-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.public-facility .facility-bottom-grid>.flow-card{padding:24px;border:1px solid #dce4ed;border-radius:12px;background:#fff;margin:0;min-width:0;overflow-wrap:anywhere}
+.public-facility .facility-bottom-grid h2{font-size:17px;font-weight:650;letter-spacing:-.015em;line-height:1.4;margin:0 0 10px;color:#243c55}
+.public-facility .facility-bottom-grid :is(p,li){font-size:13px;line-height:1.65;color:#61758a}
+@media(max-width:850px){.public-facility .facility-bottom-grid{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:600px){.public-facility .facility-bottom-grid>.flow-card{padding:20px}}
