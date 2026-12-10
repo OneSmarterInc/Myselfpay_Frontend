@@ -36,3 +36,12 @@
 .public-facility :is(button,a):focus-visible{outline:2px solid #a91832;outline-offset:3px}
 @media(max-width:850px){.public-facility .facility-summary-column,.public-facility .facility-lower-grid{grid-template-columns:minmax(0,1fr);gap:18px}.public-facility>.site-header{padding:12px 18px;flex-wrap:wrap}}
 @media(max-width:600px){.public-facility>.shell{padding:0 16px;margin:18px auto}.public-facility .facility-summary-column>.flow-card,.public-facility .facility-lower-grid>.flow-card{padding:20px}.public-facility .facility-reference-hero h1{font-size:24px}.public-facility .facility-reference-links>a{min-height:44px}.public-facility .facility-request-action .flow-primary{min-height:44px}.public-facility>.site-header nav>button{min-height:44px}}
+
+/* Published service descriptions retain their wording with aligned amounts. */
+.public-facility .directory-price-breakdown{margin-top:14px;border-top:1px solid #dce4ed}
+.public-facility .directory-price-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:11px 0;border-bottom:1px solid #e5ebf2;align-items:baseline;font-size:12px;line-height:1.7;color:#5d7288}
+.public-facility .directory-price-row>span{min-width:0;overflow-wrap:anywhere}
+.public-facility .directory-price-row>strong{font-size:13px;font-weight:600;white-space:nowrap;color:#263d55;font-variant-numeric:tabular-nums;text-align:right}
+.public-facility .directory-price-break{height:16px}
+.public-facility .directory-price-text{white-space:pre-wrap;font-size:12px;line-height:1.7;margin:10px 0;color:#5d7288}
+@media(max-width:600px){.public-facility .directory-price-row{grid-template-columns:minmax(0,1fr);gap:4px;padding:12px 0}.public-facility .directory-price-row>strong{text-align:left;white-space:normal}}
