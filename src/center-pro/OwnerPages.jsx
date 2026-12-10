@@ -1,3 +1,4 @@
+import {chrFacilityOffer} from './chrFacilityOffer.js';
 import CHRIndex from "../CHRIndex.jsx";
 import {directoryOffer} from "../directory-offer.js";
 import Icon from "./Icon.jsx";
@@ -1106,7 +1107,6 @@ function CenterCHRComparison({center}) {
  if(resource.loading)return <p role="status">Loading center CHR index...</p>;
  if(resource.error)return <section className="panel"><Alert error>{resource.error}</Alert><button onClick={()=>setRetry(n=>n+1)}>Retry CHR index</button></section>;
  if(!resource.data)return null;
- const {entry,offer}=resource.data;
- const selected=offer?{...offer,entry}:directoryOffer(entry);
+ const selected=chrFacilityOffer(resource.data);
  return <section className="center-chr-comparison" aria-label="Hospital price comparison"><CHRIndex key={center.id} offer={selected} comparisonAPI={api} comparisonPath={`/centers/${center.id}/chr-index`} /></section>;
 }
