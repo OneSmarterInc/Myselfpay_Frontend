@@ -34,3 +34,19 @@
 .app-root:not(.native-app) .mobile-account.panel{margin:22px auto;padding:24px 20px;max-width:480px}
 .app-root:not(.native-app) .mobile-account.panel :is(input,select){font-size:16px}
 }
+
+/* Compact logout confirmation, aligned with account controls. */
+.app-root:not(.native-app) #modal:has(.logout-confirm){width:min(420px,calc(100vw - 32px));border:1px solid #dce4ed;border-radius:14px;color:#263d55;background:#fff}
+.app-root:not(.native-app) #modal:has(.logout-confirm)::backdrop{background:#172b4066}
+.app-root:not(.native-app) #modal:has(.logout-confirm) .modal-header{min-height:56px;padding:10px 20px;border-bottom:1px solid #e6ebf2}
+.app-root:not(.native-app) #modal:has(.logout-confirm) .modal-header .eyebrow{font-size:11px;letter-spacing:.06em;font-weight:700}
+.app-root:not(.native-app) #modal:has(.logout-confirm) .modal-header button{min-height:32px;padding:6px 10px;font-size:12px;line-height:1.5;border-radius:6px;color:#52677e;border-color:#d5dfea;background:#fff}
+.app-root:not(.native-app) #modal:has(.logout-confirm) .modal-body{padding:24px}
+.app-root:not(.native-app) .logout-confirm{max-width:none;margin:0}
+.app-root:not(.native-app) .logout-confirm h2{font-size:23px;font-weight:650;line-height:1.3;letter-spacing:-.025em;margin:0 0 12px;color:#263d55}
+.app-root:not(.native-app) .logout-confirm p{font-size:14px;line-height:1.65;color:#60758a;margin:0}
+.app-root:not(.native-app) .logout-confirm .actions{justify-content:flex-end;gap:10px;padding-top:20px;margin-top:22px;border-top:1px solid #e6ebf2}
+.app-root:not(.native-app) .logout-confirm .actions button{min-height:40px;padding:10px 16px;line-height:1.4;font-size:13px;font-weight:500;border-radius:7px;border-color:#ced9e5}
+.app-root:not(.native-app) .logout-confirm .actions button.danger{background:#ac1931;border-color:#ac1931;color:#fff;font-weight:600}
+.app-root:not(.native-app) .logout-confirm .actions button.danger:hover{background:#8e1429}
+@media(max-width:600px){.app-root:not(.native-app) .logout-confirm .actions button,.app-root:not(.native-app) #modal:has(.logout-confirm) .modal-header button{min-height:44px}.app-root:not(.native-app) #modal:has(.logout-confirm) .modal-body{padding:22px}}
