@@ -55,7 +55,7 @@ export function Pagination({ count, page, size, onPage }) {
     </div>
   );
 }
-export function Drawer({ open, onClose, onNavigate, route, role, onSignOut, busy }) {
+export function Drawer({ open, onClose, onNavigate, route, role, onSignOut, onSwitchCenter, busy }) {
   const ref = useRef(null),
     timer = useRef(null);
   const [visible, setVisible] = useState(false);
@@ -129,6 +129,7 @@ export function Drawer({ open, onClose, onNavigate, route, role, onSignOut, busy
             {label}
           </button>
         ))}
+        {onSwitchCenter && <button type="button" disabled={busy} onClick={onSwitchCenter}><Icon name="switch" /> Switch center</button>}
         {onSignOut && <button type="button" className="sidebar-signout" disabled={busy} onClick={onSignOut}><Icon name="signout" /> Sign out</button>}
       </nav>
   );

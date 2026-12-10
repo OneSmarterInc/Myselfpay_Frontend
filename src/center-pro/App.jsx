@@ -189,6 +189,18 @@ export default function App() {
       {showMenu && (
         <Drawer
           onSignOut={signOut}
+          onSwitchCenter={!admin && session.centers.length > 1 ? () => {
+                  if (session.centers.length === 2) {
+                    const next = session.centers.find(c => String(c.id) !== centerId);
+                    chooseCenter(next.id);
+                    // Detail IDs and role-specific screens belong to the current workspace.
+                    if (route.includes("/") || next.role !== center.role) navigate("overview");
+                    else window.scrollTo({ top: 0, behavior: "instant" });
+                  } else {
+                    chooseCenter("");
+                  }
+                  setMenu(false);
+                } : undefined}
           busy={busy}
           open={menu}
           onClose={() => setMenu(false)}
@@ -274,26 +286,6 @@ export default function App() {
           </section>
         ) : (
           <>
-            {session.centers.length > 1 && <div className="workspace-bar">
-              {session.centers.length > 1 && (
-              <button
-                onClick={() => {
-                  if (session.centers.length === 2) {
-                    const next = session.centers.find(c => String(c.id) !== centerId);
-                    chooseCenter(next.id);
-                    // Detail IDs and role-specific screens belong to the current workspace.
-                    if (route.includes("/") || next.role !== center.role) navigate("overview");
-                    else window.scrollTo({ top: 0, behavior: "instant" });
-                  } else {
-                    chooseCenter("");
-                  }
-                  setMenu(false);
-                }}
-              >
-                <Icon name="switch" /> Switch center
-              </button>
-              )}
-            </div>}
             <WorkspaceSections route={route} role={center.role} />
             <div key={center.id + ":" + route}>
               {route === "previous-scans" ? <PreviousScans center={center} /> : route === "nearby-companies" ? <NearbyCompanies center={center} /> : center.role === "owner" && ["self-pay-prices", "profiles"].includes(route) ? (
