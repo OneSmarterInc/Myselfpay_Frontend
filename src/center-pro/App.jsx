@@ -196,7 +196,7 @@ export default function App() {
           </a>
         </div>
         <div className="header-actions">
-          {canSwitchCenter && <button type="button" disabled={busy} onClick={switchCenter}><Icon name="switch" /> Switch center</button>}
+          {canSwitchCenter && <button type="button" className="navbar-switch-center" disabled={busy} onClick={switchCenter}><Icon name="switch" /> Switch center</button>}
           {center && !isPublic ? <span className="navbar-center-name" title={`${center.name} - ${center.role} - ${center.timezone}`}>{center.name}</span> : <a href={admin ? "/admin/" : "#search"} className="text-button">{admin ? "Back to admin" : "Find imaging"}</a>}{admin && session.centers.length>0 && <button onClick={()=>switchWorkspace('center')}>Center workspace</button>}
           {!admin && session?.can_admin && <button onClick={()=>switchWorkspace('admin')}>Admin workspace</button>}
         </div>
