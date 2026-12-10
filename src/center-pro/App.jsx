@@ -358,7 +358,7 @@ export default function App() {
           <a href="/about">About</a>
           <a href="/contact">Contact</a>
           <a href="/for-imaging-centers">For imaging centers</a>
-          <a href="/center-login">Center login</a>
+          
           <a href="/privacy-terms">Terms &amp; Privacy</a>
         </nav>
       </footer>
