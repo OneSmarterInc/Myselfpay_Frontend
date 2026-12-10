@@ -79,3 +79,19 @@
  .center-pro-root.workspace-layout .center-dashboard .dashboard-status{gap:12px;margin:18px 0}
  .center-pro-root.workspace-layout .center-dashboard .dashboard-stats{margin-bottom:14px}
 }
+
+/* Compact working-hours editor. */
+.center-pro-root.workspace-layout .hours-heading h1{font-size:23px;margin-bottom:6px}
+.center-pro-root.workspace-layout .hours-heading p{font-size:12px;margin:0;color:var(--muted)}
+.center-pro-root.workspace-layout .hours-heading{margin-bottom:18px}
+.center-pro-root.workspace-layout .hours-heading>button{font-size:12px;min-height:36px;padding:8px 12px}
+@media(min-width:961px){
+ .center-pro-root.workspace-layout .panel.hours-panel{padding:12px 18px}
+ .center-pro-root.workspace-layout .hours-panel .hours-row{padding:3px 0;min-height:42px}
+ .center-pro-root.workspace-layout .hours-panel .hours-row strong,.center-pro-root.workspace-layout .hours-panel .check-label{font-size:12px}
+ .center-pro-root.workspace-layout .hours-panel .check-label{min-height:34px;gap:8px}
+ .center-pro-root.workspace-layout .hours-panel .check-label input{width:16px;height:16px}
+ .center-pro-root.workspace-layout .hours-panel .working-time-input{padding:1px 4px;gap:2px;max-width:250px;border-radius:6px}
+ .center-pro-root.workspace-layout .hours-panel .working-time-input select{height:32px;min-height:32px;font-size:13px;padding:3px 18px 3px 5px}
+ .center-pro-root.workspace-layout .hours-panel .working-time-input select:last-child{flex:0 1 62px}
+}
