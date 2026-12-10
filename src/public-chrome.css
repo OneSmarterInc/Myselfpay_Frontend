@@ -50,3 +50,51 @@
 .app-root:not(.native-app) .logout-confirm .actions button.danger{background:#ac1931;border-color:#ac1931;color:#fff;font-weight:600}
 .app-root:not(.native-app) .logout-confirm .actions button.danger:hover{background:#8e1429}
 @media(max-width:600px){.app-root:not(.native-app) .logout-confirm .actions button,.app-root:not(.native-app) #modal:has(.logout-confirm) .modal-header button{min-height:44px}.app-root:not(.native-app) #modal:has(.logout-confirm) .modal-body{padding:22px}}
+
+/* Comparison dialogs share compact controls and one scrolling body. */
+.app-root:not(.native-app) #modal:is(.compare-dialog,.chr-index-dialog){width:min(1100px,calc(100vw - 40px));max-height:88dvh;border:1px solid #dce4ed;border-radius:14px;color:#263d55;background:#fff}
+.app-root:not(.native-app) #modal:is(.compare-dialog,.chr-index-dialog) .modal-header{min-height:56px;padding:10px 22px;border-bottom:1px solid #e6ebf2}
+.app-root:not(.native-app) #modal:is(.compare-dialog,.chr-index-dialog) .modal-header .eyebrow{font-size:11px;font-weight:700;letter-spacing:.06em}
+.app-root:not(.native-app) #modal:is(.compare-dialog,.chr-index-dialog) .modal-header button{min-height:32px;padding:6px 10px;font-size:12px;border-radius:6px;color:#52677e;border-color:#d5dfea}
+.app-root:not(.native-app) #modal:is(.compare-dialog,.chr-index-dialog) .modal-body{padding:22px;min-height:0;overflow:auto}
+.app-root:not(.native-app) .compare-dialog h2{font-size:22px;line-height:1.35;margin:0 0 16px;color:#263d55}
+.app-root:not(.native-app) .compare-dialog .notice{font-size:12px;line-height:1.6;padding:10px 12px;margin-bottom:18px;border-left-width:1px}
+.app-root:not(.native-app) .compare-dialog .comparison-table{font-size:13px}
+.app-root:not(.native-app) .compare-dialog .comparison-table th,.app-root:not(.native-app) .compare-dialog .comparison-table td{padding:13px 14px;line-height:1.6;border-color:#e3eaf1}
+.app-root:not(.native-app) .compare-dialog .comparison-table thead th{font-size:14px;font-weight:600;background:#fff}
+.app-root:not(.native-app) .compare-dialog .comparison-table th:first-child{width:18%;font-size:12px;font-weight:600}
+.app-root:not(.native-app) .compare-dialog .compare-sub{font-size:11px;font-weight:400;margin-top:6px;color:#64788d}
+.app-root:not(.native-app) .compare-dialog .compare-price{font-size:14px;font-weight:600;line-height:1.7;letter-spacing:0}
+.app-root:not(.native-app) .compare-dialog .compare-price>span{display:block;margin-bottom:3px}
+.app-root:not(.native-app) .compare-dialog .small{font-size:11px;color:#65798e}
+.app-root:not(.native-app) .compare-dialog .card-actions{gap:8px}
+.app-root:not(.native-app) .compare-dialog .card-actions :is(button,a){min-height:36px;padding:8px 11px;font-size:12px;border-radius:6px;font-weight:500}
+.app-root:not(.native-app) .compare-dialog .card-actions [data-appointment]{background:#ac1931;border-color:#ac1931;color:#fff}
+.app-root:not(.native-app) .chr-index-dialog .chr-screen{padding:0;background:transparent}
+.app-root:not(.native-app) .chr-index-dialog .hospital-comparison{padding:0;border:0;background:transparent}
+.app-root:not(.native-app) .chr-index-dialog .hc-heading{margin:0 0 16px}
+.app-root:not(.native-app) .chr-index-dialog .hc-heading h2{font-size:21px;line-height:1.4;margin:0 0 7px}
+.app-root:not(.native-app) .chr-index-dialog .hc-heading p{font-size:12px;line-height:1.6;color:#64798d;margin:0}
+.app-root:not(.native-app) .chr-index-dialog .hc-range{grid-template-columns:180px minmax(0,1fr);gap:12px;margin:10px 0}
+.app-root:not(.native-app) .chr-index-dialog .hc-range-label{font-size:12px;line-height:1.5}
+.app-root:not(.native-app) .chr-index-dialog .hc-track{height:30px;background:#edf1f5}
+.app-root:not(.native-app) .chr-index-dialog .hc-range-fill{top:7px;bottom:7px}
+.app-root:not(.native-app) .chr-index-dialog .hc-axis{margin-left:192px;font-size:10px}
+.app-root:not(.native-app) .chr-index-dialog .hc-marker-heading{margin-left:192px}
+.app-root:not(.native-app) .chr-index-dialog .hc-marker-heading>span{font-size:11px}
+.app-root:not(.native-app) .chr-index-dialog .hc-list-heading{padding-top:18px;margin-top:18px}
+.app-root:not(.native-app) .chr-index-dialog .hc-list-heading h3{font-size:15px;margin:0}
+.app-root:not(.native-app) .chr-index-dialog .hc-hospital-table{font-size:12px;margin:12px 0}
+.app-root:not(.native-app) .chr-index-dialog .hc-hospital-table :is(th,td){padding:9px 10px;line-height:1.5;border-color:#e6ebf2}
+.app-root:not(.native-app) .chr-index-dialog .hc-hospital-table thead th{font-size:11px;background:#f6f8fb}
+.app-root:not(.native-app) .chr-index-dialog .hc-hospital-table tbody th strong{font-weight:500}
+.app-root:not(.native-app) .chr-index-dialog .hc-button{min-height:36px;padding:8px 12px;font-size:12px;border-radius:6px}
+@media(max-width:600px){
+.app-root:not(.native-app) #modal:is(.compare-dialog,.chr-index-dialog){width:calc(100vw - 20px);max-height:92dvh}
+.app-root:not(.native-app) #modal:is(.compare-dialog,.chr-index-dialog) .modal-body{padding:16px}
+.app-root:not(.native-app) #modal:is(.compare-dialog,.chr-index-dialog) .modal-header button,.app-root:not(.native-app) .compare-dialog .card-actions :is(button,a),.app-root:not(.native-app) .chr-index-dialog .hc-button{min-height:44px}
+.app-root:not(.native-app) .compare-dialog .comparison-table th:first-child{width:90px;min-width:90px;max-width:90px}
+.app-root:not(.native-app) .chr-index-dialog .hc-range{grid-template-columns:minmax(0,1fr);gap:5px}
+.app-root:not(.native-app) .chr-index-dialog .hc-axis,.app-root:not(.native-app) .chr-index-dialog .hc-marker-heading{margin-left:0}
+.app-root:not(.native-app) .chr-index-dialog .hc-axis{font-size:9px}
+}

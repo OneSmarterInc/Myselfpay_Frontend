@@ -113,7 +113,7 @@ function compareExam(o){const known=o.contrast&&o.contrast!=='unknown'?contrastL
 function compareActions(o){const e=o.entry,ph=phoneOf(e),addr=addressOf(e);const out=[e.booking_id?`<button type="button" data-appointment="${esc(e.booking_id)}" data-booking-offer="${esc(o.directory_only?'':o.id||'')}">Request a Time</button>`:'',ph?telLink(ph,'call','Call '+ph):'',addr?`<a href="https://www.google.com/maps/search/?api=1&amp;query=${esc(encodeURIComponent(String(e.name).split(' — ')[0]+', '+addr))}" target="_blank" rel="noopener noreferrer">Directions</a>`:''].join('');return out?`<div class="card-actions" aria-label="Contact ${esc(e.name)}">${out}</div>`:null}
 function compare(){const chosen=state.selected.map(id=>offers.find(o=>o.id===id)).filter(Boolean);
 const rows=[
-['Price',o=>`<strong class="compare-price">${esc(comparePrice(o))}</strong><br><span class="small muted">${/\$/.test(cardPriceSummary(o)??price(o))?'Published':'Quote required'}</span>${compareExtras(o)?`<br><span class="small muted">${esc(compareExtras(o))}</span>`:''}`,true],
+['Price',o=>`<strong class="compare-price">${state.nativeApp?esc(comparePrice(o)):comparePrice(o).split(" · ").map(line=>`<span>${esc(line)}</span>`).join("")}</strong><br><span class="small muted">${/\$/.test(cardPriceSummary(o)??price(o))?'Published':'Quote required'}</span>${compareExtras(o)?`<br><span class="small muted">${esc(compareExtras(o))}</span>`:''}`,true],
 ['Exam priced',o=>compareExam(o)&&esc(compareExam(o)),true],
 ['Included',o=>o.included&&!/^Confirm/i.test(o.included)?esc(o.included):null],
 ['Order',o=>esc(orderText(o)),true],
