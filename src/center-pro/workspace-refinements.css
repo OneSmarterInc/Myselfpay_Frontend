@@ -95,3 +95,29 @@
  .center-pro-root.workspace-layout .hours-panel .working-time-input select{height:32px;min-height:32px;font-size:13px;padding:3px 18px 3px 5px}
  .center-pro-root.workspace-layout .hours-panel .working-time-input select:last-child{flex:0 1 62px}
 }
+
+/* Keep the standard four-exam price editor compact on desktop. */
+@media(min-width:961px){
+ .center-pro-root.workspace-layout .center-workspace:has(.cw-price-form) .cw-page-heading{margin-bottom:14px}
+ .center-pro-root.workspace-layout .center-workspace:has(.cw-price-form) .cw-page-heading h1{font-size:23px;margin:0 0 4px}
+ .center-pro-root.workspace-layout .center-workspace:has(.cw-price-form) .cw-subtitle{font-size:12px;margin:0}
+ .center-pro-root.workspace-layout .center-workspace .cw-profile-card:has(.cw-price-form){padding:16px}
+ .center-pro-root.workspace-layout .center-workspace .cw-profile-card:has(.cw-price-form) .cw-profile-heading{margin-bottom:8px;gap:10px}
+ .center-pro-root.workspace-layout .center-workspace .cw-profile-card:has(.cw-price-form) .cw-profile-heading h3{font-size:16px;margin:0}
+ .center-pro-root.workspace-layout .center-workspace .cw-price-form{margin-top:8px;padding-top:10px}
+ .center-pro-root.workspace-layout .center-workspace .cw-exam-toolbar{gap:10px;margin-bottom:10px}
+ .center-pro-root.workspace-layout .center-workspace .cw-exam-toolbar label{font-size:12px;gap:4px;max-width:300px}
+ .center-pro-root.workspace-layout .center-workspace .cw-exam-toolbar input{min-height:34px;height:34px;padding:6px 10px;font-size:13px}
+ .center-pro-root.workspace-layout .center-workspace .cw-price-form button{font-size:12px;min-height:34px;padding:7px 12px}
+ .center-pro-root.workspace-layout .center-workspace .cw-price-grid{margin:8px 0;gap:8px}
+ .center-pro-root.workspace-layout .center-workspace .cw-price-table{max-width:900px}
+ .center-pro-root.workspace-layout .center-workspace .cw-price-table th,.center-pro-root.workspace-layout .center-workspace .cw-price-table td{padding:5px 10px;font-size:12px}
+ .center-pro-root.workspace-layout .center-workspace .cw-price-table thead th{line-height:1.35;padding-top:8px;padding-bottom:8px}
+ .center-pro-root.workspace-layout .center-workspace .cw-price-form .cw-money{max-width:140px;border-radius:6px}
+ .center-pro-root.workspace-layout .center-workspace .cw-price-form .cw-money input{height:32px;min-height:32px;padding:4px 6px;font-size:13px}
+ .center-pro-root.workspace-layout .center-workspace .cw-price-form .cw-money i{font-size:13px;padding-left:8px}
+ .center-pro-root.workspace-layout .center-workspace .cw-price-hint{font-size:11px;line-height:1.45;margin:2px 0;max-width:900px}
+ .center-pro-root.workspace-layout .center-workspace .cw-price-form .cw-price-consent{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:12px;margin:10px 0;min-height:24px}
+ .center-pro-root.workspace-layout .center-workspace .cw-price-consent input[type=checkbox]{width:16px;height:16px;margin:0}
+ .center-pro-root.workspace-layout .center-workspace .cw-price-form>.cw-subtle{font-size:11px;line-height:1.4;margin:8px 0 0}
+}
