@@ -683,7 +683,10 @@ export default function App() {
       navigate("home");
     });
   }
-  function logout() { setDialog({type:"logout-confirm",center:false}); }
+  function logout() {
+    if (account?.tenant === "guest") { void performLogout(); return; }
+    setDialog({type:"logout-confirm",center:false});
+  }
   async function performLogout() {
     await run(async () => {
       try {

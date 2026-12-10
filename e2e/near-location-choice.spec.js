@@ -154,3 +154,12 @@ for(const native of [false,true]) test(`profile account deletion requires confir
  await expect(page.getByRole('status').filter({hasText:'Your account has been deleted.'})).toBeVisible();
  expect(attempts).toBe(2);
 });
+
+test('guest sign out exits directly without a confirmation popup',async({page})=>{
+ await fixture(page,{guest:true});let logouts=0;
+ await page.route('**/api/logout',async route=>{logouts++;await route.fulfill({json:{}});});
+ await page.getByRole('button',{name:'Sign out of guest session',exact:true}).click();
+ await expect.poll(()=>logouts).toBe(1);
+ await expect(page.getByRole('dialog')).toHaveCount(0);
+ await expect(page.locator('#welcomeBegin')).toBeVisible();
+});
