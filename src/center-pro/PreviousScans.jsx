@@ -3,7 +3,7 @@ import "./previous-scans.css";
 import {useEffect,useState} from 'react';
 import {useResource} from './useResource.js';
 import {Alert,Pagination} from './components.jsx';
-const years=[2022,2023,2024,2025,2026];
+const years=[2026,2025,2024,2023,2022];
 function ForecastInfo({year}){
  const message=`${year} is forecasted ZIP-level scan demand, not recorded scans or scans performed by this center.`;
  return <span className="forecast-info"><button type="button" className="forecast-eye" aria-label={message}><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button><span className="forecast-tooltip" role="tooltip">{message}</span></span>;
