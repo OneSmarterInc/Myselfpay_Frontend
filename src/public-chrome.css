@@ -1,0 +1,36 @@
+/* One consistent fixed header for public web routes. */
+.app-root.public-web-nav{padding-top:76px}
+.app-root.public-web-nav>.site-header{position:fixed;inset:0 0 auto;z-index:30;height:76px;min-height:76px;padding:12px max(24px,calc((100vw - 1240px)/2));display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:20px;background:#fff;border-bottom:1px solid #dfe5ec}
+.app-root.public-web-nav>.site-header .brand{gap:10px;flex-shrink:0}
+.app-root.public-web-nav>.site-header .brand-logo{width:42px;height:42px}
+.app-root.public-web-nav>.site-header .brand-name{font-size:26px;letter-spacing:-.025em}
+.app-root.public-web-nav>.site-header .brand-by{font-size:11px;color:#607086}
+.app-root.public-web-nav>.site-header nav{display:flex;align-items:center;flex-wrap:nowrap;gap:8px;min-width:0}
+.app-root.public-web-nav>.site-header nav>button,.app-root.public-web-nav>.site-header nav>.center-door{min-height:38px;padding:8px 13px;font-size:13px;line-height:20px;border-radius:7px;white-space:nowrap}
+.app-root.public-web-nav>.site-header nav>.center-door{border:1px solid #b01b23;color:#a71930;background:#fff;text-decoration:none;font-weight:600}
+.app-root.public-web-nav>.site-header nav>.center-door:hover{background:#fff4f6}
+.app-root.public-web-nav>.site-header :focus-visible{outline:2px solid #aa1931;outline-offset:3px}
+/* Compact account card, shared by login, signup and verification. */
+.app-root:not(.native-app) .mobile-account.panel{max-width:480px;margin:36px auto;padding:28px;border:1px solid #dce4ed;border-radius:14px;background:#fff;color:#24384e}
+.app-root:not(.native-app) .mobile-account.panel h1{font-size:26px;line-height:1.25;letter-spacing:-.025em;margin:0 0 10px;font-weight:700}
+.app-root:not(.native-app) .mobile-account.panel>p{font-size:14px;line-height:1.65;color:#607086;margin:0 0 20px}
+.app-root:not(.native-app) .mobile-account.panel fieldset{margin:0}
+.app-root:not(.native-app) .mobile-account.panel label{font-size:12px;font-weight:600;gap:7px;margin-bottom:18px;color:#354b62}
+.app-root:not(.native-app) .mobile-account.panel :is(input,select){min-height:44px;font-size:14px;padding:10px 12px;border:1px solid #ced8e4;border-radius:7px;background:#fff;color:#24384e}
+.app-root:not(.native-app) .mobile-account.panel input::placeholder{color:#68798c}
+.app-root:not(.native-app) .mobile-account.panel .mobile-account-submit{min-height:44px;padding:11px 16px;font-size:14px;font-weight:600;line-height:1.5;background:#ac1931;border-color:#ac1931;border-radius:7px}
+.app-root:not(.native-app) .mobile-account.panel .mobile-account-submit:hover:not(:disabled){background:#8d1429}
+.app-root:not(.native-app) .mobile-account.panel .mobile-consent-note{font-size:11px;line-height:1.65;color:#65768a;margin:12px 0 0}
+.app-root:not(.native-app) .mobile-account.panel>p:last-child{margin:22px 0 0;padding-top:18px;border-top:1px solid #e6ebf1;font-size:13px}
+.app-root:not(.native-app) .mobile-account.panel a{color:#a71930;text-underline-offset:3px}
+.app-root:not(.native-app) .mobile-account.panel :focus-visible{outline:2px solid #aa1931;outline-offset:3px}
+@media(max-width:700px){
+.app-root.public-web-nav{padding-top:126px}
+.app-root.public-web-nav>.site-header{height:126px;min-height:126px;padding:10px 16px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:48px 44px;gap:10px}
+.app-root.public-web-nav>.site-header .brand-logo{width:36px;height:36px}
+.app-root.public-web-nav>.site-header .brand-name{font-size:24px}
+.app-root.public-web-nav>.site-header nav{width:100%;justify-content:flex-start;gap:7px}
+.app-root.public-web-nav>.site-header nav>button,.app-root.public-web-nav>.site-header nav>.center-door{min-height:44px;padding:10px 12px;font-size:12px}
+.app-root:not(.native-app) .mobile-account.panel{margin:22px auto;padding:24px 20px;max-width:480px}
+.app-root:not(.native-app) .mobile-account.panel :is(input,select){font-size:16px}
+}
