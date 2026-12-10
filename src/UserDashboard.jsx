@@ -348,7 +348,7 @@ export default function UserDashboard({ account, onAccountChanged, onDeleted, zi
     <section className={"user-dashboard"+(tab!=="profile"?" patient-inbox":" patient-profile")} aria-busy={loading}>
       <div className="dashboard-content">
           <div className="dashboard-column">
-          <div className="dashboard-heading dashboard-welcome">
+          {tab !== "profile" && <div className="dashboard-heading dashboard-welcome">
             <div>
               <p className="eyebrow">MYSELFPAY ACCOUNT</p>
               <h1>{tab === "profile" ? "My profile" : "My requests"}</h1>
@@ -357,7 +357,7 @@ export default function UserDashboard({ account, onAccountChanged, onDeleted, zi
             <a className="dashboard-search" href="#search">
               Find facilities <span aria-hidden="true">→</span>
             </a>
-          </div>
+          </div>}
 
           {error && (
             <div className="dashboard-error" role="alert">
