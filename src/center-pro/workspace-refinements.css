@@ -162,3 +162,27 @@
 .center-pro-root.workspace-layout .center-workspace .cw-profile-main .cw-contact-form{background:#f7f9fb;border:1px solid #e4e9f0;border-radius:8px;padding:14px;margin:6px 0;font-size:13px}
 .center-pro-root.workspace-layout .center-workspace .cw-profile-main .cw-contact-form :is(input,select,button){font-size:13px;min-height:38px}
 @media(max-width:700px){.center-pro-root.workspace-layout .center-workspace .cw-profile-main{padding:18px}.center-pro-root.workspace-layout .center-workspace .cw-profile-main .cw-profile-heading h3{font-size:18px}.center-pro-root.workspace-layout .center-workspace .cw-profile-main .cw-profile-columns{gap:22px}.center-pro-root.workspace-layout .center-workspace .cw-profile-main .cw-edit-button{min-height:44px}.center-pro-root.workspace-layout .center-workspace .cw-profile-main .cw-contact-form :is(input,select,button){min-height:44px}}
+
+/* Compact hospital comparison with a paginated list. */
+.center-pro-root.workspace-layout .hc-compact-pages{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;font-size:12px;color:#526277}
+.center-pro-root.workspace-layout .hc-compact-pages>div{display:flex;gap:8px}
+@media(min-width:961px){
+ .center-pro-root.workspace-layout .shell:has(.chr-screen-compact){padding-top:18px;padding-bottom:18px}
+ .center-pro-root.workspace-layout .chr-screen-compact .hospital-comparison{padding:18px 22px;margin-bottom:0}
+ .center-pro-root.workspace-layout .chr-screen-compact .hc-heading{margin-bottom:12px}
+ .center-pro-root.workspace-layout .chr-screen-compact h2{font-size:18px;line-height:1.35;margin-bottom:4px}
+ .center-pro-root.workspace-layout .chr-screen-compact .hc-heading p{font-size:12px;line-height:1.5}
+ .center-pro-root.workspace-layout .chr-screen-compact .hc-chart{margin:10px 0 14px}
+ .center-pro-root.workspace-layout .chr-screen-compact .hc-range{margin:8px 0}
+ .center-pro-root.workspace-layout .chr-screen-compact .hc-range-label{font-size:12px;line-height:1.4}
+ .center-pro-root.workspace-layout .chr-screen-compact .hc-track{height:26px}
+ .center-pro-root.workspace-layout .chr-screen-compact .hc-range-fill{height:16px;top:5px}
+ .center-pro-root.workspace-layout .chr-screen-compact .hc-axis{font-size:11px;line-height:1.4}
+ .center-pro-root.workspace-layout .chr-screen-compact .hc-marker-heading{height:30px;margin-bottom:4px}
+ .center-pro-root.workspace-layout .chr-screen-compact .hc-marker-heading>span{font-size:11px;padding:4px 8px}
+ .center-pro-root.workspace-layout .chr-screen-compact .hc-list-heading{padding-top:12px;margin-bottom:8px;min-height:34px}
+ .center-pro-root.workspace-layout .chr-screen-compact .hc-list-heading h3{font-size:14px}
+ .center-pro-root.workspace-layout .chr-screen-compact .hc-hospital-table th,.center-pro-root.workspace-layout .chr-screen-compact .hc-hospital-table td{padding:8px 10px;font-size:12px;line-height:1.4}
+ .center-pro-root.workspace-layout .chr-screen-compact .hc-hospital-table th:first-child{width:34%}
+ .center-pro-root.workspace-layout .chr-screen-compact .hc-compact-pages .hc-button{min-height:32px;padding:6px 10px;font-size:12px}
+}

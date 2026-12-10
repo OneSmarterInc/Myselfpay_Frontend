@@ -231,7 +231,7 @@ function OwnerList({ center, navigate, type }) {
 
           <div className="table-state" role="status">
 
-            Loading {pricing ? "offers" : "targets"}â€¦
+            Loading {pricing ? "offers" : "targets"}Ã¢â‚¬Â¦
 
           </div>
 
@@ -501,7 +501,7 @@ function PriceDetails({ center, id, navigate }) {
 
       {offer.loading ? (
 
-        <p role="status">Loading offerâ€¦</p>
+        <p role="status">Loading offerÃ¢â‚¬Â¦</p>
 
       ) : offer.error ? (
 
@@ -625,7 +625,7 @@ function PriceDetails({ center, id, navigate }) {
 
                       >
 
-                        {busy ? "Savingâ€¦" : "Confirm price change"}
+                        {busy ? "SavingÃ¢â‚¬Â¦" : "Confirm price change"}
 
                       </button>
 
@@ -831,7 +831,7 @@ function OutreachDetails({ center, id, navigate }) {
 
       {target.loading ? (
 
-        <p role="status">Loading targetâ€¦</p>
+        <p role="status">Loading targetÃ¢â‚¬Â¦</p>
 
       ) : target.error ? (
 
@@ -925,7 +925,7 @@ function OutreachDetails({ center, id, navigate }) {
 
                   <button className="primary" disabled={busy}>
 
-                    {busy ? "Savingâ€¦" : "Save activity"}
+                    {busy ? "SavingÃ¢â‚¬Â¦" : "Save activity"}
 
                   </button>
 
@@ -983,7 +983,7 @@ function History({ center, path, refresh, pricing = false }) {
 
         <div className="table-state" role="status">
 
-          Loading historyâ€¦
+          Loading historyÃ¢â‚¬Â¦
 
         </div>
 
@@ -1033,7 +1033,7 @@ function History({ center, path, refresh, pricing = false }) {
 
                     {pricing
 
-                      ? `${money(row.old_price)} â†’ ${money(row.new_price)}`
+                      ? `${money(row.old_price)} Ã¢â€ â€™ ${money(row.new_price)}`
 
                       : activityLabels[row.kind]}
 
@@ -1108,5 +1108,5 @@ function CenterCHRComparison({center}) {
  if(resource.error)return <section className="panel"><Alert error>{resource.error}</Alert><button onClick={()=>setRetry(n=>n+1)}>Retry CHR index</button></section>;
  if(!resource.data)return null;
  const selected=chrFacilityOffer(resource.data);
- return <section className="center-chr-comparison" aria-label="Hospital price comparison"><CHRIndex key={center.id} offer={selected} comparisonAPI={api} comparisonPath={`/centers/${center.id}/chr-index`} /></section>;
+ return <section className="center-chr-comparison" aria-label="Hospital price comparison"><CHRIndex compact key={center.id} offer={selected} comparisonAPI={api} comparisonPath={`/centers/${center.id}/chr-index`} /></section>;
 }
