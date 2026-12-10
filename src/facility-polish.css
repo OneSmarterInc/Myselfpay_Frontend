@@ -1,0 +1,38 @@
+/* Facility details: overview and contact first, supporting details below. */
+.app-root.public-facility{background:#f5f7fa;color:#203249;min-height:100dvh}
+.public-facility>.site-header{padding:14px max(24px,calc((100vw - 1240px)/2));min-height:76px;border-bottom:1px solid #e0e6ed;gap:20px;flex-wrap:nowrap}
+.public-facility>.site-header .brand-name{font-size:26px}.public-facility>.site-header .brand-logo{width:42px;height:42px}
+.public-facility>.site-header nav{align-items:center;gap:8px}.public-facility>.site-header nav>button{font-size:13px;min-height:38px;padding:8px 13px;border-radius:7px;border-color:#d3dce6}
+.public-facility>.shell{max-width:1240px;margin:24px auto;padding:0 24px}
+.public-facility .facility-reference{max-width:none;width:100%;margin:0}
+.public-facility .facility-reference>.page-back{font-size:13px;font-weight:500;min-height:36px;padding:6px 0;margin:0 0 14px;color:#52677e;text-underline-offset:4px}
+.public-facility .facility-overview-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin:0}
+.public-facility .facility-summary-column{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,1fr);gap:22px;align-items:start}
+.public-facility .facility-summary-column>.flow-card,.public-facility .facility-lower-grid>.flow-card{padding:24px;border:1px solid #dce4ed;border-radius:12px;background:#fff;margin:0;min-width:0;overflow-wrap:anywhere}
+.public-facility .facility-reference-hero .badge{font-size:11px;padding:5px 9px;border-radius:5px;line-height:1.45}
+.public-facility .facility-reference-hero h1{font-size:28px;font-weight:700;letter-spacing:-.025em;line-height:1.25;margin:16px 0 9px;color:#20364e}
+.public-facility .facility-reference-hero>p{font-size:13px;line-height:1.65;color:#61758a;margin:12px 0}
+.public-facility .facility-reference-hero>p strong{color:#354d66;font-weight:600}
+.public-facility .facility-reference-hero .price.compact-service-prices{padding:16px 18px;font-size:16px!important;font-weight:600;line-height:1.85;background:#f7f9fc;border:1px solid #e5ebf2;border-radius:8px;margin:18px 0;white-space:pre-line;color:#253e58}
+.public-facility .facility-contact-card h2,.public-facility .facility-lower-grid h2{font-size:17px;font-weight:650;letter-spacing:-.015em;line-height:1.4;margin:0 0 10px;color:#243c55}
+.public-facility .facility-contact-card>p{font-size:13px;line-height:1.65;color:#61758a;margin:0 0 18px}
+.public-facility .facility-reference-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.public-facility .facility-reference-links>a{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;min-height:40px;padding:10px 12px;border:1px solid #d4dde8;border-radius:7px;line-height:1.4;word-break:normal;overflow-wrap:normal;color:#304b66;background:#fff}
+.public-facility .facility-reference-links>a[href^="tel:"]{grid-column:1 / -1;white-space:nowrap;background:#f6f8fb}
+.public-facility .facility-reference-links>a:hover{border-color:#b8c8d9;background:#f3f6fa}
+.public-facility .facility-contact-card .facility-request-action{margin:20px 0 0;padding:18px 0 0;border-top:1px solid #e6ebf2;background:transparent;border-radius:0}
+.public-facility .facility-request-action .flow-primary{min-height:42px;width:100%;font-size:13px;font-weight:600;padding:10px 16px;border-radius:7px;background:#ae1932;border:1px solid #ae1932;color:#fff}
+.public-facility .facility-request-action .flow-help{font-size:11px;line-height:1.6;color:#697c91;margin:10px 0 0}
+.public-facility .facility-lower-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,1fr);gap:22px;align-items:start}
+.public-facility .facility-lower-grid :is(p,li,dd){font-size:13px;line-height:1.65;color:#61758a}
+.public-facility .facility-lower-grid h2:not(:first-child){margin-top:24px}
+.public-facility .directory-service-details{display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px 16px;margin:16px 0}
+.public-facility .directory-service-details dt{font-size:12px;font-weight:600;color:#516980;margin:0}
+.public-facility .directory-service-details dd{font-size:13px;line-height:1.6;margin:0;overflow-wrap:anywhere}
+.public-facility .facility-questions-card .checklist{padding-left:18px;margin:14px 0 0}
+.public-facility .facility-questions-card .checklist li{margin:12px 0;padding-left:3px}
+.public-facility .facility-map{margin-top:24px;padding-top:18px;border-top:1px solid #e6ebf2}
+.public-facility .facility-map button{min-height:38px;padding:8px 12px;font-size:12px;border-radius:6px}
+.public-facility :is(button,a):focus-visible{outline:2px solid #a91832;outline-offset:3px}
+@media(max-width:850px){.public-facility .facility-summary-column,.public-facility .facility-lower-grid{grid-template-columns:minmax(0,1fr);gap:18px}.public-facility>.site-header{padding:12px 18px;flex-wrap:wrap}}
+@media(max-width:600px){.public-facility>.shell{padding:0 16px;margin:18px auto}.public-facility .facility-summary-column>.flow-card,.public-facility .facility-lower-grid>.flow-card{padding:20px}.public-facility .facility-reference-hero h1{font-size:24px}.public-facility .facility-reference-links>a{min-height:44px}.public-facility .facility-request-action .flow-primary{min-height:44px}.public-facility>.site-header nav>button{min-height:44px}}
