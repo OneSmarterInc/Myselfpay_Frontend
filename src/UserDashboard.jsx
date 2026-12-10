@@ -345,7 +345,7 @@ export default function UserDashboard({ account, onAccountChanged, onDeleted, zi
   const name = firstName || (phoneIdentity ? formatPhone(phoneIdentity) : "Your account");
   const initials = /^[A-Za-z]/.test(firstName) ? firstName[0].toUpperCase() : "A";
   return (
-    <section className={"user-dashboard"+(tab!=="profile"?" patient-inbox":"")} aria-busy={loading}>
+    <section className={"user-dashboard"+(tab!=="profile"?" patient-inbox":" patient-profile")} aria-busy={loading}>
       <div className="dashboard-content">
           <div className="dashboard-column">
           <div className="dashboard-heading dashboard-welcome">
@@ -379,10 +379,10 @@ export default function UserDashboard({ account, onAccountChanged, onDeleted, zi
                   <ProfileEdit profile={value.profile} onSaved={done=>{setValue(old=>({...old,profile:{...old.profile,...done}}));onAccountChanged?.(done)}}/>
                   <ProfileMobile profile={value.profile} onSaved={done=>{setValue(old=>({...old,profile:{...old.profile,...done}}));onAccountChanged?.(done)}}/>
                   <ProfileZip profile={value.profile} prompt={zipPrompt} onSaved={done=>{setValue(old=>({...old,profile:{...old.profile,...done}}));onAccountChanged?.(done)}}/>
-                  <DeleteAccount onDeleted={onDeleted}/>
                   <dl>
                     {[["Joined",new Date(value.profile.created*1000).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})]].map(([label,text])=><div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}
                   </dl>
+                  <DeleteAccount onDeleted={onDeleted}/>
                 </section>
               ) : (
                 <section className="dashboard-requests">
