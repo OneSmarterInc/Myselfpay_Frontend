@@ -1,4 +1,13 @@
 const paths = {
+  overview: ["M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"],
+  inbox: ["M4 4h16v16H4zM4 13h5l2 3h2l2-3h5"],
+  calendar: ["M4 5h16v16H4zM8 3v4M16 3v4M4 10h16M8 14h2M14 14h2"],
+  prices: ["M3 3h8l10 10-8 8L3 11zM7 7h.01"],
+  profile: ["M4 21V3h16v18M2 21h20M8 7h2M14 7h2M8 11h2M14 11h2M10 21v-6h4v6"],
+  chart: ["M4 3v18h17M8 16v-4M13 16V8M18 16V5"],
+  staff: ["M16 21v-3a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v3M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8M20 8v6M17 11h6"],
+  activity: ["M3 12h4l3-8 4 16 3-8h4"],
+
   trash: ["M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"],
   edit: ["m16 3 5 5-12 12-6 1 1-6Z", "m14 5 5 5"],
   star: ["m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-3-5.7 3 1.1-6.2-4.5-4.4 6.3-.9Z"],

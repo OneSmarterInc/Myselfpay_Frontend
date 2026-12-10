@@ -126,7 +126,7 @@ export function Drawer({ open, onClose, onNavigate, route, role, onSignOut, busy
               onNavigate(id);
             }}
           >
-            {label}
+            <Icon name={({overview:"overview",inbox:"inbox",requests:"inbox",availability:"calendar","self-pay-prices":"prices",profiles:"profile",pricing:"chart","previous-scans":"chart",staff:"staff",audit:"activity"})[id] || "profile"} /><span>{label}</span>
           </button>
         ))}
         {onSignOut && !desktop && <button type="button" className="sidebar-signout" disabled={busy} onClick={onSignOut}><Icon name="signout" /> Sign out</button>}
