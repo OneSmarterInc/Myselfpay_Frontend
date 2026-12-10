@@ -129,7 +129,7 @@ export function Drawer({ open, onClose, onNavigate, route, role, onSignOut, busy
             {label}
           </button>
         ))}
-        {onSignOut && <button type="button" className="sidebar-signout" disabled={busy} onClick={onSignOut}><Icon name="signout" /> Sign out</button>}
+        {onSignOut && !desktop && <button type="button" className="sidebar-signout" disabled={busy} onClick={onSignOut}><Icon name="signout" /> Sign out</button>}
       </nav>
   );
   return (
