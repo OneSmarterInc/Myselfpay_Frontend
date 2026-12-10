@@ -121,3 +121,25 @@
 .app-root:not(.native-app) #modal.compare-dialog .comparison-table :is(th,td){border-bottom:1px solid #252525;border-right:1px solid #252525}
 .app-root:not(.native-app) #modal.compare-dialog .comparison-table tr>:last-child{border-right:0}
 .app-root:not(.native-app) #modal.compare-dialog .comparison-table tbody tr:last-child>:is(th,td){border-bottom:0}
+
+/* Compact hospital comparison popup across all states. */
+.app-root:not(.native-app) #modal.chr-index-dialog{width:min(940px,calc(100vw - 32px));max-height:82dvh}
+.app-root:not(.native-app) #modal.chr-index-dialog .modal-header{min-height:48px;padding:8px 18px}
+.app-root:not(.native-app) #modal.chr-index-dialog .modal-body{padding:18px}
+.app-root:not(.native-app) #modal.chr-index-dialog .hc-heading{margin-bottom:12px}
+.app-root:not(.native-app) #modal.chr-index-dialog .hc-heading h2{font-size:19px;line-height:1.35;margin:0 0 6px}
+.app-root:not(.native-app) #modal.chr-index-dialog .hc-heading p{font-size:11px;line-height:1.6}
+.app-root:not(.native-app) #modal.chr-index-dialog .hc-chart{margin:10px 0 18px}
+.app-root:not(.native-app) #modal.chr-index-dialog .hc-range{grid-template-columns:160px minmax(0,1fr);gap:10px;margin:8px 0}
+.app-root:not(.native-app) #modal.chr-index-dialog .hc-range-label{font-size:11px;line-height:1.5}
+.app-root:not(.native-app) #modal.chr-index-dialog .hc-track{height:24px}
+.app-root:not(.native-app) #modal.chr-index-dialog .hc-range-fill{top:5px;bottom:5px}
+.app-root:not(.native-app) #modal.chr-index-dialog .hc-marker-heading{height:23px;margin-left:170px}
+.app-root:not(.native-app) #modal.chr-index-dialog .hc-marker-heading>span{font-size:10px;padding:3px 7px}
+.app-root:not(.native-app) #modal.chr-index-dialog .hc-axis{margin:7px 0 0 170px;font-size:9px}
+.app-root:not(.native-app) #modal.chr-index-dialog .hc-list-heading{padding-top:14px;margin-top:14px;margin-bottom:4px}
+.app-root:not(.native-app) #modal.chr-index-dialog .hc-list-heading h3{font-size:14px}
+.app-root:not(.native-app) #modal.chr-index-dialog .hc-hospital-table{font-size:11px;margin:10px 0}
+.app-root:not(.native-app) #modal.chr-index-dialog .hc-hospital-table :is(th,td){padding:8px;line-height:1.5}
+.app-root:not(.native-app) #modal.chr-index-dialog .hc-hospital-table thead th{font-size:10px}
+@media(max-width:600px){.app-root:not(.native-app) #modal.chr-index-dialog{width:calc(100vw - 20px);max-height:90dvh}.app-root:not(.native-app) #modal.chr-index-dialog .modal-body{padding:14px}.app-root:not(.native-app) #modal.chr-index-dialog .hc-range{grid-template-columns:minmax(0,1fr);gap:4px}.app-root:not(.native-app) #modal.chr-index-dialog .hc-marker-heading,.app-root:not(.native-app) #modal.chr-index-dialog .hc-axis{margin-left:0}}
