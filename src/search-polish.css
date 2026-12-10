@@ -157,3 +157,10 @@
 .app-root.public-search .sticky:has(#compare) button{min-height:36px;padding:8px 12px;font-size:12px;border-radius:6px;margin-left:0}
 .app-root.public-search .sticky #clearCompare{width:36px;min-width:36px;padding:6px;font-size:16px}
 @media(max-width:600px){.app-root.public-search .sticky:has(#compare){padding:10px;gap:8px;font-size:12px}.app-root.public-search .sticky:has(#compare) button{min-height:44px}.app-root.public-search .sticky #clearCompare{width:44px;min-width:44px}}
+
+/* Neutral information control beside Near me. */
+.app-root:not(.native-app) .near-control .near-info>button.near-info-icon{width:32px;min-width:32px;max-width:32px;height:32px!important;min-height:32px!important;max-height:32px!important;flex-basis:32px;border:1px solid #b9c6d4;border-radius:7px;background:#fff;color:#405a74;box-shadow:none}
+.app-root:not(.native-app) .near-control .near-info>button.near-info-icon:hover,.app-root:not(.native-app) .near-control .near-info.is-open>button.near-info-icon{background:#edf2f7;border-color:#8299b1;color:#263d55}
+.app-root:not(.native-app) .near-info-icon svg{width:17px;height:17px;stroke-width:1.7}
+.app-root:not(.native-app) .near-info-icon:focus-visible{outline:2px solid #a71930;outline-offset:3px}
+@media(max-width:760px){.app-root:not(.native-app) .near-control .near-info>button.near-info-icon{width:44px;min-width:44px;max-width:44px;height:44px!important;min-height:44px!important;max-height:44px!important;flex-basis:44px}}
