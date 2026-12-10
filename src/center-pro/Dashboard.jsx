@@ -1,7 +1,5 @@
-import Icon from "./Icon.jsx";
 import { activityLabel } from "./activity.js";
 
-import { useState } from "react";
 
 import { useResource } from "./useResource.js";
 
@@ -11,16 +9,15 @@ import { Alert, dateTime } from "./components.jsx";
 
 export default function Dashboard({ center, navigate }) {
 
-  const [refresh, setRefresh] = useState(0);
 
   const admin = !center;
 
   const staff = center?.role === "staff";
   const owner = center?.role === "owner";
 
-  const summary = useResource(admin ? "/admin/centers?page=1" : `/centers/${center.id}/overview`, refresh);
+  const summary = useResource(admin ? "/admin/centers?page=1" : `/centers/${center.id}/overview`);
 
-  const activity = useResource(admin ? "/admin/audit?page=1" : `/centers/${center.id}/audit?page=1`, refresh);
+  const activity = useResource(admin ? "/admin/audit?page=1" : `/centers/${center.id}/audit?page=1`);
 
   const data = summary.data;
 
@@ -49,15 +46,15 @@ export default function Dashboard({ center, navigate }) {
   if (owner) stats.push(
     ["Upcoming appointments", data?.upcoming, "Confirmed future appointments"],
   );
-  return <div className="dashboard">
+  return <div className={"dashboard" + (!admin ? " center-dashboard" : "")}>
 
-    {<div className="page-heading dashboard-heading">
+    {admin && <div className="page-heading dashboard-heading">
 
       <div><h1>{admin ? "Organization overview" : "Center overview"}</h1>
 
       <p>{admin ? "Your centers, access, and recent activity at a glance." : "Manage appointments, pricing, and your center’s activity."}</p></div>
 
-      <button onClick={() => setRefresh(n => n + 1)} disabled={summary.loading || activity.loading}><Icon name="refresh" /> Refresh overview</button>
+
 
     </div>}
 
