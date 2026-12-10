@@ -4,10 +4,6 @@ import { centerStates } from "./center-state-options.js";
 import { lazy, Suspense } from 'react';
 const CenterProApp = lazy(() => import('./center-pro/App.jsx'));
 import { programCHRContext, chrLocation, isCalifornia, isDelaware, isVermont, isAlaska, isPennsylvania, isLouisiana, isMichigan, isHawaii, isColorado, isArkansas, isNewMexico, isIllinois, isIndiana, isAlabama, isKentucky, isNorthDakota, isRhodeIsland, isTennessee, isDistrictOfColumbia, isSouthDakota, isOklahoma, isWisconsin, isMontana, isIowa, isGeorgia, isAmericanSamoa, isConnecticut, isNebraska, isIdaho, isNewJersey, isSouthCarolina, isPuertoRico, isVirginia, isNewHampshire, isWashington, isNewYork, isOregon, isMaine, isArizona, isMississippi, isMassachusetts, isMinnesota, isNevada, isGuam, isVirginIslands, isWyoming, isMaryland, isKansas, isWestVirginia, isMissouri, isUtah, isNorthCarolina, isTexas, isFlorida } from './chr-location.js';
-import CHRIndex from "./CHRIndex.jsx";
-import HospitalComparison from "./HospitalComparison.jsx";
-import PasswordReset from "./PasswordReset.jsx";
-import MobileAccount from "./MobileAccount.jsx";
 import { useEffect, useMemo, useRef, useState } from "react";
 import parse, { attributesToProps, domToReact } from "html-react-parser";
 import { api, establishSession, setCsrf } from "./api.js";
@@ -23,9 +19,6 @@ import "./native-app.css";
 import NativeInfoPage, {isNativeInfo} from "./NativeInfoPage.jsx";
 import NativeLoading from "./NativeLoading.jsx";
 import useNativeKeyboard from './useNativeKeyboard.js';
-import UserDashboard from "./UserDashboard.jsx";
-import AccountInfoPage from "./AccountInfoPage.jsx";
-import CenterPortal, { CenterFaq } from "./CenterPortal.jsx";
 import {
   filterDirectory,
   sortDirectory,
@@ -46,9 +39,26 @@ import {
   writeCenterSession,
 } from "./account-menu.js";
 import { centerAPI } from "./center-api.js";
-import OriginalBooking, { OriginalBookingLink } from "./OriginalBooking.jsx";
 import { formatPhone } from "./center-phone.js";
 import MemberSidebar, { currentKey } from "./MemberSidebar.jsx";
+
+// Keep secondary routes out of the initial home/search download. Each view
+// retains the surrounding navigation while its own module is loading.
+function deferredView(load, name = "default") {
+  const Component = lazy(() => load().then(module => ({default: module[name]})));
+  return function DeferredView(props) {
+    return <Suspense fallback={<p role="status" className="deferred-view-loading">Loading…</p>}><Component {...props}/></Suspense>;
+  };
+}
+const CHRIndex = deferredView(() => import("./CHRIndex.jsx"));
+const MobileAccount = deferredView(() => import("./MobileAccount.jsx"));
+const UserDashboard = deferredView(() => import("./UserDashboard.jsx"));
+const AccountInfoPage = deferredView(() => import("./AccountInfoPage.jsx"));
+const CenterPortal = deferredView(() => import("./CenterPortal.jsx"));
+const CenterFaq = deferredView(() => import("./CenterPortal.jsx"), "CenterFaq");
+const OriginalBooking = deferredView(() => import("./OriginalBooking.jsx"));
+const OriginalBookingLink = deferredView(() => import("./OriginalBooking.jsx"), "OriginalBookingLink");
+const PasswordReset = deferredView(() => import("./PasswordReset.jsx"));
 
 const nativeApp = /MySelfPay(?:Android|iOS)\//.test(globalThis.navigator?.userAgent || "");
 

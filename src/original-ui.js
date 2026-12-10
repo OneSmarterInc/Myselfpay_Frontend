@@ -14,11 +14,35 @@ import { paginateGroups } from './pagination.js';
 import { cityState, formatCount, hasPublishedPrice } from './directory-list.js';
 // Presentation templates preserved from OneSmarterInc/SelfPay @ bf839ef9af6efde48b2666cc26e7e793a7d9bd06.
 // React owns state, rendering and event handling; the old imperative app.js is not loaded.
+// React replaces result arrays when API data changes. Reuse presentation
+// copies between unrelated UI updates; weak keys let old responses be released.
+const visibleListingsCache = new WeakMap(), cardOffersCache = new WeakMap();
+const nameResultsCache = new WeakMap(), directoryOffersCache = new WeakMap();
+const groupedResultsCache = new WeakMap();
+const EMPTY_LISTINGS = [];
+function visibleListings(items) {
+ if(!Array.isArray(items))return EMPTY_LISTINGS;
+ if(!visibleListingsCache.has(items))visibleListingsCache.set(items,items.map(item=>presentListing(item)));
+ return visibleListingsCache.get(items);
+}
+function preparedCardOffers(items) {
+ if(!cardOffersCache.has(items))cardOffersCache.set(items,centerCardOffers(items));
+ return cardOffersCache.get(items);
+}
+function namedListings(items,query) {
+ const name=String(query||'').trim();if(!name)return items;
+ const cached=nameResultsCache.get(items);if(cached?.name===name)return cached.results;
+ const results=items.filter(item=>matchesCenterName(item,name));nameResultsCache.set(items,{name,results});return results;
+}
+function preparedDirectoryOffers(entries,mod) {
+ const cached=directoryOffersCache.get(entries);if(cached&&cached.mod===mod)return cached.offers;
+ const offers=entries.map(entry=>directoryOffer(entry,{mod}));directoryOffersCache.set(entries,{mod,offers});return offers;
+}
 export function originalUI(context) {
 const {account,catalogReady,catalogError,summary,catalogCounts}=context;
-const visible=items=>(items||[]).map(item=>presentListing(item));
-const DIRECTORY=visible(context.DIRECTORY), offers=centerCardOffers(visible(context.offers)), results=centerCardOffers(visible(context.results)).filter(item=>matchesCenterName(item,context.state.centerNameQuery));
-const state={...context.state,programs:visible(context.state.programs).filter(item=>matchesCenterName(item,context.state.centerNameQuery)),programEntries:visible(context.state.programEntries).filter(item=>matchesCenterName(item,context.state.centerNameQuery)),nearbyUnpriced:visible(context.state.nearbyUnpriced).filter(item=>matchesCenterName(item,context.state.centerNameQuery))};
+const visible=visibleListings;
+const DIRECTORY=visible(context.DIRECTORY), offers=preparedCardOffers(visible(context.offers)), results=namedListings(preparedCardOffers(visible(context.results)),context.state.centerNameQuery);
+const state={...context.state,programs:namedListings(visible(context.state.programs),context.state.centerNameQuery),programEntries:namedListings(visible(context.state.programEntries),context.state.centerNameQuery),nearbyUnpriced:namedListings(visible(context.state.nearbyUnpriced),context.state.centerNameQuery)};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BOOKING_ZONES={'America/New_York':'Eastern','America/Chicago':'Central','America/Denver':'Mountain','America/Phoenix':'Arizona','America/Los_Angeles':'Pacific','America/Anchorage':'Alaska','Pacific/Honolulu':'Hawaii'};
 function price(o){if(o.card_prices?.length)return o.card_prices.join("\n");if(o.directory_only&&o.published_prices?.length)return o.published_prices.map(p=>p.service+': '+p.text).join('\n');return (o.type==='conflict'||o.type==='quote'||o.amount==null)?'Ask for a price':o.type==='starting'?`From $${o.amount}`:o.type==='range'?`$${o.amount}–$${o.max}`:o.type==='maximum'?`Up to $${o.amount}`:`$${o.amount}`}
@@ -67,13 +91,19 @@ function coverageSummary(showPublished=false){
 }
 function initialSearch(){const q=state.location.trim().toLowerCase();const leads=q&&!/^\d/.test(q)?DIRECTORY.filter(d=>d.area.toLowerCase().includes(q)||d.states.toLowerCase()===q):[];return `<div class="panel search-empty-state"><span class="search-location-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h2>${state.location?'Browse imaging centers in your state':'Where would you like to search?'}</h2><p>${state.mod&&state.body.trim()?'Your exam details are ready. Enter a city or state to find options.':'Select your state to browse imaging centers. All other filters are optional.'}</p><p class="small" id="catalogStatus" role="status">${esc(catalogStatus())}</p><div class="actions">${import.meta.env?.PROD?'':'<button id="sampleSearch">Try sample: knee MRI in Cincinnati</button>'}<button id="browseDirectory">Browse all facilities</button></div>${import.meta.env?.PROD?'':'<p class="small">The sample is a demonstration search, not a recommendation for a medical test.</p>'}<p class="small">Enter a city or ZIP to see how far each facility is.</p>${leads.length?'<h3>Directory locations in your search area</h3><p class="small">Entries may cover multiple locations. Service availability and exact addresses require confirmation.</p>'+leads.map(d=>`<div class="lead"><strong>${esc(d.name)}</strong><p>${esc(d.area)}</p><a href="${esc(d.source)}" target="_blank" rel="noopener noreferrer">Check provider locations</a></div>`).join(''):''}</div>`}
 function groupedCards(found){
- let listings=[...found,...(state.programs||[]),...(state.programEntries||[]).map(e=>directoryOffer(e,state)),...(state.nearbyUnpriced||[]).map(e=>directoryOffer(e,state))];
+ const key=JSON.stringify([state.mod,state.sort,state.location,state.nearToMe,state.spatialActive]);
+ const cached=groupedResultsCache.get(found);
+ let listings,zipResults;
+ if(cached&&cached.key===key&&cached.programs===state.programs&&cached.entries===state.programEntries&&cached.nearby===state.nearbyUnpriced){listings=cached.listings;zipResults=cached.zipResults;}else{
+ listings=[...found,...state.programs,...preparedDirectoryOffers(state.programEntries,state.mod),...preparedDirectoryOffers(state.nearbyUnpriced,state.mod)];
  const isPriced=o=>o.directory_only?!!o.published_prices?.some(p=>['MRI','CT'].includes(p.service)):Number.isFinite(o.amount)&&!['quote','conflict'].includes(o.type);
  const miles=o=>Number.isFinite(o.distance_miles)?o.distance_miles:Infinity;
  listings.sort((a,b)=>(isPriced(b)-isPriced(a))||((!state.sort||state.sort==='distance')?(miles(a)<miles(b)?-1:miles(a)>miles(b)?1:0):0));
- const zipResults=arrangeZipResults(listings,state.spatialActive ? "" : state.location);
+ zipResults=arrangeZipResults(listings,state.spatialActive ? "" : state.location);
  listings=(!zipResults.zip && !state.nearToMe && (!state.sort || state.sort==='distance')) ? mostPricesFirst(zipResults.offers) : zipResults.offers;
  listings=prioritizeCincinnatiCenter(listings,state.location);
+ groupedResultsCache.set(found,{key,programs:state.programs,entries:state.programEntries,nearby:state.nearbyUnpriced,listings,zipResults});
+ }
  const page=paginateGroups([listings],state.resultsPage||0);
  if(!page.total)return '';
  const [cards]=page.items;
