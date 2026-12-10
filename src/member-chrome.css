@@ -160,3 +160,11 @@
 .app-root.member-workspace:not(.native-app) .account-info-page .actions .button,.app-root.member-workspace:not(.native-app) .account-info-privacy-terms .jump a{min-height:44px}
 .app-root.member-workspace:not(.native-app) .account-info-privacy-terms h2[id]{scroll-margin-top:146px}
 }
+
+/* Dark account and notification controls in the member navbar. */
+.app-root.member-workspace:not(.native-app)>.site-header .account-menu-button,.app-root.member-workspace:not(.native-app)>.site-header .notification-trigger{background:#1b1e22;border:1px solid #1b1e22;color:#fff;border-radius:8px;min-height:40px}
+.app-root.member-workspace:not(.native-app)>.site-header .notification-trigger{width:40px;height:40px;padding:8px;display:inline-flex;align-items:center;justify-content:center}
+.app-root.member-workspace:not(.native-app)>.site-header .account-menu-button:hover,.app-root.member-workspace:not(.native-app)>.site-header .notification-trigger:hover{background:#33383f;border-color:#33383f;color:#fff}
+.app-root.member-workspace:not(.native-app)>.site-header .account-initial{background:#3c424a;color:#fff}
+.app-root.member-workspace:not(.native-app)>.site-header .notification-trigger svg{color:#fff;stroke:currentColor}
+@media(max-width:700px){.app-root.member-workspace:not(.native-app)>.site-header .account-menu-button,.app-root.member-workspace:not(.native-app)>.site-header .notification-trigger{min-height:44px}.app-root.member-workspace:not(.native-app)>.site-header .notification-trigger{width:44px;height:44px}}
