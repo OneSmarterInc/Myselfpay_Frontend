@@ -110,3 +110,25 @@
 #modal:has(.booking-account-choice):not(.native-booking-choice-dialog) .booking-account-choice .primary:hover{background:#8d1429}
 #modal:has(.booking-account-choice):not(.native-booking-choice-dialog) .booking-account-choice .text-link{background:#fff;border:1px solid #d5dde7;color:#53677e;text-decoration:none}
 @media(max-width:540px){#modal:has(.booking-account-choice):not(.native-booking-choice-dialog) .modal-body{padding:20px}#modal:has(.booking-account-choice):not(.native-booking-choice-dialog) .booking-account-choice h2{font-size:21px}#modal:has(.booking-account-choice):not(.native-booking-choice-dialog) .booking-account-choice .actions{display:grid;grid-template-columns:minmax(0,1fr) auto}#modal:has(.booking-account-choice):not(.native-booking-choice-dialog) .booking-account-choice .actions button{min-height:44px}}
+
+/* Keep quick-search controls compact so facilities appear sooner. */
+.app-root.public-search .search-tabs{width:fit-content;max-width:100%;margin:0 0 12px;display:inline-flex;gap:4px;padding:4px}
+.app-root.public-search .search-tabs button{min-height:34px;font-size:12px;padding:7px 12px}
+.app-root.public-search .grid.agent-layout{gap:12px;margin-top:10px}
+.app-root.public-search .agent-layout>.stack{gap:12px}
+.app-root.public-search .agent-layout>.stack:first-child>aside.panel{padding:10px 16px}
+.app-root.public-search .agent-layout .chips{margin:8px 0 12px;gap:6px}
+.app-root.public-search .agent-layout .chip{font-size:12px;padding:5px 10px}
+.app-root.public-search .agent-layout .quick-search-panel{padding:16px 18px}
+.app-root.public-search .quick-search-panel h2{font-size:18px;margin:0 0 10px}
+.app-root.public-search .quick-search-panel .message{font-size:12px;padding:9px 12px;margin-bottom:8px;line-height:1.55}
+.app-root.public-search .quick-search-panel>.actions{gap:8px;margin-top:12px}
+.app-root.public-search .quick-search-panel [data-starter]{min-height:40px;padding:9px 12px;font-size:12px;line-height:1.5}
+.app-root.public-search .agent-layout .search-result-cards>.row h2{font-size:20px}
+.app-root.public-search .agent-layout .search-result-cards>.row{padding:0}
+@media(max-width:760px){.app-root.public-search .quick-search-panel>.actions{grid-template-columns:minmax(0,1fr)}.app-root.public-search .quick-search-panel [data-starter]{min-height:44px}.app-root.public-search .search-tabs button{min-height:44px}.app-root.public-search .agent-layout .quick-search-panel{padding:16px}.app-root.public-search .search-tabs{width:fit-content}.app-root.public-search .search-tabs button{flex:none}}
+
+.app-root.public-search .search-tabs{display:inline-grid;grid-template-columns:repeat(2,minmax(0,1fr));width:max-content;max-width:100%;padding:4px;gap:4px;background:#e9edf3;border:1px solid #e1e7ef;border-radius:9px;align-self:start;justify-self:start}
+.app-root.public-search .search-tabs button{width:auto;min-width:0;white-space:nowrap;text-align:center;font-size:12px;font-weight:500;border-radius:6px;padding:8px 14px;min-height:36px}
+.app-root.public-search .search-tabs button.active{background:#fff;color:#a71930;border:1px solid #d6dfeb;font-weight:600}
+@media(max-width:600px){.app-root.public-search .search-tabs{width:100%;max-width:360px}.app-root.public-search .search-tabs button{min-height:44px;padding:8px 10px}}
