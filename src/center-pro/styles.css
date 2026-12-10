@@ -1765,3 +1765,7 @@
 
 .center-pro-root .site-header .navbar-center-name{font-size:18px;font-weight:700}
 @media(max-width:600px){.center-pro-root .site-header .navbar-center-name{font-size:15px}}
+
+.center-pro-root .site-header .header-actions button.navbar-signout{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:12px;line-height:1.2;padding:9px 12px;min-height:40px;height:40px;border:1px solid #ab1b2a;border-radius:6px;color:#ab1b2a;background:#fff}
+.center-pro-root .site-header .header-actions button.navbar-signout:hover{background:#fff1f3}
+.center-pro-root .site-header .header-actions button.navbar-signout svg{width:15px;height:15px}

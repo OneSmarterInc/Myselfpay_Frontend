@@ -109,6 +109,7 @@ export default function App() {
     navigate(mode==='admin'?'admin-overview':'overview');await loadSession();
   }
   async function signOut() {
+    if (!window.confirm("Log out of your center workspace?")) return;
     setBusy(true);
     try {
       await api("/logout", { method: "POST" });
@@ -198,6 +199,7 @@ export default function App() {
         <div className="header-actions">
           {center && !isPublic ? <span className="navbar-center-name" title={`${center.name} - ${center.role} - ${center.timezone}`}>{center.name}</span> : <a href={admin ? "/admin/" : "#search"} className="text-button">{admin ? "Back to admin" : "Find imaging"}</a>}{admin && session.centers.length>0 && <button onClick={()=>switchWorkspace('center')}>Center workspace</button>}
           {canSwitchCenter && <button type="button" className="navbar-switch-center" disabled={busy} onClick={switchCenter}><Icon name="switch" /> Switch center</button>}
+          {showMenu && <button type="button" className="navbar-signout" disabled={busy} onClick={signOut}><Icon name="signout" /> Sign out</button>}
           {!admin && session?.can_admin && <button onClick={()=>switchWorkspace('admin')}>Admin workspace</button>}
         </div>
       </header>}
