@@ -74,9 +74,9 @@
 .public-search .facility-result-card .price .price-source-note{font-size:11px!important;line-height:1.55;color:#697c90;margin-bottom:12px;max-width:90ch}
 .public-search .facility-result-card .facility-price-list{background:transparent;border:0;border-radius:0;padding:0}
 .public-search .facility-result-card .facility-price-heading{font-size:13px;font-weight:600;color:#354b63;margin-bottom:12px}
-.public-search .facility-result-card .facility-price-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.public-search .facility-result-card .facility-service-price{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:14px 16px;border:1px solid #dfe5ed;border-radius:8px;background:#fff;font-size:12px;color:#52677d;min-width:0}
-.public-search .facility-result-card .facility-service-price strong{font-size:22px;font-weight:650;line-height:1.25;letter-spacing:-.02em;color:#1e3044;font-variant-numeric:tabular-nums;text-align:left;overflow-wrap:anywhere}
+.public-search .facility-result-card .facility-price-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
+.public-search .facility-result-card .facility-service-price{display:flex;flex-direction:row;align-items:baseline;justify-content:space-between;gap:10px;padding:9px 12px;border:1px solid #dfe5ed;border-radius:8px;background:#fff;font-size:12px;color:#52677d;min-width:0}
+.public-search .facility-result-card .facility-service-price strong{font-size:17px;font-weight:650;line-height:1.3;letter-spacing:-.01em;color:#1e3044;font-variant-numeric:tabular-nums;text-align:left;overflow-wrap:anywhere}
 .public-search .facility-result-card .scope{font-size:12px;line-height:1.6;font-weight:400;color:#60748a;margin:12px 0}
 .public-search .facility-result-card .facts{margin:12px 0;gap:10px}
 .public-search .facility-result-card .fact{padding:10px 12px;background:#fafbfc;border-radius:6px;font-size:12px;line-height:1.55;color:#60748a}
@@ -86,7 +86,7 @@
 .public-search .facility-result-card .card-actions [data-appointment]{background:#ae1932;border-color:#ae1932;color:#fff;font-weight:600}
 .public-search .facility-result-card .card-actions [data-appointment]:hover{background:#8d1429}
 .public-search .facility-result-card .card-actions .details-button{margin-left:auto;color:#52677e}
-@media(max-width:600px){.public-search .search-result-cards>.facility-result-card{padding:18px}.public-search .facility-result-card .facility-card-topline{align-items:flex-start;gap:10px}.public-search .facility-result-card .badge{max-width:calc(100% - 90px)}.public-search .facility-result-card .facility-card-identity h3{font-size:18px}.public-search .facility-result-card .facility-price-grid{gap:8px}.public-search .facility-result-card .facility-price-list{padding:0}.public-search .facility-result-card .facility-service-price{font-size:12px;padding:12px;gap:6px}.public-search .facility-result-card .facility-service-price strong{font-size:20px}.public-search .facility-result-card .card-actions :is(button,a){min-height:44px}.public-search .facility-result-card .card-actions .details-button{margin-left:0}}
+@media(max-width:600px){.public-search .search-result-cards>.facility-result-card{padding:18px}.public-search .facility-result-card .facility-card-topline{align-items:flex-start;gap:10px}.public-search .facility-result-card .badge{max-width:calc(100% - 90px)}.public-search .facility-result-card .facility-card-identity h3{font-size:18px}.public-search .facility-result-card .facility-price-grid{gap:8px}.public-search .facility-result-card .facility-price-list{padding:0}.public-search .facility-result-card .facility-service-price{font-size:12px;padding:8px 10px;gap:6px;flex-wrap:wrap}.public-search .facility-result-card .facility-service-price strong{font-size:16px}.public-search .facility-result-card .card-actions :is(button,a){min-height:44px}.public-search .facility-result-card .card-actions .details-button{margin-left:0}}
 
 /* Give search filters more room without narrowing mobile layouts. */
 @media(min-width:901px){.public-search .grid:not(.agent-layout){grid-template-columns:330px minmax(0,1fr)}.public-search .grid:not(.agent-layout)>.stack:first-child>aside.panel{padding:22px}}
