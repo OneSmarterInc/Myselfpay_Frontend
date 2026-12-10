@@ -1,4 +1,4 @@
-import { ownerPortalCsrf } from "./center-pro/api.js";
+import { ownerPortalCsrf, validationMessage } from "./center-pro/api.js";
 import { beginLoading } from "./loading-state.js";
 const base = (import.meta.env.VITE_API_BASE_URL || "/api").replace(/\/$/, "");
 let csrf = "";
@@ -24,7 +24,7 @@ export async function centerAPI(action, data) {
     }
     if (!response.ok) {
       const error = new Error(
-        value.error || "Unable to complete this request.",
+        value.details ? validationMessage(value.details) : value.error || value.detail || "Unable to complete this request.",
       );
       error.status = response.status;
       throw error;
