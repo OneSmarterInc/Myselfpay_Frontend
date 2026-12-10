@@ -163,3 +163,14 @@ test('guest sign out exits directly without a confirmation popup',async({page})=
  await expect(page.getByRole('dialog')).toHaveCount(0);
  await expect(page.locator('#welcomeBegin')).toBeVisible();
 });
+
+test('center name lookup searches nationally despite a selected state',async({page})=>{
+ const {searches}=await fixture(page);
+ expect(searches.at(-1).location).toBe('Ohio');
+ await page.locator('#centerNameSearch').fill('Synthetic Nearby');
+ await page.locator('#centerNameSearchForm button[type=submit]').click();
+ await expect.poll(()=>searches.at(-1).location).toBe('National');
+ await expect(page.locator('#centerNameSearch')).toHaveValue('Synthetic Nearby');
+ await expect(page.locator('.facility-results-summary h2')).toHaveText('1 facility');
+ await expect(page.locator('.facility-result-card')).toHaveCount(1);
+});

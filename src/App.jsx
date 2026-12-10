@@ -933,8 +933,13 @@ export default function App() {
     event.preventDefault();
     const target = event.target;
     if (target.id === "centerNameSearchForm") {
-      setState(old => ({...old, centerNameQuery: (old.centerNameDraft || "").trim(), resultsPage: 0}));
-      return;
+      const centerNameQuery = (state.centerNameDraft || "").trim();
+      setState(old => ({...old, centerNameQuery, resultsPage: 0}));
+      if (!centerNameQuery) return;
+      // A direct name lookup must not be restricted to the selected state or GPS area.
+      stopSpatial();
+      return search({location: "National", locationExplicit: true, nearToMe: false,
+        nearInfoOpen: false, centerNameQuery, resultsPage: 0});
     }
     if (target.id === "searchForm") return search();
     if (target.id === "chatForm") {
@@ -1445,7 +1450,7 @@ export default function App() {
           <option value="CT">CT</option>
         </select>
       );
-    if (id === "centerNameSearch") return <input type="search" id="centerNameSearch" placeholder="Search center name" aria-label="Search by center name" autoComplete="off" value={state.centerNameDraft ?? state.centerNameQuery ?? ""} onChange={input} />;
+    if (id === "centerNameSearch") return <input type="search" id="centerNameSearch" placeholder="Search center name" aria-label="Search by center name across all states" autoComplete="off" value={state.centerNameDraft ?? state.centerNameQuery ?? ""} onChange={input} />;
     if (id === "dirSearch")
       return (
         <input
