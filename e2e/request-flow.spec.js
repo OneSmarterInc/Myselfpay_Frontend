@@ -21,6 +21,7 @@ test("a returning member who taps Create account is logged in with a code", asyn
   });
   await page.goto("/");
   await page.getByRole("button", { name: "Find imaging options", exact: true }).click();
+  await page.locator("#mod").selectOption("MRI");
   await page.locator("#location").fill("Ohio");
   await page.getByRole("button", { name: "Find options", exact: true }).click();
   await page.locator("article.card [data-appointment]").first().click();
@@ -34,8 +35,7 @@ test("a returning member who taps Create account is logged in with a code", asyn
   expect(intents).toEqual(["register", "login"]);
 });
 
-// QUARANTINED 2026-12-11: stale after the Dec 10 redesign. See e2e/QUARANTINE.md.
-test.fixme("the request carries the exam of the listing that was picked", async ({
+test("the request carries the exam of the listing that was picked", async ({
   page,
 }) => {
   let verified = false;
@@ -64,6 +64,9 @@ test.fixme("the request carries the exam of the listing that was picked", async 
         })
       : route.continue(),
   );
+  await page.route("**/api/notifications**", (route) =>
+    route.fulfill({ json: { notifications: [], unread: 0 } }),
+  );
   await page.route("**/api/booking/options", (route) =>
     route.fulfill({
       json: {
@@ -84,7 +87,7 @@ test.fixme("the request carries the exam of the listing that was picked", async 
   await page.getByRole("button", { name: "Find imaging options", exact: true }).click();
   await page.locator("#location").fill("Ohio");
   await page.getByRole("button", { name: "Find options", exact: true }).click();
-  await page.locator("article.card [data-appointment]").first().click();
+  await page.locator("article.card", { hasText: "Advantage Diagnostics" }).first().locator("[data-appointment]").click();
   await page.getByRole("button", { name: "Continue with my phone", exact: true }).click();
   await page.locator("#accountName").fill("Sam");
   await page.locator("#accountPhone").fill("6145550123");

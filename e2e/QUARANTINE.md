@@ -7,8 +7,6 @@ replacement passes.
 | Group | File | Test | What changed |
 |---|---|---|---|
 | Possible app bugs | `auto-location.spec.js` | overseas national fallback | Two centers show 441,227,943.7 miles away, so the list is not in distance order. Likely bad demo coordinates |
-| Possible app bugs | `request-page.spec.js` | confirmed request shows the time, directions, call and calendar | "Add to calendar" attribute check fails |
-| Possible app bugs | `request-flow.spec.js` | the request carries the exam of the listing | The first demo listing has no MRI or CT price, so the service is "Please contact me" |
 | Member request screens | `dashboard.spec.js` | signed-in dashboard shows profile, request status and request links | "My requests" heading removed from the layout |
 | Member request screens | `cancel-forget.spec.js` | a patient cancels an open request | Cancel moved into the request table detail |
 | Member request screens | `approved-appointment.spec.js` | patient dashboard shows the center-approved alternative | Request list is now a table |
