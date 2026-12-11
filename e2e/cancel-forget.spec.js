@@ -27,8 +27,7 @@ async function signedIn(page, requests) {
   );
 }
 
-// QUARANTINED 2026-12-11: stale after the Dec 10 redesign. See e2e/QUARANTINE.md.
-test.fixme("a patient cancels an open request and sees it closed", async ({ page }) => {
+test("a patient cancels an open request and sees it closed", async ({ page }) => {
   let cancelled = null;
   await signedIn(page, () => [cancelled ? item({ status: "cancelled", closed_reason: "patient_cancelled" }) : item()]);
   await page.route("**/api/booking/cancel", (r) => {
@@ -36,9 +35,10 @@ test.fixme("a patient cancels an open request and sees it closed", async ({ page
     return r.fulfill({ json: { id: "MSP-SYNTHETIC", status: "cancelled", closed_reason: "patient_cancelled" } });
   });
   await page.goto("/#dashboard");
+  await page.getByRole("button", { name: "View request", exact: true }).click();
   await page.getByRole("button", { name: "Cancel request", exact: true }).click();
   await page.getByRole("button", { name: "Yes, cancel request" }).click();
-  await expect(page.locator(".request-status")).toContainText("You cancelled this request");
+  await expect(page.locator(".request-status").filter({ hasText: "You cancelled this request" }).first()).toBeVisible();
   expect(cancelled).toEqual({ id: "MSP-SYNTHETIC" });
   await expect(page.getByRole("button", { name: "Cancel request", exact: true })).toHaveCount(0);
 });

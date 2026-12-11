@@ -1,8 +1,7 @@
 import { chooseFromAccountMenu } from "./account-menu.js";
 import { completeMobileRegistration } from "./mobile-account.js";
 import { test, expect } from "@playwright/test";
-// QUARANTINED 2026-12-11: stale after the Dec 10 redesign. See e2e/QUARANTINE.md.
-test.fixme("signed-in dashboard shows profile, request status and request links", async ({
+test("signed-in dashboard shows profile, request status and request links", async ({
   page,
 }) => {
   await page.goto("/#signup");
@@ -13,7 +12,7 @@ test.fixme("signed-in dashboard shows profile, request status and request links"
   await expect(page.locator("#accountMenuButton")).toBeVisible();
   await chooseFromAccountMenu(page, "My requests");
   await expect(
-    page.getByRole("heading", { name: "My requests", exact: true }),
+    page.getByRole("heading", { name: "All requests", exact: true }),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "No requests yet" }),
@@ -57,36 +56,28 @@ test.fixme("signed-in dashboard shows profile, request status and request links"
     .getByRole("navigation", { name: "Dashboard sections" })
     .getByRole("button", { name: /^My requests/ })
     .click();
-  await page
-    .getByRole("navigation", { name: "Dashboard sections" })
-    .getByRole("button", { name: "Open", exact: true })
-    .click();
-  await expect(
-    page
-      .getByRole("navigation", { name: "Dashboard sections" })
-      .getByRole("button", { name: "Open", exact: true }),
-  ).toHaveAttribute("aria-current", "page");
-  await expect(
-    page
-      .getByRole("navigation", { name: "Dashboard sections" })
-      .getByRole("button", { name: "Time confirmed", exact: true }),
-  ).toHaveCount(1);
+  const statusGroup = page.getByRole("group", { name: "Request status" });
+  await statusGroup.getByRole("button", { name: /^New/ }).click();
+  await expect(statusGroup.getByRole("button", { name: /^New/ })).toHaveAttribute("aria-pressed", "true");
+  await expect(statusGroup.getByRole("button", { name: /^Time confirmed/ })).toHaveCount(1);
   await expect(
     page.getByText("Waiting for the center to call", { exact: true }),
   ).toBeVisible();
   await expect(page.getByRole("link", { name: "Open secure chat" })).toHaveCount(0);
   await expect(
-    page.getByRole("link", { name: "Open request", exact: true }),
-  ).toHaveAttribute("href", "#request/MSP-SYNTHETIC/synthetic-only-token");
+    page.getByRole("button", { name: "View request", exact: true }),
+  ).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
-  await expect(page.locator(".request-slot-chip")).toHaveCount(1);
-  await page.locator(".dashboard-request-details summary").click();
-  await expect(page.locator(".dashboard-request-details dl")).toBeVisible();
+  await expect(page.getByRole("cell", { name: "MRI Knee Tue, Nov 10 morning" })).toBeVisible();
+  const view = page.locator('button[aria-controls="patient-details-MSP-SYNTHETIC"]');
+  await view.click();
+  await expect(view).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator("#patient-details-MSP-SYNTHETIC")).toBeVisible();
   for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await page.evaluate(() => window.scrollTo(0, 0));
@@ -128,12 +119,8 @@ test.fixme("signed-in dashboard shows profile, request status and request links"
       expect(Math.abs(geometry.top - geometry.headerBottom)).toBeLessThan(2);
       expect(Math.abs(geometry.bottom - geometry.height)).toBeLessThan(2);
     }
-    await page.screenshot({ path: `../tmp/dashboard-${width}.png` });
   }
   await page.setViewportSize({ width: 390, height: 844 });
-  await page
-    .locator(".user-dashboard")
-    .screenshot({ path: "../tmp/user-dashboard-mobile.png" });
   await page.getByRole("button", { name: "Open menu" }).click();
   await page.getByRole("button", { name: "My profile", exact: true }).click();
   await expect(page.locator(".dashboard-profile")).toContainText(

@@ -6,9 +6,6 @@ replacement passes.
 
 | Group | File | Test | What changed |
 |---|---|---|---|
-| Member request screens | `dashboard.spec.js` | signed-in dashboard shows profile, request status and request links | "My requests" heading removed from the layout |
-| Member request screens | `cancel-forget.spec.js` | a patient cancels an open request | Cancel moved into the request table detail |
-| Member request screens | `approved-appointment.spec.js` | patient dashboard shows the center-approved alternative | Request list is now a table |
 | Home and search | `auto-location.spec.js` | explicit Ohio and California selection (2 tests) | The "Search changed" notice is not shown |
 | Home and search | `near-location-choice.spec.js` | missing saved ZIP opens My profile | Profile page layout changed |
 | Home and search | `search-inputs.spec.js` | body is informational, miles are statewide | Search response wait never fires |
