@@ -523,7 +523,7 @@ export function OriginalBookingLink({ route, ui }) {
   );
 }
 
-function ReceiptCancel({ id, center, confirmed, onCancelled }) {
+function ReceiptCancel({ id, facility, confirmed, onCancelled }) {
   const [asking, setAsking] = useState(false);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
