@@ -65,9 +65,7 @@ test("a signed-in center sees its name in the menu on the home page", async ({ p
   await expect(page.getByText("Synthetic Imaging").first()).toBeVisible();
 });
 
-// The public app unmounts when a center route opens (see AppRouter), so the effect in App.jsx that
-// ended the member session no longer runs. Marked fixme until we decide whether to keep that behavior.
-test.fixme("a center sign-in ends the member session on that device", async ({ page }) => {
+test("a center sign-in ends the member session on that device", async ({ page }) => {
   await signedIn(page);
   let memberLogouts = 0;
   await page.route("**/api/logout", (route) => {
@@ -75,8 +73,7 @@ test.fixme("a center sign-in ends the member session on that device", async ({ p
     return route.fulfill({ json: { ok: true } });
   });
   await centerPro(page);
-  await page.goto("/");
-  await page.evaluate(() => { location.hash = "#center"; });
+  await page.goto("/#center");
   await expect.poll(() => memberLogouts).toBeGreaterThan(0);
-  await expect(page.getByRole("button", { name: "Requests", exact: true }).first()).toBeVisible();
+  await expect(page.getByText("Synthetic Imaging").first()).toBeVisible();
 });

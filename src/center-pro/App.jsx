@@ -1,3 +1,4 @@
+import { endMemberSession } from "./end-member-session.js";
 import LogoutDialog from './LogoutDialog.jsx';
 import { AppIcon, NativeAppHeader } from "../NativeAppShell.jsx";
 import Audit from './Audit.jsx';
@@ -73,6 +74,9 @@ export default function App() {
   useEffect(() => {
     loadSession();
   }, []);
+  useEffect(() => {
+    if (session?.user) void endMemberSession();
+  }, [Boolean(session?.user)]);
   useEffect(() => {
     const update = () => {
       setRoute(readRoute());
