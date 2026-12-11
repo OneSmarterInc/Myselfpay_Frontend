@@ -27,8 +27,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: OneSmarterInc/MyselfPay_Backend
-          # Paired API contract for mobile-only patient accounts.
-          ref: 2a81bfab2ac2b297a8203c655065f227a2512f37
+          # Backend main as of Dec 11, 2026 (#36). Move this pin when the API contract changes.
+          ref: e5c88cc9b89f89921867a3cd3f570f967499a8e9
           path: .backend
       - uses: actions/setup-node@v4
         with:
