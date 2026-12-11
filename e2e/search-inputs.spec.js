@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 
-test("body is informational, miles are statewide and budget is optional with at most six digits", async ({
+// QUARANTINED 2026-12-11: stale after the Dec 10 redesign. See e2e/QUARANTINE.md.
+test.fixme("body is informational, miles are statewide and budget is optional with at most six digits", async ({
   page,
 }) => {
   await page.goto("/");

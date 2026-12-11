@@ -1,4 +1,4 @@
-// Filtering, ordering and paging for the All imaging facilities list.
+// Filtering, ordering and paging for the All imaging centers list.
 import { storedPrices } from "./directory-offer.js";
 
 export const DIRECTORY_PAGE_SIZE = 10;
@@ -47,7 +47,7 @@ export function sortDirectory(entries) {
 }
 
 export function directoryCountLine(total, page, size = DIRECTORY_PAGE_SIZE) {
-  if (!total) return "No facilities match. Try a different name, city, state or ZIP.";
+  if (!total) return "No centers match. Try a different name, city, state or ZIP.";
   const start = page * size + 1;
   const end = Math.min(start + size - 1, total);
   return `Showing ${formatCount(start)} to ${formatCount(end)} of ${formatCount(total)}`;

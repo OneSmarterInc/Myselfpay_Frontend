@@ -9,7 +9,7 @@ export const CENTER_FAQ = [
   ["How do requests arrive?", "Each request arrives by secure email at the address we have on file for your center, or at your request inbox if you set one. The email links to the request."],
   ["How do I respond to a request?", "Open the request, choose one of the patient's time windows or enter another time, or tell us you can't schedule this exam. The patient sees your answer on their request page."],
   ["How do I update my prices?", "Sign in to the center dashboard, open Prices, enter the exam price and confirm it. Patients see it on your listing."],
-  ["What if the email on file is wrong?", "Choose Find your listing on the login page, or write to partners@onesmarter.com and we verify by phone."],
+  ["What if the email on file is wrong?", "Write to partners@onesmarter.com and we verify by phone, then update the email on file."],
 ];
 
 export function CenterFaq() {

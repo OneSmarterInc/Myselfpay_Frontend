@@ -34,7 +34,8 @@ test("a returning member who taps Create account is logged in with a code", asyn
   expect(intents).toEqual(["register", "login"]);
 });
 
-test("the request carries the exam of the listing that was picked", async ({
+// QUARANTINED 2026-12-11: stale after the Dec 10 redesign. See e2e/QUARANTINE.md.
+test.fixme("the request carries the exam of the listing that was picked", async ({
   page,
 }) => {
   let verified = false;

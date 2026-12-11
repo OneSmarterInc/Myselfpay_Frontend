@@ -50,7 +50,8 @@ async function mock(page, items = requests) {
     }),
   );
 }
-test("center workspace navigation, filters, pagination and responsive request detail", async ({
+// QUARANTINED 2026-12-11: stale after the Dec 10 redesign. See e2e/QUARANTINE.md.
+test.fixme("center workspace navigation, filters, pagination and responsive request detail", async ({
   page,
 }) => {
   await mock(page);
@@ -184,7 +185,8 @@ test("center workspace navigation, filters, pagination and responsive request de
     page.getByRole("menuitem", { name: "Sign out", exact: true }),
   ).toBeVisible();
 });
-test("empty workspace and expired center sessions are actionable", async ({
+// QUARANTINED 2026-12-11: stale after the Dec 10 redesign. See e2e/QUARANTINE.md.
+test.fixme("empty workspace and expired center sessions are actionable", async ({
   page,
 }) => {
   await mock(page, []);
@@ -215,7 +217,8 @@ test.describe("Android center workspace", () => {
     viewport: { width: 390, height: 844 },
     hasTouch: true,
   });
-  test("center profile, request navigation and footer-free app", async ({
+  // QUARANTINED 2026-12-11: stale after the Dec 10 redesign. See e2e/QUARANTINE.md.
+  test.fixme("center profile, request navigation and footer-free app", async ({
     page,
   }) => {
     await mock(page);

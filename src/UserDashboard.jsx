@@ -107,7 +107,7 @@ function RequestCard({ item, onChanged }) {
       <p className="reference-dashboard-sent">
         Sent {stamp(item.created)} ({ago(item.created)})
         {["requested", "voicemail"].includes(item.status) && Date.now() / 1000 - item.created > 4 * 86400 && (
-          <> · No answer yet. <a href="#search">Find another facility</a></>
+          <> · No answer yet. <a href="#search">Find another center</a></>
         )}
       </p>
       {item.status === "scheduled" && (
@@ -116,8 +116,8 @@ function RequestCard({ item, onChanged }) {
           <p>{approvedSlotLabel(item.approved_slot)}</p>
           {item.approved_slot?.source === "custom" && (
             <p>
-              The facility chose a different time than your preferred windows.
-              Call the facility if it does not work for you.
+              The center chose a different time than your preferred times.
+              Call the center if it does not work for you.
             </p>
           )}
         </div>
@@ -145,7 +145,7 @@ function RequestCard({ item, onChanged }) {
         </div>
         <dl>
           <dt>Location</dt>
-          <dd>{item.location || "Confirm with the facility"}</dd>
+          <dd>{item.location || "Confirm with the center"}</dd>
           <dt>Patient</dt>
           <dd>{item.contact_name || "—"}</dd>
           <dt>Mobile</dt>
@@ -163,7 +163,7 @@ function RequestCard({ item, onChanged }) {
           <dd>{item.price_text}</dd>
           <dt>Submitted</dt>
           <dd>{stamp(item.created)}</dd>
-          <dt>Sent to the facility</dt>
+          <dt>Sent to the center</dt>
           <dd>{item.delivery || "Pending"}</dd>
           {item.approved_at && (
             <>
@@ -189,7 +189,7 @@ function RequestCard({ item, onChanged }) {
         </a>
         {phone.length >= 8 && (
           <a className="flow-outline" href={`tel:${phone}`}>
-            Call the facility
+            Call the center
           </a>
         )}
         {canCancel(item) && !asking && (
@@ -224,12 +224,12 @@ function RequestTable({ requests, onChanged }) {
   const rows=requests.filter(item=>`${item.clinic_name} ${item.id} ${examLine(item)}`.toLowerCase().includes(query.trim().toLowerCase())).slice().sort((a,b)=>sort==='oldest'?a.created-b.created:b.created-a.created);
   return <>
     <div className="patient-request-toolbar">
-      <label className="patient-request-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" aria-label="Search requests on this page" placeholder="Search facility, exam or reference" value={query} onChange={e=>setQuery(e.target.value)}/></label>
+      <label className="patient-request-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" aria-label="Search requests on this page" placeholder="Search center, exam or reference" value={query} onChange={e=>setQuery(e.target.value)}/></label>
       <label className="patient-request-sort"><span className="patient-sr-only">Sort requests on this page</span><select value={sort} onChange={e=>setSort(e.target.value)}><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
     </div>
-    {!rows.length?<p className="patient-table-empty" role="status">No requests match your search on this page.</p>:<table className="patient-request-table"><caption className="patient-sr-only">Your appointment requests</caption><thead><tr><th>Facility</th><th>Exam and times</th><th>Sent</th><th>Status</th><th><span className="patient-sr-only">Action</span></th></tr></thead><tbody>{rows.map(item=><Fragment key={item.id}>
+    {!rows.length?<p className="patient-table-empty" role="status">No requests match your search on this page.</p>:<table className="patient-request-table"><caption className="patient-sr-only">Your appointment requests</caption><thead><tr><th>Center</th><th>Exam and times</th><th>Sent</th><th>Status</th><th><span className="patient-sr-only">Action</span></th></tr></thead><tbody>{rows.map(item=><Fragment key={item.id}>
       <tr>
-        <td data-label="Facility"><strong className="patient-facility-name">{item.clinic_name}</strong><span className="patient-reference">{groupCode(item.id)}</span></td>
+        <td data-label="Center"><strong className="patient-facility-name">{item.clinic_name}</strong><span className="patient-reference">{groupCode(item.id)}</span></td>
         <td data-label="Exam and times"><div className="patient-exam"><CalendarIcon/><div><strong>{examLine(item)}</strong>{item.status==='scheduled'?<span>{approvedSlotLabel(item.approved_slot)}</span>:(item.slots||[]).map(slot=><span key={slot.date+slot.period}>{slotText(slot)}</span>)}</div></div></td>
         <td data-label="Sent"><span>{new Date(item.created*1000).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</span><span className="patient-cell-note">{ago(item.created)}</span></td>
         <td data-label="Status"><span className={`request-status status-${item.status}`}><span aria-hidden="true" className="status-dot"/>{statusLabel(item)}</span></td>
@@ -355,7 +355,7 @@ export default function UserDashboard({ account, onAccountChanged, onDeleted, zi
               {tab === "profile" && <p className="muted">Your saved account information</p>}
             </div>
             <a className="dashboard-search" href="#search">
-              Find facilities <span aria-hidden="true">→</span>
+              Find centers <span aria-hidden="true">→</span>
             </a>
           </div>}
 
@@ -409,7 +409,7 @@ export default function UserDashboard({ account, onAccountChanged, onDeleted, zi
                         Your appointment requests and updates will appear here.
                       </p>
                       <a className="dashboard-search" href="#search">
-                        Browse facilities
+                        Browse centers
                       </a>
                     </div>
                   )}
@@ -437,7 +437,7 @@ export default function UserDashboard({ account, onAccountChanged, onDeleted, zi
                   )}
                   </div>
                   <p className="dashboard-refresh-note">
-                    The facility confirms your time when it calls.
+                    The center confirms your time when it calls.
                   </p>
                 </section>
               )}

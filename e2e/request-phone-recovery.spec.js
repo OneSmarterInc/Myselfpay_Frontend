@@ -50,9 +50,9 @@ test("booking phone errors recover into OTP and the dashboard identifies the use
   await expect(page.locator(".flow-reference-id")).toBeVisible();
   await chooseFromAccountMenu(page, "My requests");
   const shown = `(${phone.slice(0, 3)}) ${phone.slice(3, 6)}-${phone.slice(6)}`;
-  await expect(page.locator(".dashboard-account-mini")).toContainText(shown);
-  await expect(page.locator(".dashboard-request")).toHaveCount(1);
+  await expect(page.getByRole("table", { name: "Your appointment requests" }).locator("tbody tr")).toHaveCount(1);
   await page.getByRole("button", { name: "My profile", exact: true }).click();
-  await expect(page.locator(".dashboard-profile")).toContainText("Home ZIP");
+  await expect(page.locator(".dashboard-profile")).toContainText(shown);
+  await expect(page.locator(".dashboard-profile")).toContainText("ZIP code");
   await expect(page.locator(".dashboard-profile")).toContainText(shown);
 });

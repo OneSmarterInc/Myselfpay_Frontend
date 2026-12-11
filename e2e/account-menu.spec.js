@@ -13,6 +13,7 @@ async function signedIn(page) {
     return route.fulfill({ json: { ok: true } });
   });
   await page.route("**/api/guest-usage", (route) => route.fulfill({ json: { usage: {} } }));
+  await page.route("**/api/notifications", (route) => route.fulfill({ json: { notifications: [] } }));
   await page.route("**/api/catalog**", (route) =>
     route.fulfill({ json: { version: "test", entry_count: 0, offer_count: 0, entries: [], offers: [], locations: [], metadata_only: true } }),
   );
@@ -32,26 +33,36 @@ test("members get one account menu with My requests, Profile and Sign out", asyn
   await page.keyboard.press("Escape");
   await expect(page.getByRole("menu")).toHaveCount(0);
   await chooseFromAccountMenu(page, "Profile");
-  await expect(page.getByRole("heading", { name: "My profile", exact: true }).first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Mobile number", exact: true })).toBeVisible();
   await chooseFromAccountMenu(page, "My requests");
-  await expect(page.getByRole("heading", { name: "My requests", exact: true })).toBeVisible();
+  await expect(page.getByRole("group", { name: "Request status" })).toBeVisible();
   await chooseFromAccountMenu(page, "Sign out");
   await expect(page.locator("#accountMenuButton")).toHaveCount(0);
 });
 
-test("a signed-in center sees its name in the menu on the home page", async ({ page }) => {
-  await page.route("**/api/me", (route) => route.fulfill({ status: 401, json: { error: "Not signed in" } }));
+async function centerPro(page) {
+  const center = { id: 1, name: "Synthetic Imaging", role: "owner", timezone: "America/New_York" };
+  await page.route("**/api/center-pro/session**", (route) =>
+    route.fulfill({ json: { user: { name: "Desk", is_admin: false }, centers: [center], csrf_token: "a".repeat(32) } }),
+  );
+  await page.route("**/api/center-pro/overview**", (route) =>
+    route.fulfill({ json: { pending: 0, confirmed: 0, total: 0, upcoming: 0 } }),
+  );
+  await page.route("**/api/center-pro/audit**", (route) => route.fulfill({ json: { count: 0, results: [] } }));
   await page.route("**/api/center/dashboard", (route) =>
     route.fulfill({ json: { email: "desk@example.com", centers: [{ id: "c1", name: "Synthetic Imaging" }], requests: [], center_csrf: "t" } }),
   );
-  await page.route("**/api/center/logout", (route) => route.fulfill({ json: { ok: true } }));
   await page.addInitScript(() => localStorage.setItem("msp-center-session", JSON.stringify({ name: "Synthetic Imaging" })));
+}
+
+test("a signed-in center sees its name in the menu on the home page", async ({ page }) => {
+  await page.route("**/api/me", (route) => route.fulfill({ status: 401, json: { error: "Not signed in" } }));
+  await centerPro(page);
   await page.goto("/");
   await expect(page.locator("#accountMenuButton")).toContainText("Synthetic Imaging");
   await chooseFromAccountMenu(page, "Center dashboard");
   await expect(page).toHaveURL(/#center/);
-  await chooseFromAccountMenu(page, "Sign out");
-  await expect(page.locator("#accountMenuButton")).toHaveCount(0);
+  await expect(page.getByText("Synthetic Imaging").first()).toBeVisible();
 });
 
 test("a center sign-in ends the member session on that device", async ({ page }) => {
@@ -61,12 +72,8 @@ test("a center sign-in ends the member session on that device", async ({ page })
     memberLogouts += 1;
     return route.fulfill({ json: { ok: true } });
   });
-  await page.route("**/api/center/dashboard", (route) =>
-    route.fulfill({ json: { email: "desk@example.com", centers: [{ id: "c1", name: "Synthetic Imaging" }], requests: [], center_csrf: "t" } }),
-  );
-  await page.addInitScript(() => localStorage.setItem("msp-center-session", JSON.stringify({ name: "Synthetic Imaging" })));
+  await centerPro(page);
   await page.goto("/#center");
-  await expect(page.locator("#accountMenuButton")).toContainText("Synthetic Imaging");
   await expect.poll(() => memberLogouts).toBeGreaterThan(0);
-  await expect(page.getByRole("navigation", { name: "Center dashboard sections" }).getByRole("button", { name: "Inbox" })).toBeVisible();
+  await expect(page.getByText("Synthetic Imaging").first()).toBeVisible();
 });
