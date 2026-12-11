@@ -1,7 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-// QUARANTINED 2026-12-11: stale after the Dec 10 redesign. See e2e/QUARANTINE.md.
-test.fixme("body is informational, miles are statewide and budget is optional with at most six digits", async ({
+test("body is informational, miles are statewide and budget is optional with at most six digits", async ({
   page,
 }) => {
   await page.goto("/");
@@ -44,6 +43,8 @@ test.fixme("body is informational, miles are statewide and budget is optional wi
   await page.locator("#budget").fill("");
   await page.locator("#budget").pressSequentially("a");
   await expect(page.locator("#budget")).toHaveValue("");
+  // An unchanged search sends nothing, so change the area to send one with the blank budget.
+  await page.locator("#radius").selectOption("25");
   const noBudget = await search();
   expect(noBudget.search.budget).toBe(0);
   expect(ids(noBudget)).toEqual(ids(first));

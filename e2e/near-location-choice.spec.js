@@ -68,12 +68,11 @@ test('current-location choice loads results only after choosing device location'
   expect(JSON.stringify(searches)).not.toMatch(/39\.140183|-84\.505829/);
 });
 
-// QUARANTINED 2026-12-11: stale after the Dec 10 redesign. See e2e/QUARANTINE.md.
-test.fixme('missing saved ZIP opens My profile with a focused editor, and saved ZIP then works',async({page})=>{
+test('missing saved ZIP opens My profile with a focused editor, and saved ZIP then works',async({page})=>{
   const {searches}=await fixture(page,{zip:''});
   await page.getByRole('switch',{name:'Near me',exact:true}).click();
   await page.getByRole('button',{name:/Use saved ZIP code/}).click();
-  await expect(page.getByRole('heading',{name:'My profile',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'ZIP code',exact:true})).toBeVisible();
   await expect(page.getByText('Add your ZIP code here to find centers near your saved ZIP.',{exact:true})).toBeVisible();
   await expect(page.getByLabel('Your ZIP code',{exact:true})).toBeFocused();
   expect(await page.evaluate(()=>window.testGeoRequests)).toBe(0);
