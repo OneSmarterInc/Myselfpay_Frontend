@@ -186,3 +186,6 @@
 .app-root.public-search .facility-results-summary h2{font-size:21px;line-height:1.4;letter-spacing:-.02em;margin:0;flex:none}
 .app-root.public-search .facility-results-summary p.small{font-size:12px;line-height:1.5;color:#64788d;margin:0}
 @media(max-width:600px){.app-root.public-search .facility-results-toolbar{gap:10px;flex-wrap:wrap}.app-root.public-search .facility-results-toolbar .center-name-search{flex:1 1 220px}.app-root.public-search .facility-results-summary{gap:10px}.app-root.public-search .facility-results-summary h2{font-size:18px}.app-root.public-search .facility-results-summary p.small{font-size:11px}}
+
+.app-root.public-search .facility-results-summary{flex-wrap:wrap;column-gap:16px;row-gap:4px}
+.app-root.public-search .directory-updated{font-size:12px;line-height:1.5;color:#64788d}
