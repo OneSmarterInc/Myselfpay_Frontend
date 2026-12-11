@@ -41,7 +41,6 @@ for(const native of [false,true]) {
     await expect(page.getByRole('dialog')).toBeVisible();
     await expect(page.getByRole('button',{name:/Use current location/})).toBeVisible();
     expect(await page.evaluate(()=>window.testGeoRequests)).toBe(0);
-    await page.screenshot({path:`C:/Users/gites/Documents/Codex/near-choice-${native?'mobile':'desktop'}.png`});
     await page.getByRole('button',{name:'Cancel',exact:true}).click();
     await expect(page.getByRole('switch',{name:'Near me',exact:true})).toHaveAttribute('aria-checked','false');
     expect(searches).toHaveLength(1);

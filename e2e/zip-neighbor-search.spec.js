@@ -25,6 +25,5 @@ for(const [zip,width] of [['44122',1440],['45945',390]]) {
   await expect(page.getByText('Showing centers from surrounding ZIP codes, ordered by ZIP number.',{exact:true})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Enter a city and state or ZIP code',exact:true})).toHaveCount(0);
   await expect(page.locator('article.card h3')).toHaveText([1,-1,2,-2].map(delta=>'Center '+String(target+delta).padStart(5,'0')));
-  await page.screenshot({path:`C:/Users/gites/Documents/Codex/zip-fallback-${width}.png`});
  });
 }

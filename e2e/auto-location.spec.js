@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 for (const scenario of [
-  { name: "US state", latitude: 39.14, longitude: -84.5, location: "Ohio" },
+  { name: "US state", latitude: 39.14, longitude: -84.5, location: "Ohio", sent: "OH" },
   {
     name: "overseas national fallback",
     latitude: 19.076,
@@ -44,10 +44,11 @@ for (const scenario of [
     await page
       .getByRole("switch", { name: "Near me", exact: true })
       .click();
+    await page.getByRole("button", { name: /Use current location/ }).click();
     const response = await loaded;
     expect(response.status()).toBe(200);
-    expect(response.request().postDataJSON().location).toBe(scenario.location);
-    await expect(page.locator("#location")).toHaveValue(scenario.location);
+    expect(response.request().postDataJSON().location).toBe(scenario.sent ?? scenario.location);
+    await expect(page.locator("#location")).toHaveValue(scenario.sent ?? scenario.location);
     await expect(page.locator("article.card").first()).toBeVisible();
     await expect(page.locator("article.card").first()).toContainText(
       /[\d,]+\.\d miles away/,
@@ -119,6 +120,7 @@ for (const scenario of [
     await page
       .getByRole("switch", { name: "Near me", exact: true })
       .click();
+    await page.getByRole("button", { name: /Use current location/ }).click();
     await expect(page.locator("article.card").first()).toBeVisible();
     const oldCards = await page.locator("article.card h3").allTextContents();
     const stateRequests = [];
@@ -162,6 +164,7 @@ for (const scenario of [
     await page
       .getByRole("switch", { name: "Near me", exact: true })
       .click();
+    await page.getByRole("button", { name: /Use current location/ }).click();
     expect((await (await gps).json()).resolved_location.state).toBe(
       scenario.expected,
     );

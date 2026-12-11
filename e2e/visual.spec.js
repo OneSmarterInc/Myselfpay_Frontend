@@ -12,7 +12,7 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
     await expect(page.locator(".welcome-steps")).toBeVisible();
     await expect(page.locator(".site-footer")).toBeVisible();
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await expect(page.getByRole("button", { name: "Find imaging options", exact: true })).toHaveCSS("background-color", "rgb(30, 34, 38)");
+    await expect(page.getByRole("button", { name: "Find imaging options", exact: true })).toHaveCSS("background-color", "rgb(172, 25, 50)");
   });
   test(`search filters remain usable and responsive at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport);

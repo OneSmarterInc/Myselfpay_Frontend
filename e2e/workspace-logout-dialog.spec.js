@@ -27,6 +27,5 @@ for(const width of [1366,390])test(`workspace logout popup cancellation and retr
  await dialog.getByRole('button',{name:'Cancel',exact:true}).click();await expect(dialog).not.toBeVisible();expect(attempts).toBe(0);
  await trigger.click();await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();expect(attempts).toBe(0);
  await trigger.click();await dialog.getByRole('button',{name:'Log out',exact:true}).click();await expect(dialog.getByRole('alert')).toContainText('Please retry logout.');
- await page.screenshot({path:`C:/Users/gites/Documents/Codex/logout-dialog-${width}.png`});
  await dialog.getByRole('button',{name:'Log out',exact:true}).click();await expect(dialog).not.toBeVisible();expect(attempts).toBe(2);
 });

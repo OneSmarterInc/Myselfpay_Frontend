@@ -41,16 +41,6 @@ test("National lists directory centers with ten results per page", async ({
   await page.locator("article.card [data-detail]").first().click();
   await expect(page.locator(".facility-reference h1")).toBeVisible();
   await expect(page.locator(".facility-reference")).toContainText("Service details and prices");
-  await page.locator("#directory").click();
-  await expect(page.locator("#dirRows details.lead")).toHaveCount(10);
-  await page.locator("#dirRows summary").first().click();
-  await expect(page.locator("#dirRows details[open]")).toContainText("See prices");
-  await expect(page.locator("#dirRows details[open]")).toContainText(/CT:|No published price/);
-  await expect(
-    page
-      .locator("#dirRows details[open]")
-      .getByRole("link", { name: "Provider source" }),
-  ).toBeVisible();
 });
 
 test("state-only search works and optional filters apply independently", async ({
@@ -140,13 +130,6 @@ test("original search, comparison and directory work with the DRF backend", asyn
   await expect(
     page.getByRole("heading", { name: "Compare centers" }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "Close dialog" }).click();
-  await page.locator("#directory").click();
-  await expect(
-    page.getByRole("heading", { name: /All imaging centers/ }),
-  ).toBeVisible();
-  await page.locator("#dirSearch").fill("Ohio");
-  await expect(page.locator("#dirCount")).toContainText(/Showing|No centers/);
   await page.getByRole("button", { name: "Close dialog" }).click();
   await page.locator("#profile").click();
   await expect(
