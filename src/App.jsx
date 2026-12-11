@@ -461,7 +461,9 @@ export default function App() {
           ...old,
           mode: next === "agent" ? "agent" : "classic",
         }));
-      setDialog(null);
+      // A hash change fires both hashchange and popstate. The second event for a route we are already on
+      // must not close a dialog that was just reopened, such as the time request after sign-up.
+      if (next !== viewRef.current) setDialog(null);
       setMap(null);
       if (!(next === "search" && searchScroll.current > 0 && !(nativeApp && history.state?.mspSearchScreen === "filters")))
         window.scrollTo({ top: 0, behavior: "instant" });
