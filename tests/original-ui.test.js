@@ -61,18 +61,18 @@ describe("original SelfPay presentation contracts", () => {
       results: [offer],
       catalogReady: true,
     };
-    expect(originalUI(context).search()).toContain("4 facilities");
+    expect(originalUI(context).search()).toContain("4 centers");
     context.state.resultsPage = 1;
-    expect(originalUI(context).search()).toContain("4 facilities");
+    expect(originalUI(context).search()).toContain("4 centers");
     context.results = [];
     context.state.nearbyUnpriced = [];
     context.state.programEntries = [];
-    expect(originalUI(context).search()).toContain("0 facilities");
+    expect(originalUI(context).search()).toContain("0 centers");
     context.results = [offer];
-    expect(originalUI(context).search()).toContain("1 facility</h2>");
+    expect(originalUI(context).search()).toContain("1 center</h2>");
   });
   it("retains the original homepage sections and search controls", () => {
-    expect(ui.home()).toContain("Find self-pay MRI and CT near you.");
+    expect(ui.home()).toContain("Find self-pay MRI and CT at imaging centers near you.");
     expect(ui.home()).toContain("welcome-choices");
     expect(ui.search()).toContain("Find and compare imaging options");
     expect(ui.search()).toContain('id="locationToggle"');

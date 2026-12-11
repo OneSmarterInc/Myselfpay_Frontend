@@ -14,7 +14,7 @@ function facilityAmount(offer, modality) {
   const line = summary.split('\n').find(value => value.startsWith(modality + ':'));
   return line ? positive(Number(line.match(/\$([\d,]+(?:\.\d+)?)/)?.[1]?.replaceAll(',',''))) : null;
 }
-export function RangeChart({ranges, facilityPrice, formatRange=rangeLabel, markerLabel="This facility"}) {
+export function RangeChart({ranges, facilityPrice, formatRange=rangeLabel, markerLabel="This center"}) {
   const ceiling = chartCeiling(ranges, facilityPrice);
   const marker = positive(facilityPrice) !== null ? facilityPrice / ceiling * 100 : null;
   return <div className="hc-chart" role="img" aria-label={ranges.map(item=>`${item.label}: ${formatRange(item.values)}`).join('. ') + (marker !== null ? `. ${markerLabel} ${dollars(facilityPrice)}.` : '')}>

@@ -46,7 +46,7 @@ export default function OriginalBooking({
     timezone: "America/New_York",
     price_text: "",
     // The request describes the listing the person picked, not the search
-    // filters, so the facility receives the exam that was quoted.
+    // filters, so the center receives the exam that was quoted.
     service:
       ["MRI", "CT"].includes(offer?.mod) ? offer.mod : search.mod || "Please contact me",
     exam: search.body || "",
@@ -94,7 +94,7 @@ export default function OriginalBooking({
     if (!draft.slots.length)
       return setError("Select at least one preferred time.");
     if (!draft.consent)
-      return setError("Tick the box so the facility can reach you.");
+      return setError("Tick the box so the center can reach you.");
     setBusy(true);
     setError("");
     try {
@@ -153,7 +153,7 @@ export default function OriginalBooking({
               {options.notification_target === "support" && (
                 <p className="flow-help">
                   MySelfPay Patient Care receives this request and follows up
-                  with the facility. The facility confirms your time.
+                  with the center. The center confirms your time.
                 </p>
               )}
             </section>
@@ -165,7 +165,7 @@ export default function OriginalBooking({
               onSlots={(slots) => change("slots", slots)}
             />
             <p className="flow-help flow-time-note">
-              These are your preferred windows. The facility calls to confirm
+              These are times that work for you. The center calls to confirm
               the exact time. Times are {zoneNames[draft.timezone]}.
             </p>
             <section className="flow-card flow-contact">
@@ -197,9 +197,9 @@ export default function OriginalBooking({
                 </span>
               </label>
               <p className="flow-help">
-                The facility receives your first name, phone number and chosen
+                The center receives your first name, phone number and chosen
                 times. Most MRI and CT scans need an order. After you send, you
-                get a reference code. Give it to the facility with your order.
+                get a reference code. Give it to the center with your order.
               </p>
             </section>
             <p id="bookingError" className="flow-error" role="alert">

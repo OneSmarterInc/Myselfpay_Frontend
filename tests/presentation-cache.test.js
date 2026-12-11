@@ -23,7 +23,7 @@ describe('reused listing presentation',()=>{
   const entries=Array.from({length:15},(_,i)=>({name:'Imaging Center '+i,booking_id:'id-'+i,area:'Ohio',states:'OH'}));
   expect(render(entries)).toContain('Page 1 of 2');
   expect(render(entries,{resultsPage:1})).toContain('Page 2 of 2');
-  expect(render(entries,{centerNameQuery:'Center 14'})).toContain('1 facility');
-  expect(render(entries)).toContain('15 facilities');
+  expect(render(entries,{centerNameQuery:'Center 14'})).toContain('1 center');
+  expect(render(entries)).toContain('15 centers');
  });
 });

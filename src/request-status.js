@@ -1,18 +1,18 @@
 // One place for the words a patient sees about a request.
 const base = {
-  requested: "Waiting for the facility to call",
-  voicemail: "The facility tried to reach you",
+  requested: "Waiting for the center to call",
+  voicemail: "The center tried to reach you",
   scheduled: "Time confirmed",
-  unable: "This facility couldn’t schedule. Try another facility",
+  unable: "This center couldn’t schedule. Try another center",
   expired: "Request expired",
   cancelled: "Request closed",
 };
 const reasons = {
   patient_cancelled: "You cancelled this request",
-  scheduled_elsewhere: "Closed because you booked this exam at another facility",
-  no_openings: "This facility has no openings right now. Try another facility",
-  not_offered: "This facility doesn’t offer this exam. Try another facility",
-  other: "This facility couldn’t schedule. Try another facility",
+  scheduled_elsewhere: "Closed because you booked this exam at another center",
+  no_openings: "This center has no openings right now. Try another center",
+  not_offered: "This center doesn’t offer this exam. Try another center",
+  other: "This center couldn’t schedule. Try another center",
 };
 export const OPEN_STATUSES = ["requested", "voicemail", "scheduled"];
 export function statusLabel(item) {

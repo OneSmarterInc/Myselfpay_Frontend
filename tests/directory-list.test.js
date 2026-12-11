@@ -39,6 +39,6 @@ it("formats counts and the showing line", () => {
   expect(formatCount(5162)).toBe("5,162");
   expect(directoryCountLine(5162, 0)).toBe("Showing 1 to 10 of 5,162");
   expect(directoryCountLine(5162, 516)).toBe("Showing 5,161 to 5,162 of 5,162");
-  expect(directoryCountLine(0, 0)).toMatch(/No facilities match/);
+  expect(directoryCountLine(0, 0)).toMatch(/No centers match/);
   expect(cityState({ area: "Chicago", states: "IL" })).toBe("Chicago, IL");
 });
