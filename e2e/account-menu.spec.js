@@ -13,6 +13,7 @@ async function signedIn(page) {
     return route.fulfill({ json: { ok: true } });
   });
   await page.route("**/api/guest-usage", (route) => route.fulfill({ json: { usage: {} } }));
+  await page.route("**/api/notifications", (route) => route.fulfill({ json: { notifications: [] } }));
   await page.route("**/api/catalog**", (route) =>
     route.fulfill({ json: { version: "test", entry_count: 0, offer_count: 0, entries: [], offers: [], locations: [], metadata_only: true } }),
   );
@@ -32,9 +33,9 @@ test("members get one account menu with My requests, Profile and Sign out", asyn
   await page.keyboard.press("Escape");
   await expect(page.getByRole("menu")).toHaveCount(0);
   await chooseFromAccountMenu(page, "Profile");
-  await expect(page.getByRole("heading", { name: "My profile", exact: true }).first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Mobile number", exact: true })).toBeVisible();
   await chooseFromAccountMenu(page, "My requests");
-  await expect(page.getByRole("heading", { name: "My requests", exact: true })).toBeVisible();
+  await expect(page.getByRole("group", { name: "Request status" })).toBeVisible();
   await chooseFromAccountMenu(page, "Sign out");
   await expect(page.locator("#accountMenuButton")).toHaveCount(0);
 });
