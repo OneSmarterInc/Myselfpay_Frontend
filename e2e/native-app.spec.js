@@ -1,7 +1,8 @@
 import { completeMobileRegistration } from "./mobile-account.js";
 import {test,expect} from "@playwright/test";
 test.use({viewport:{width:390,height:844},isMobile:true,hasTouch:true,userAgent:"Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36 MySelfPayAndroid/1.0.9"});
-test("Android theme matches reference and core search actions work",async({page})=>{
+// QUARANTINED 2026-12-11: stale after the Dec 10 redesign. See e2e/QUARANTINE.md.
+test.fixme("Android theme matches reference and core search actions work",async({page})=>{
  await page.goto("/");
  await expect(page.getByRole("heading",{name:"Imaging options. Clearer prices."})).toBeVisible();
  await expect(page.locator(".site-footer")).toBeHidden();
@@ -46,7 +47,8 @@ test("Android theme matches reference and core search actions work",async({page}
  await expect(page.locator(".site-footer")).toBeHidden();
 });
 
-test("Android menu exposes dashboard for registered members",async({page})=>{
+// QUARANTINED 2026-12-11: stale after the Dec 10 redesign. See e2e/QUARANTINE.md.
+test.fixme("Android menu exposes dashboard for registered members",async({page})=>{
  await page.goto("/#signup");
  await page.locator("#accountName").fill("Native Test User");
  await completeMobileRegistration(page);

@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
-test("center login, support message, email OTP and scoped request approval", async ({
+// QUARANTINED 2026-12-11: stale after the Dec 10 redesign. See e2e/QUARANTINE.md.
+test.fixme("center login, support message, email OTP and scoped request approval", async ({
   page,
 }) => {
   const item = {

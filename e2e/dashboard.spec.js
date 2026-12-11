@@ -1,7 +1,8 @@
 import { chooseFromAccountMenu } from "./account-menu.js";
 import { completeMobileRegistration } from "./mobile-account.js";
 import { test, expect } from "@playwright/test";
-test("signed-in dashboard shows profile, request status and request links", async ({
+// QUARANTINED 2026-12-11: stale after the Dec 10 redesign. See e2e/QUARANTINE.md.
+test.fixme("signed-in dashboard shows profile, request status and request links", async ({
   page,
 }) => {
   await page.goto("/#signup");

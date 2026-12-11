@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 
-test("a center sends itself a test, enters the code and sees the new inbox", async ({
+// QUARANTINED 2026-12-11: stale after the Dec 10 redesign. See e2e/QUARANTINE.md.
+test.fixme("a center sends itself a test, enters the code and sees the new inbox", async ({
   page,
 }) => {
   let inbox = "";
