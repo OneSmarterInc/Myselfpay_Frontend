@@ -10,7 +10,7 @@ test("predefined chat keeps the reference layout and updates real directory sear
     .click();
   await page.locator("#agent").click();
   await expect(
-    page.getByRole("heading", { name: "Quick searches", exact: true }),
+    page.getByRole("heading", { name: "Quick Searches", exact: true }),
   ).toBeVisible();
   const questions = [
     ["Knee MRI near Cincinnati under $500", "Cincinnati, OH", 500],
@@ -76,7 +76,7 @@ test("predefined chat keeps the reference layout and updates real directory sear
   await expect(page.locator("#chat .message.user")).toHaveCount(0);
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(
-    page.getByRole("heading", { name: "Quick searches", exact: true }),
+    page.getByRole("heading", { name: "Quick Searches", exact: true }),
   ).toBeVisible();
   expect(
     await page.evaluate(

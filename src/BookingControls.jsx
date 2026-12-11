@@ -145,14 +145,14 @@ export function TimeSlotPicker({ draft, options, onSlots, onError, disabled }) {
         <span role="status">· {draft.slots.length} selected</span>
       </h3>
       <p className="small muted">
-        Preferred times only; the facility confirms availability.
+        Preferred times only; the center confirms availability.
       </p>
       {full && (
         <p className="small time-choice-full" role="status">
           You picked 3. Remove one to pick another.
         </p>
       )}
-      {!days.length&&<p role="status" className="small muted">No request windows are available in this date range. Contact the facility for a time.</p>}
+      {!days.length&&<p role="status" className="small muted">No request windows are available in this date range. Contact the center for a time.</p>}
       <div className="time-choice-rows">
         {days.map((day) => (
           <div className="time-choice-row" key={day}>

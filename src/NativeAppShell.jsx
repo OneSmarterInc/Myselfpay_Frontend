@@ -241,7 +241,7 @@ export function NativeWelcome({ onStart, onCenterLogin, busy, member }) {
               : "Find imaging options"}
         </button>
         <p>No account needed</p>
-        <small>Confirm the exact exam and total with the facility.</small>
+        <small>Confirm the exact exam and total with the center.</small>
       </div>
     </section>
   );

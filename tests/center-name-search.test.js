@@ -11,10 +11,10 @@ describe('center name results search',()=>{
  it('filters unpriced centers and updates results before pagination',()=>{
   const entries=[{name:'Mercy Health',booking_id:'mercy',area:'Ohio'},{name:'Other Imaging',booking_id:'other',area:'Ohio'}];
   const render=query=>originalUI({state:{searched:true,selected:[],messages:[],location:'National',mod:'',nearbyUnpriced:entries,centerNameQuery:query},DIRECTORY:entries,offers:[],results:[]}).search();
-  expect(render('mercy')).toContain('1 facility');
+  expect(render('mercy')).toContain('1 center');
   expect(render('mercy')).toContain('Mercy Health');
   expect(render('mercy')).not.toContain('Other Imaging');
-  expect(render('')).toContain('2 facilities');
+  expect(render('')).toContain('2 centers');
   expect(render('missing')).toContain('No centers match this name');
  });
 });

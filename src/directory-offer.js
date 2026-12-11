@@ -33,13 +33,13 @@ export function directoryOffer(entry, search = {}) {
     type: publishedPrices.length ? "published" : "quote",
     published_prices: publishedPrices,
     amount: null,
-    region: entry.area || entry.states || "Confirm location with facility",
+    region: entry.area || entry.states || "Confirm location with center",
     mod: search.mod || "Imaging services",
     contrast: "unknown",
-    scope: "Confirm the exact exam and contrast with the facility",
+    scope: "Confirm the exact exam and contrast with the center",
     included:
-      "Confirm the all-in self-pay price and included fees with the facility",
-    order: "Confirm order and referral requirements with the facility",
+      "Confirm the all-in self-pay price and included fees with the center",
+    order: "Confirm order and referral requirements with the center",
     distance_miles: entry.distance_miles,
     distance_precision: entry.distance_precision,
   };

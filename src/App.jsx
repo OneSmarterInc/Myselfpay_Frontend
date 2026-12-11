@@ -1299,7 +1299,15 @@ export default function App() {
         <section className="panel" id="publicCoverage" aria-live="polite">
           <p>
             <strong>{summary.listing_count.toLocaleString()}</strong> imaging
-            facilities and programs listed so far.
+            centers and programs listed
+            {Number.isFinite(Date.parse(summary.as_of))
+              ? " as of " +
+                new Date(summary.as_of).toLocaleDateString("en-US", {
+                  month: "long",
+                  day: "numeric",
+                  year: "numeric",
+                })
+              : ""}.
           </p>
         </section>
       );
@@ -1603,7 +1611,7 @@ export default function App() {
         ) : nativeApp && !account && (view === "search" || view === "agent" || view.startsWith("facility/")) ? (
           <section className="native-session-notice" role="status">
             <h1>{boot || busy ? "Opening search…" : "Connect to continue"}</h1>
-            <p>{boot || busy ? "Please wait while we connect to MySelfPay." : "An internet connection is required to load current facilities and prices."}</p>
+            <p>{boot || busy ? "Please wait while we connect to MySelfPay." : "An internet connection is required to load current centers and prices."}</p>
             {!boot && !busy && <button type="button" onClick={()=>void enter()}>Try again</button>}
           </section>
         ) : (
@@ -1611,7 +1619,7 @@ export default function App() {
         )}
       </main>
       </div>
-      {nativeApp && account && (view==="search"||view==="agent") && !nativeFiltersOpen && state.mode!=="agent" && !dialog && <button type="button" className="native-chat-fab" aria-label="Quick searches" onClick={()=>{setState(old=>({...old,mode:"agent"}));navigate("agent");window.scrollTo(0,0);}}><AppIcon name="chat"/><span>Quick searches</span></button>}
+      {nativeApp && account && (view==="search"||view==="agent") && !nativeFiltersOpen && state.mode!=="agent" && !dialog && <button type="button" className="native-chat-fab" aria-label="Quick Searches" onClick={()=>{setState(old=>({...old,mode:"agent"}));navigate("agent");window.scrollTo(0,0);}}><AppIcon name="chat"/><span>Quick Searches</span></button>}
       {nativeApp && <NativeLoading waiting={view === "search" && state.spatialLoading}/> }
       {!nativeApp && !isMember && <footer className="site-footer">
         <span className="footer-brand">
@@ -1638,7 +1646,7 @@ export default function App() {
             <h2 id="dialogTitle">{nativeApp ? "Request a time" : pendingBooking?.entry?.name ? `Request a time at ${pendingBooking.entry.name}` : "Request a time"}</h2>
             {nativeApp && pendingBooking?.entry?.name && <p className="booking-choice-center">{pendingBooking.entry.name}</p>}
             <p>Enter your mobile number and we text you a code. No password.</p>
-            {!nativeApp && pendingBooking?.entry?.name && <p className="booking-choice-note">The facility will confirm your appointment time.</p>}
+            {!nativeApp && pendingBooking?.entry?.name && <p className="booking-choice-note">The center will confirm your appointment time.</p>}
             <div className="actions">
               <button className="primary" onClick={()=>navigate("signup")}>Continue with my phone</button>
               <button className="text-link" onClick={close}>Cancel</button>

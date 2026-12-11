@@ -171,6 +171,6 @@ test('center name lookup searches nationally despite a selected state',async({pa
  await page.locator('#centerNameSearchForm button[type=submit]').click();
  await expect.poll(()=>searches.at(-1).location).toBe('National');
  await expect(page.locator('#centerNameSearch')).toHaveValue('Synthetic Nearby');
- await expect(page.locator('.facility-results-summary h2')).toHaveText('1 facility');
+ await expect(page.locator('.facility-results-summary h2')).toHaveText('1 center');
  await expect(page.locator('.facility-result-card')).toHaveCount(1);
 });

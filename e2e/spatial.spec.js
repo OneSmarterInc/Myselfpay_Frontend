@@ -23,7 +23,7 @@ test("current-location search loads the detected state and updates coverage when
   await page.getByRole("button",{name:"Find options",exact:true}).click();
   await expect(page.locator("article.card").first()).toBeVisible();
   await page
-    .getByRole("button", { name: "Quick searches", exact: true })
+    .getByRole("button", { name: "Quick Searches", exact: true })
     .click();
   const loaded = page.waitForResponse(
     (response) =>

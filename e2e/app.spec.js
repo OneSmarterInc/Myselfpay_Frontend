@@ -82,7 +82,7 @@ test("state-only search works and optional filters apply independently", async (
     all.program_entries.length;
   await expect(
     page.getByRole("heading", {
-      name: `${total} facilit${total === 1 ? "y" : "ies"}`,
+      name: `${total} ${total === 1 ? "center" : "centers"}`,
       exact: true,
     }),
   ).toBeVisible();
@@ -108,7 +108,7 @@ test("the original homepage branding and journeys are restored", async ({
 }) => {
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "Find self-pay MRI and CT near you." }),
+    page.getByRole("heading", { name: "Find self-pay MRI and CT at imaging centers near you." }),
   ).toBeVisible();
   await expect(page.locator(".brand-logo")).toHaveAttribute("src", "/logo.png");
   await expect(page.locator(".welcome-steps .step-number")).toHaveCount(3);
@@ -138,19 +138,19 @@ test("original search, comparison and directory work with the DRF backend", asyn
     .click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: "Compare facilities" }),
+    page.getByRole("heading", { name: "Compare centers" }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Close dialog" }).click();
   await page.locator("#directory").click();
   await expect(
-    page.getByRole("heading", { name: /All imaging facilities/ }),
+    page.getByRole("heading", { name: /All imaging centers/ }),
   ).toBeVisible();
   await page.locator("#dirSearch").fill("Ohio");
-  await expect(page.locator("#dirCount")).toContainText(/Showing|No facilities/);
+  await expect(page.locator("#dirCount")).toContainText(/Showing|No centers/);
   await page.getByRole("button", { name: "Close dialog" }).click();
   await page.locator("#profile").click();
   await expect(
-    page.getByRole("heading", { name: "Find self-pay MRI and CT near you." }),
+    page.getByRole("heading", { name: "Find self-pay MRI and CT at imaging centers near you." }),
   ).toBeVisible();
   expect(errors).toEqual([]);
 });
@@ -188,7 +188,7 @@ test("expired cookies clear signed-in UI and permit sign-out", async ({
   await page.locator("#profile").click();
   await expect(page.locator("#profile")).toBeHidden();
   await expect(
-    page.getByRole("heading", { name: "Find self-pay MRI and CT near you." }),
+    page.getByRole("heading", { name: "Find self-pay MRI and CT at imaging centers near you." }),
   ).toBeVisible();
 });
 

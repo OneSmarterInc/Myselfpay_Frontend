@@ -41,7 +41,7 @@ describe("request page", () => {
     expect(html).toContain("<h1>Time confirmed</h1>");
     expect(html).toContain("Synthetic Imaging set your MRI knee without contrast for");
     expect(html).toContain("To change the time, call Synthetic Imaging.");
-    expect(html).toContain("Bring your imaging order and your reference code. The facility tells you anything else when it calls.");
+    expect(html).toContain("Bring your imaging order and your reference code. The center tells you anything else when it calls.");
     expect(html).toContain(">Directions<");
     expect(html).toContain("Call (555) 555-0100");
     expect(html).not.toContain("Add to calendar");

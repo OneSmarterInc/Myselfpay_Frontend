@@ -9,7 +9,7 @@ test('direct email portal link opens center login and verifies before dashboard 
  await page.goto('/center-login');
  await expect(page.getByRole('heading',{name:'Center login',exact:true})).toBeVisible();
  await expect(page.locator('#centerEmail')).toBeVisible();
- await expect(page.getByRole('heading',{name:'Find self-pay MRI and CT near you.'})).toHaveCount(0);
+ await expect(page.getByRole('heading',{name:'Find self-pay MRI and CT at imaging centers near you.'})).toHaveCount(0);
  for(const width of [390,1280]){await page.setViewportSize({width,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}
  await page.locator('#centerEmail').fill('center@example.test');
  await page.getByRole('button',{name:'Email me a code',exact:true}).click();

@@ -1,4 +1,4 @@
-// Builds a calendar file for a confirmed time. The time is the facility's local time, so the
+// Builds a calendar file for a confirmed time. The time is the center's local time, so the
 // event is written without a zone and opens at the same clock time in any calendar app.
 const WINDOWS = { morning: ["08:00", "12:00"], afternoon: ["12:00", "17:00"] };
 
@@ -43,7 +43,7 @@ export function calendarFile(request) {
     `DTEND:${end}`,
     `SUMMARY:${text((exam || "Imaging") + " at " + request.clinic_name)}`,
     `LOCATION:${text([request.clinic_name, request.location].filter(Boolean).join(", "))}`,
-    `DESCRIPTION:${text("Bring your imaging order and your reference code " + request.id + ". To change the time, call the facility" + (request.clinic_phone ? " at " + request.clinic_phone : "") + ".")}`,
+    `DESCRIPTION:${text("Bring your imaging order and your reference code " + request.id + ". To change the time, call the center" + (request.clinic_phone ? " at " + request.clinic_phone : "") + ".")}`,
     "END:VEVENT",
     "END:VCALENDAR",
   ];
