@@ -92,41 +92,36 @@ export function Drawer({ open, onClose, onNavigate, route, role, onSignOut, busy
   const links =
     role === "admin"
       ? [
-          ["overview", "Overview"],
-          ["admin-centers", "Centers and access"],
-          ["admin-audit", "Organization audit"],
+          ["overview", "Overview", ["overview"]],
+          ["admin-centers", "Centers and access", ["admin-centers"]],
+          ["admin-audit", "Organization audit", ["admin-audit"]],
         ]
       : role === "staff"
         ? [
-            ["overview", "Overview"],
-            ["requests", "Requests"],
-            ["availability", "Scheduling"],
-            ["audit", "Activity log"],
+            ["overview", "Requests", ["overview", "requests", "schedule", "request", "rescue", "estimate"]],
+            ["availability", "Scheduling", ["availability", "working-hours"]],
+            ["audit", "Activity log", ["audit"]],
           ]
         : [
-            ["overview", "Overview"],
-            ["inbox", "Inbox"],
-            ["availability", "Scheduling"],
-            ["self-pay-prices", "Self-pay prices"],
-            ["profiles", "Center profiles"],
-            ["pricing", "Price comparison"],
-            ["previous-scans", "Radiology count"],
-            ["staff", "Manage staff"],
-            ["audit", "Activity log"],
+            ["overview", "Requests", ["overview", "inbox", "requests", "schedule", "request", "rescue", "estimate"]],
+            ["self-pay-prices", "Prices", ["self-pay-prices", "pricing"]],
+            ["previous-scans", "Insights", ["previous-scans", "nearby-companies", "outreach", "market"]],
+            ["profiles", "My center", ["profiles", "working-hours", "availability"]],
+            ["staff", "Team and activity", ["staff", "audit"]],
           ];
   const navigation = (
       <nav aria-label="Center Pro pages">
-        {links.map(([id, label]) => (
+        {links.map(([id, label, routes]) => (
           <button
             key={id}
-            aria-current={route.split("/")[0] === id ? "page" : undefined}
-            className={route.split("/")[0] === id ? "active" : ""}
+            aria-current={routes.includes(route.split("/")[0]) ? "page" : undefined}
+            className={routes.includes(route.split("/")[0]) ? "active" : ""}
             onClick={() => {
               onClose();
               onNavigate(id);
             }}
           >
-            <Icon name={({overview:"overview",inbox:"inbox",requests:"inbox",availability:"calendar","self-pay-prices":"prices",profiles:"profile",pricing:"chart","previous-scans":"chart",staff:"staff",audit:"activity"})[id] || "profile"} /><span>{label}</span>
+            <Icon name={({overview:role==="admin"?"overview":"inbox",availability:"calendar","self-pay-prices":"prices",profiles:"profile","previous-scans":"chart",staff:"staff",audit:"activity"})[id] || "profile"} /><span>{label}</span>
           </button>
         ))}
         {onSignOut && !desktop && <button type="button" className="sidebar-signout" disabled={busy} onClick={onSignOut}><Icon name="signout" /> Sign out</button>}
@@ -175,9 +170,16 @@ export function Drawer({ open, onClose, onNavigate, route, role, onSignOut, busy
 }
 
 export function WorkspaceSections({ route, role }) {
-  const groups = [
-    ...(["staff", "owner"].includes(role) ? [{ label: "Scheduling", items: [["working-hours", "Working hours"]], aliases: ["availability"] }] : []),
-  ];
+  const groups = role === "owner" ? [
+    { label: "Requests", items: [["overview", "Overview"], ["inbox", "Inbox"], ["schedule", "Confirmed"]], aliases: ["requests"] },
+    { label: "Prices", items: [["self-pay-prices", "Self-pay prices"], ["pricing", "Current offers"]], aliases: [] },
+    { label: "Insights", items: [["previous-scans", "Radiology count"], ["nearby-companies", "Nearby companies"]], aliases: ["outreach", "market"] },
+    { label: "My center", items: [["profiles", "Profile"], ["working-hours", "Working hours"]], aliases: ["availability"] },
+    { label: "Team and activity", items: [["staff", "Staff"], ["audit", "Activity log"]], aliases: [] },
+  ] : role === "staff" ? [
+    { label: "Requests", items: [["overview", "Overview"], ["requests", "Requests"], ["schedule", "Confirmed"]], aliases: [] },
+    { label: "Scheduling", items: [["working-hours", "Working hours"]], aliases: ["availability"] },
+  ] : [];
   const group = groups.find(g => g.items.some(([path]) => path === route) || g.aliases.includes(route));
   if (!group || group.items.length < 2) return null;
   const active = route === "rescue" ? "requests" : route;
