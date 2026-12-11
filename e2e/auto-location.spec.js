@@ -13,7 +13,6 @@ for (const scenario of [
     page,
     context,
   }) => {
-    test.fixme(scenario.name === "overseas national fallback", "Quarantined 2026-12-11: nearest-first order breaks on bad demo coordinates. See e2e/QUARANTINE.md.");
     await context.grantPermissions(["geolocation"]);
     await context.setGeolocation({
       latitude: scenario.latitude,
@@ -74,7 +73,9 @@ for (const scenario of [
     await info.focus();
     await expect(page.getByRole("tooltip")).toBeVisible();
     const cards = await page.locator("article.card").evaluateAll(items => items.map(card => {
-      const match = card.textContent.match(/([\d,]+\.\d) miles away/);
+      // Read the distance from its own element. The card text runs the ZIP code straight into it, so a match on the whole card
+      // text would take "44122" and "7,943.7 miles away" as one number.
+      const match = [...card.querySelectorAll("*")].map(el => el.textContent.trim().match(/^([\d,]+\.\d) miles away$/)).find(Boolean);
       return {
         miles: match ? Number(match[1].replaceAll(",", "")) : Infinity,
         onRequest: /Price on request|Quote required/.test(card.textContent),
