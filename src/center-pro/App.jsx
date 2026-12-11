@@ -232,7 +232,7 @@ export default function App() {
         {isPublic ? (
           <PatientPage key={route} route={route} />
         ) : !session ? (
-          !error && <p role="status">Loading workspaceâ€¦</p>
+          !error && <p role="status">Loading workspace…</p>
         ) : route.startsWith("verify/") ? (
           <VerifyLink
             token={route.split("/")[1]}

@@ -395,7 +395,7 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
           disabled={busy}
           onChange={(e) => setConsent(e.target.checked)}
         />
-        Confirm these prices.
+        I confirm these are the self-pay prices my center will honor.
       </label>
       {error && (
         <p className="center-error" role="alert">

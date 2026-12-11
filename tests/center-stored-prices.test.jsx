@@ -16,7 +16,7 @@ describe("center portal price form stays focused on editing", () => {
   it("shows nothing extra when the center has no stored price", () => {
     const out = html(center({ mri: "Call for pricing" }));
     expect(out).not.toContain("Shown to patients now");
-    expect(out).toContain("Confirm these prices.");
+    expect(out).toContain("I confirm these are the self-pay prices my center will honor.");
     expect(out).toContain('type="checkbox"');
     expect(out).toContain("Submit prices for review");
   });

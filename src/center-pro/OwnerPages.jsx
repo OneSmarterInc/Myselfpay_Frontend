@@ -231,7 +231,7 @@ function OwnerList({ center, navigate, type }) {
 
           <div className="table-state" role="status">
 
-            Loading {pricing ? "offers" : "targets"}Ã¢â‚¬Â¦
+            Loading {pricing ? "offers" : "targets"}…
 
           </div>
 
@@ -501,7 +501,7 @@ function PriceDetails({ center, id, navigate }) {
 
       {offer.loading ? (
 
-        <p role="status">Loading offerÃ¢â‚¬Â¦</p>
+        <p role="status">Loading offer…</p>
 
       ) : offer.error ? (
 
@@ -613,6 +613,8 @@ function PriceDetails({ center, id, navigate }) {
 
                     </dl>
 
+                    <p className="muted">By confirming, I attest that this is the self-pay price my center will honor.</p>
+
                     <div className="actions">
 
                       <button
@@ -625,7 +627,7 @@ function PriceDetails({ center, id, navigate }) {
 
                       >
 
-                        {busy ? "SavingÃ¢â‚¬Â¦" : "Confirm price change"}
+                        {busy ? "Saving…" : "Confirm price change"}
 
                       </button>
 
@@ -831,7 +833,7 @@ function OutreachDetails({ center, id, navigate }) {
 
       {target.loading ? (
 
-        <p role="status">Loading targetÃ¢â‚¬Â¦</p>
+        <p role="status">Loading target…</p>
 
       ) : target.error ? (
 
@@ -925,7 +927,7 @@ function OutreachDetails({ center, id, navigate }) {
 
                   <button className="primary" disabled={busy}>
 
-                    {busy ? "SavingÃ¢â‚¬Â¦" : "Save activity"}
+                    {busy ? "Saving…" : "Save activity"}
 
                   </button>
 
@@ -983,7 +985,7 @@ function History({ center, path, refresh, pricing = false }) {
 
         <div className="table-state" role="status">
 
-          Loading historyÃ¢â‚¬Â¦
+          Loading history…
 
         </div>
 
@@ -1033,7 +1035,7 @@ function History({ center, path, refresh, pricing = false }) {
 
                     {pricing
 
-                      ? `${money(row.old_price)} Ã¢â€ â€™ ${money(row.new_price)}`
+                      ? `${money(row.old_price)} → ${money(row.new_price)}`
 
                       : activityLabels[row.kind]}
 

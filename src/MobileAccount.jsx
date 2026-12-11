@@ -221,7 +221,7 @@ export default function MobileAccount({
           </button>
           {!challenge && (
             <p className="small muted mobile-consent-note">
-              Message and data rates may apply. We use your number only for this request. <a href={/MySelfPay(?:Android|iOS)\//.test(navigator.userAgent) ? "#privacy-terms" : "/privacy-terms"}>Terms &amp; Privacy</a>
+              Message and data rates may apply. We use your number to send your sign-in code and so the facility can call you. <a href={/MySelfPay(?:Android|iOS)\//.test(navigator.userAgent) ? "#privacy-terms" : "/privacy-terms"}>Terms &amp; Privacy</a>
             </p>
           )}
         </fieldset>

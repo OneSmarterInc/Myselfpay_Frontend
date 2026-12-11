@@ -19,7 +19,7 @@ export default function Audit({center}) {
     <div className="actions"><button type="submit" className="primary" disabled={loading}>Apply dates</button><button type="button" onClick={clear} disabled={loading||(!from&&!to&&!dates.from&&!dates.to)}>Clear</button></div>
     <label>Rows per page<select value={size} onChange={event=>{setSize(Number(event.target.value));setPage(1)}}><option value={10}>10</option><option value={20}>20</option></select></label>
    </form>
-   {loading?<div className="table-state" role="status">Loading activityâ€¦</div>:error?<Alert error>{error}</Alert>:data&&!data.count?<div className="table-state">{dates.from||dates.to?'No activity in this date range.':'No activity yet.'}</div>:data&&<>
+   {loading?<div className="table-state" role="status">Loading activity…</div>:error?<Alert error>{error}</Alert>:data&&!data.count?<div className="table-state">{dates.from||dates.to?'No activity in this date range.':'No activity yet.'}</div>:data&&<>
     <table><thead><tr><th>Time</th><th>Performed by</th><th>Activity and details</th></tr></thead><tbody>{data.results.map(row=><tr key={row.id}>
      <td data-label="Time">{dateTime(row.created_at,center.timezone)}</td>
      <td data-label="Performed by"><span>{row.performed_by||'Not recorded'}</span>{row.actor_email&&row.actor_email!==row.performed_by&&<span className="cell-note">{row.actor_email}</span>}</td>

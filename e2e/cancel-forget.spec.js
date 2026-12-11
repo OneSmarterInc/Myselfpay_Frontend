@@ -48,7 +48,7 @@ test("closed requests show why and offer no Cancel button", async ({ page }) => 
   await expect(page.getByRole("button", { name: "Cancel request", exact: true })).toHaveCount(0);
 });
 
-test("Forget me texts a code, then deletes the account and signs out", async ({ page }) => {
+test("Delete my account texts a code, then deletes the account and signs out", async ({ page }) => {
   const calls = [];
   await signedIn(page, () => []);
   await page.route("**/api/account/forget", (r) => {
@@ -58,10 +58,10 @@ test("Forget me texts a code, then deletes the account and signs out", async ({ 
   });
   await page.goto("/#dashboard");
   await page.getByRole("button", { name: "My profile", exact: true }).click();
-  await page.getByRole("button", { name: "Forget me", exact: true }).click();
-  await page.getByRole("button", { name: "Text me a code" }).click();
-  await page.getByLabel("6-digit code we texted you").fill("123456");
-  await page.getByRole("button", { name: "Delete my account" }).click();
-  await expect(page.getByText("Your account and requests are deleted.")).toBeVisible();
+  await page.getByRole("button", { name: "Delete my account", exact: true }).click();
+  await page.getByRole("button", { name: "Send verification code" }).click();
+  await page.getByLabel("Verification code").fill("123456");
+  await page.getByRole("button", { name: "Permanently delete account" }).click();
+  await expect(page.getByText("Your account has been deleted.")).toBeVisible();
   expect(calls).toEqual([{}, { verification_id: "v1", code: "123456" }]);
 });
