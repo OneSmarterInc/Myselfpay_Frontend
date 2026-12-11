@@ -6,8 +6,7 @@ test.use({
   userAgent:
     "Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36 MySelfPayAndroid/1.0.10",
 });
-// QUARANTINED 2026-12-11: stale after the Dec 10 redesign. See e2e/QUARANTINE.md.
-test.fixme("app information pages retain navigation, readable layout and no footer", async ({
+test("app information pages retain navigation, readable layout and no footer", async ({
   page,
 }) => {
   const errors = [];
@@ -42,11 +41,9 @@ test.fixme("app information pages retain navigation, readable layout and no foot
         .toBe(true);
     }
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.screenshot({
-      path: `../tmp/apk110-${route}.png`,
-      fullPage: true,
-    });
-    await page.getByRole("button", { name: "Back", exact: true }).click();
+    // The page keeps the app menu and search buttons in its header. The Android back gesture returns home.
+    await expect(page.getByRole("button", { name: "Open navigation", exact: true })).toBeVisible();
+    await page.goBack();
     await expect(
       page.getByRole("heading", { name: "Imaging options. Clearer prices." }),
     ).toBeVisible();
@@ -64,7 +61,6 @@ test("circular loading appears for pending data and clears on success and failur
   });
   await page.goto("/");
   await expect(page.locator(".native-loading")).toBeVisible();
-  await page.screenshot({ path: "../tmp/apk110-data-loading.png" });
   release();
   await expect(page.locator(".native-loading")).toHaveCount(0);
   await page.route("**/about/", (r) =>
@@ -83,8 +79,7 @@ test("circular loading appears for pending data and clears on success and failur
   ).toBeVisible();
 });
 
-// QUARANTINED 2026-12-11: stale after the Dec 10 redesign. See e2e/QUARANTINE.md.
-test.fixme("focused search field stays visible above a keyboard-sized viewport", async ({
+test("focused search field stays visible above a keyboard-sized viewport", async ({
   page,
 }) => {
   await page.goto("/");
@@ -102,7 +97,9 @@ test.fixme("focused search field stays visible above a keyboard-sized viewport",
       return r.y >= 60 && r.y + r.height <= 450;
     })
     .toBe(true);
+  // The Quick Searches button only shows once the filters are closed, so it never overlaps the field being edited.
   await expect(page.locator(".native-chat-fab")).toBeHidden();
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.locator(".native-chat-fab")).toBeVisible();
+  await expect(page.locator("#location")).toBeVisible();
+  await expect(page.locator(".native-chat-fab")).toBeHidden();
 });
