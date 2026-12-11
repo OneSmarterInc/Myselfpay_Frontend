@@ -6,9 +6,6 @@ replacement passes.
 
 | Group | File | Test | What changed |
 |---|---|---|---|
-| Home and search | `auto-location.spec.js` | explicit Ohio and California selection (2 tests) | The "Search changed" notice is not shown |
-| Home and search | `near-location-choice.spec.js` | missing saved ZIP opens My profile | Profile page layout changed |
-| Home and search | `search-inputs.spec.js` | body is informational, miles are statewide | Search response wait never fires |
 | Android shell | `native-app.spec.js` | Android theme and search actions; Android menu exposes dashboard (2 tests) | Menu and header targets changed |
 | Android shell | `native-reliability.spec.js` | information pages navigation; focused search field (2 tests) | "Back" button and chat button targets changed |
 | Center portal | `center-inbox.spec.js` | inbox statuses, request preview, login explanation, staff note (4 tests) | Old center workspace. Replace with specs for the new center API |

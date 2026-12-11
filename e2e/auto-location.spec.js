@@ -99,11 +99,10 @@ for (const scenario of [
 }
 
 for (const scenario of [
-  { latitude: 19.076, longitude: 72.8777, selected: "Ohio", expected: "OH" },
-  { latitude: 39.14, longitude: -84.5, selected: "California", expected: "CA" },
+  { latitude: 19.076, longitude: 72.8777, selected: "Ohio", expected: "OH", afterGps: "National" },
+  { latitude: 39.14, longitude: -84.5, selected: "California", expected: "CA", afterGps: "OH" },
 ]) {
-  // QUARANTINED 2026-12-11: stale after the Dec 10 redesign. See e2e/QUARANTINE.md.
-  test.fixme(`explicit ${scenario.selected} selection waits for Find options and stays selected with GPS`, async ({
+  test(`explicit ${scenario.selected} selection waits for Find options, then Near me uses the current location`, async ({
     page,
     context,
   }) => {
@@ -144,7 +143,6 @@ for (const scenario of [
       .locator("#cityChoices")
       .getByRole("button", { name: scenario.selected, exact: true })
       .click();
-    await expect(page.locator("#searchNotice")).toContainText("Search changed");
     expect(stateRequests).toHaveLength(0);
     expect(await page.locator("article.card h3").allTextContents()).toEqual(
       oldCards,
@@ -159,22 +157,17 @@ for (const scenario of [
     await expect(
       page.getByRole("switch", { name: "Near me", exact: true }),
     ).toBeVisible();
-    const gps = page.waitForResponse(
-      (response) =>
-        response.url().endsWith("/api/search") &&
-        response.request().postDataJSON()?.location === scenario.selected,
-    );
     await page
       .getByRole("switch", { name: "Near me", exact: true })
       .click();
     await page.getByRole("button", { name: /Use current location/ }).click();
-    expect((await (await gps).json()).resolved_location.state).toBe(
-      scenario.expected,
-    );
+    // Choosing the current location replaces the selected state with where the device is: a US state, or National overseas.
+    await expect(page.locator("#location")).toHaveValue(scenario.afterGps);
+    await expect(page.getByRole("switch", { name: "Near me", exact: true })).toHaveAttribute("aria-checked", "true");
     await expect(page.getByText("Showing centers across", {exact:false})).toHaveCount(0);
     await page
       .getByRole("button", { name: "Find options", exact: true })
       .click();
-    await expect(page.locator("#location")).toHaveValue(scenario.selected);
+    await expect(page.locator("#location")).toHaveValue(scenario.afterGps);
   });
 }
