@@ -1,0 +1,48 @@
+/* Appointment request styling loads only with the booking flow. */
+.app-root:not(.native-app) #modal.booking-flow-dialog{width:min(680px,calc(100vw - 32px));height:min(740px,88dvh);max-height:88dvh;padding:0;border:1px solid #dce4ed;border-radius:14px;background:#f5f7fa;overflow:hidden;color:#263d55}
+.app-root:not(.native-app) #modal.booking-flow-dialog>.modal-body{display:flex;flex:1;min-height:0;padding:0;overflow:hidden;background:#f5f7fa}
+.app-root:not(.native-app) .booking-flow-dialog .pdf-booking-flow{display:flex;flex-direction:column;width:100%;min-height:0;flex:1;color:#263d55}
+.app-root:not(.native-app) .booking-flow-dialog .flow-topbar{position:static;flex:none;display:grid;grid-template-columns:auto minmax(0,1fr) 32px;gap:16px;padding:12px 18px;min-height:58px;border-bottom:1px solid #dfe6ee;background:#fff}
+.app-root:not(.native-app) .booking-flow-dialog .flow-topbar h2{font-size:19px;font-weight:650;letter-spacing:-.02em;line-height:1.35;margin:0}
+.app-root:not(.native-app) .booking-flow-dialog .flow-back{width:auto;min-width:0;height:32px;min-height:32px;font-size:12px;font-weight:500;white-space:nowrap;color:#526b84!important}
+.app-root:not(.native-app) .booking-flow-dialog .flow-close{width:32px;height:32px;min-height:32px;font-size:22px;border-radius:6px;color:#5f748a!important}
+.app-root:not(.native-app) .booking-flow-dialog .flow-form{flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden;margin:0}
+.app-root:not(.native-app) .booking-flow-dialog .flow-content{flex:1;min-height:0;padding:16px 18px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a8b5c4 #f5f7fa}
+.app-root:not(.native-app) .booking-flow-dialog .flow-card,.app-root:not(.native-app) .booking-flow-dialog .time-choice-panel{padding:16px 18px;margin:0 0 14px;border:1px solid #dce4ed;border-radius:10px;background:#fff}
+.app-root:not(.native-app) .booking-flow-dialog .flow-clinic h3{font-size:17px;line-height:1.4;font-weight:600;letter-spacing:-.01em;margin:0 0 6px}
+.app-root:not(.native-app) .booking-flow-dialog .flow-clinic p{font-size:12px;line-height:1.65;color:#61778d;margin:5px 0 0}
+.app-root:not(.native-app) .booking-flow-dialog .time-choice-panel h3{font-size:16px;font-weight:600;line-height:1.5;letter-spacing:0;margin:0 0 5px}
+.app-root:not(.native-app) .booking-flow-dialog .time-choice-panel h3 span{font-size:12px;font-weight:400;color:#64788d}
+.app-root:not(.native-app) .booking-flow-dialog .time-choice-panel>p{font-size:11px;line-height:1.6;margin:0 0 12px;color:#64788d}
+.app-root:not(.native-app) .booking-flow-dialog .time-choice-rows{gap:7px;margin-top:12px}
+.app-root:not(.native-app) .booking-flow-dialog .time-choice-row{grid-template-columns:92px minmax(0,1fr) minmax(0,1fr);gap:8px}
+.app-root:not(.native-app) .booking-flow-dialog .time-choice-row>strong{font-size:12px;font-weight:600;color:#405971}
+.app-root:not(.native-app) .booking-flow-dialog .time-choice-row button{min-height:46px;padding:7px 8px;font-size:12px;font-weight:500;border-radius:7px;border:1px solid #ced9e5;background:#fff;color:#344e69;gap:3px}
+.app-root:not(.native-app) .booking-flow-dialog .time-choice-row button small{font-size:10px;line-height:1.4;font-weight:400;opacity:1;color:#65798e}
+.app-root:not(.native-app) .booking-flow-dialog .time-choice-row button:hover:not(:disabled){border-color:#9eafc2;background:#f5f8fb}
+.app-root:not(.native-app) .booking-flow-dialog .time-choice-row button[aria-pressed=true]{background:#faedf1;border-color:#ae1932;color:#9e1830;font-weight:600}
+.app-root:not(.native-app) .booking-flow-dialog .time-choice-row button[aria-pressed=true] small{color:#9e1830}
+.app-root:not(.native-app) .booking-flow-dialog .flow-help{font-size:11px;line-height:1.65;color:#64788d;margin:10px 0 14px}
+.app-root:not(.native-app) .booking-flow-dialog .flow-label{font-size:12px;font-weight:600}
+.app-root:not(.native-app) .booking-flow-dialog input:not([type=checkbox]),.app-root:not(.native-app) .booking-flow-dialog select{min-height:40px;padding:9px 11px;font-size:14px;border-radius:6px;border-color:#ced9e5;margin:7px 0 12px}
+.app-root:not(.native-app) .booking-flow-dialog .flow-consent{font-size:12px;line-height:1.6}
+.app-root:not(.native-app) .booking-flow-dialog .flow-bottom-action{position:static;flex:none;margin:0;padding:12px 18px;border-top:1px solid #dfe6ee;background:#fff}
+.app-root:not(.native-app) .booking-flow-dialog #bookingSubmit{min-height:42px;padding:10px 14px;border-radius:7px;font-size:13px;line-height:1.5;font-weight:600}
+.app-root:not(.native-app) .booking-flow-dialog #bookingSubmit:disabled{opacity:1;background:#e4e9ef!important;border-color:#d9e1ea!important;color:#66788a!important;cursor:not-allowed}
+.app-root:not(.native-app) .booking-flow-dialog .flow-send-hint{font-size:11px;line-height:1.5;color:#6a7c90;margin:7px 0 0}
+.app-root:not(.native-app) .booking-flow-dialog :is(button,input,summary):focus-visible{outline:2px solid #ac1931;outline-offset:3px}
+@media(max-width:600px){
+.app-root:not(.native-app) #modal.booking-flow-dialog{width:calc(100vw - 16px);height:94dvh;max-height:94dvh;margin:auto;border:1px solid #dce4ed;border-radius:12px}
+.app-root:not(.native-app) .booking-flow-dialog .flow-topbar{grid-template-columns:auto minmax(0,1fr) 44px;gap:10px;padding:10px 14px}
+.app-root:not(.native-app) .booking-flow-dialog .flow-topbar h2{font-size:16px}
+.app-root:not(.native-app) .booking-flow-dialog .flow-back{font-size:11px;min-height:44px}
+.app-root:not(.native-app) .booking-flow-dialog .flow-close{width:44px;height:44px;min-height:44px}
+.app-root:not(.native-app) .booking-flow-dialog .flow-content{padding:14px}
+.app-root:not(.native-app) .booking-flow-dialog .flow-card,.app-root:not(.native-app) .booking-flow-dialog .time-choice-panel{padding:14px}
+.app-root:not(.native-app) .booking-flow-dialog .time-choice-row{grid-template-columns:72px minmax(0,1fr) minmax(0,1fr);gap:6px}
+.app-root:not(.native-app) .booking-flow-dialog .time-choice-row>strong{font-size:11px}
+.app-root:not(.native-app) .booking-flow-dialog .time-choice-row button{font-size:11px;min-height:48px;padding:7px 4px}
+.app-root:not(.native-app) .booking-flow-dialog input:not([type=checkbox]){font-size:16px;min-height:44px}
+.app-root:not(.native-app) .booking-flow-dialog .flow-bottom-action{padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+.app-root:not(.native-app) .booking-flow-dialog #bookingSubmit{min-height:44px;font-size:12px}
+}

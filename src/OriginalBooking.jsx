@@ -1,3 +1,4 @@
+import "./booking-request.css";
 import { useEffect, useRef, useState } from "react";
 import { api } from "./api.js";
 import { OTPInput, TimeSlotPicker } from "./BookingControls.jsx";
