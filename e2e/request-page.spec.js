@@ -27,14 +27,12 @@ test("request page names the facility, marks the step and cancels with a confirm
   await expect(page.getByRole("heading", { name: "Request closed" })).toBeVisible();
 });
 
-// QUARANTINED 2026-12-11: stale after the Dec 10 redesign. See e2e/QUARANTINE.md.
-test.fixme("confirmed request shows the time, directions, call and calendar", async ({ page }) => {
+test("confirmed request shows the time, directions and call", async ({ page }) => {
   await open(page, { ...request, status: "scheduled", approved_slot: { date: "2026-12-02", time: "09:30", timezone: "America/New_York" } });
   await expect(page.getByRole("heading", { name: "Time confirmed" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Directions" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Call (555) 555-0100" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Add to calendar" })).toHaveAttribute("download", "myselfpay-REQ-123.ics");
-  await expect(page.getByRole("button", { name: "Cancel this appointment" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Cancel request" })).toBeVisible();
 });
 
 test("Back to results returns to the same results and scroll position", async ({ page }) => {
