@@ -1,0 +1,69 @@
+/* Pricing workspace: align the editor and hospital comparison. */
+.center-pro-root.workspace-layout:is(:has(.cw-price-form),:has(.center-chr-comparison)) .workspace-sections{gap:20px;margin-bottom:18px;padding-bottom:0}
+.center-pro-root.workspace-layout:is(:has(.cw-price-form),:has(.center-chr-comparison)) .workspace-sections a{background:transparent;border-radius:0;border-bottom:2px solid transparent;min-height:42px;padding:8px 2px}
+.center-pro-root.workspace-layout:is(:has(.cw-price-form),:has(.center-chr-comparison)) .workspace-sections a[aria-current="page"]{background:transparent;color:#192b3e;border-bottom-color:#b31632}
+.center-pro-root.workspace-layout .cw-price-form{padding:0;margin:0;max-width:none}
+.center-pro-root.workspace-layout .center-workspace:has(.cw-price-form){border:1px solid var(--line);border-radius:10px;padding:20px;background:#fff}
+.center-pro-root.workspace-layout .cw-exam-toolbar{margin:0 0 16px;gap:10px;border:0;padding:0}
+.center-pro-root.workspace-layout .cw-exam-toolbar label{font-size:12px;max-width:340px;gap:6px}
+.center-pro-root.workspace-layout .cw-exam-toolbar input,.center-pro-root.workspace-layout .cw-exam-toolbar button{min-height:38px;height:38px;font-size:13px;border-radius:6px}
+.center-pro-root.workspace-layout .cw-price-grid{display:block;max-width:none;margin:0;overflow-x:auto}
+.center-pro-root.workspace-layout .cw-price-table{width:100%;max-width:none;border:1px solid var(--line);border-collapse:separate;border-spacing:0;border-radius:8px;overflow:hidden;table-layout:fixed}
+.center-pro-root.workspace-layout .cw-price-table th,.center-pro-root.workspace-layout .cw-price-table td{padding:9px 12px;font-size:12px;border-bottom:1px solid var(--line)}
+.center-pro-root.workspace-layout .cw-price-table thead th{font-size:11px;line-height:1.5;background:#f5f7fa;color:#526277;font-weight:600}
+.center-pro-root.workspace-layout .cw-price-table tbody th{background:#fafbfc;font-weight:600}
+.center-pro-root.workspace-layout .cw-price-table tbody tr:last-child>*{border-bottom:0}
+.center-pro-root.workspace-layout .cw-money{max-width:none;border-radius:6px;min-height:36px}
+.center-pro-root.workspace-layout .cw-money input{height:34px;min-height:34px;font-size:13px;font-variant-numeric:tabular-nums;padding:6px 9px;text-align:right}
+.center-pro-root.workspace-layout .cw-money i{font-size:12px;color:#657286}
+.center-pro-root.workspace-layout .cw-price-hint{font-size:11px;line-height:1.6;margin:12px 0 0;color:#5d6b7d;max-width:100%}
+.center-pro-root.workspace-layout .cw-price-footer{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);gap:12px}
+.center-pro-root.workspace-layout .cw-price-consent{font-size:12px;line-height:1.6;gap:8px}
+.center-pro-root.workspace-layout .cw-price-footer button{min-height:38px;font-size:12px;padding:9px 14px;border-radius:6px}
+.center-pro-root.workspace-layout .cw-price-footer .cw-subtle{font-size:11px;line-height:1.5}
+.center-pro-root.workspace-layout .center-chr-comparison .hospital-comparison{padding:22px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-heading{margin-bottom:18px}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-heading h2{font-size:20px;line-height:1.35;letter-spacing:-.02em;margin:0 0 6px}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-heading p{font-size:12px;line-height:1.6;max-width:85ch;margin:0}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-chart{margin:14px 0 18px}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-range{grid-template-columns:220px minmax(0,1fr);gap:16px;margin:10px 0}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-range-label{font-size:12px;line-height:1.5}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-track{height:26px;background:#edf0f3;border-radius:4px}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-range-fill{top:6px;height:14px}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-marker-heading,.center-pro-root.workspace-layout .center-chr-comparison .hc-axis{margin-left:236px;font-size:10px}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-marker-heading span{font-size:11px;padding:5px 8px}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-caveat{font-size:11px;line-height:1.6;margin:14px 0;color:#5d6b7d}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-list-heading{margin:16px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-list-heading h3{font-size:14px;margin:0}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-hospital-table{font-size:12px}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-hospital-table th,.center-pro-root.workspace-layout .center-chr-comparison .hc-hospital-table td{padding:10px 12px;font-size:12px;border-bottom:1px solid var(--line)}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-hospital-table thead th{background:#f5f7fa;font-size:11px;color:#526277}
+@media(max-width:600px){
+.center-pro-root.workspace-layout .cw-price-table{min-width:640px;display:table}
+.center-pro-root.workspace-layout .cw-price-grid{max-width:100%}
+.center-pro-root.workspace-layout .cw-price-hint{max-width:calc(100vw - 100px)}
+.center-pro-root.workspace-layout .cw-money input,.center-pro-root.workspace-layout .cw-exam-toolbar input{font-size:16px;min-height:44px;height:44px}
+.center-pro-root.workspace-layout .cw-exam-toolbar button,.center-pro-root.workspace-layout .cw-price-footer button{min-height:44px;height:auto}
+.center-pro-root.workspace-layout .center-chr-comparison .hospital-comparison{padding:16px}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-range{grid-template-columns:1fr;gap:6px}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-marker-heading,.center-pro-root.workspace-layout .center-chr-comparison .hc-axis{margin-left:0}
+}
+
+/* Keep the editor out of shared form/table responsive layouts. */
+.center-pro-root.workspace-layout .cw-price-form{display:block;width:100%;min-width:0;grid-column:1 / -1}
+.center-pro-root.workspace-layout .cw-exam-toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;width:100%;max-width:none}
+.center-pro-root.workspace-layout .cw-exam-toolbar label{width:auto;flex:1 1 240px;padding:0;border:0}
+.center-pro-root.workspace-layout .cw-price-consent{display:flex;align-items:center;flex:1 1 300px;max-width:none;width:auto}
+.center-pro-root.workspace-layout .cw-price-footer{display:flex;flex-wrap:wrap;align-items:center}
+.center-pro-root.workspace-layout .cw-price-footer .cw-subtle{flex-basis:100%}
+.center-pro-root.workspace-layout .cw-price-table thead{display:table-header-group}
+.center-pro-root.workspace-layout .cw-price-table tbody{display:table-row-group}
+.center-pro-root.workspace-layout .cw-price-table tr{display:table-row}
+.center-pro-root.workspace-layout .cw-price-table th,.center-pro-root.workspace-layout .cw-price-table td{display:table-cell;width:auto}
+.center-pro-root.workspace-layout .cw-price-table td::before{display:none}
+@media(max-width:600px){
+.center-pro-root.workspace-layout .cw-price-table{min-width:680px}
+.center-pro-root.workspace-layout .cw-price-table tr{padding:0;border:0}
+.center-pro-root.workspace-layout .cw-price-table thead{position:static;width:auto;height:auto;clip:auto;clip-path:none;overflow:visible}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-hospital-table td{overflow-wrap:normal;word-break:normal}
+}
