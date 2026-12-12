@@ -67,3 +67,28 @@
 .center-pro-root.workspace-layout .cw-price-table thead{position:static;width:auto;height:auto;clip:auto;clip-path:none;overflow:visible}
 .center-pro-root.workspace-layout .center-chr-comparison .hc-hospital-table td{overflow-wrap:normal;word-break:normal}
 }
+
+/* Remove duplicate card insets and unused form divider above the price editor. */
+.center-pro-root.workspace-layout .center-workspace:has(.cw-price-form){padding:0;border:0;background:transparent}
+.center-pro-root.workspace-layout .center-workspace .cw-profile-card:has(.cw-price-form){padding:14px 16px;margin:0;border:1px solid var(--line);border-radius:10px}
+.center-pro-root.workspace-layout .center-workspace .cw-price-form{margin-top:0;padding-top:0;border-top:0}
+.center-pro-root.workspace-layout .center-workspace .cw-exam-toolbar{margin-top:0;margin-bottom:10px}
+.center-pro-root.workspace-layout .center-chr-comparison .hospital-comparison{padding:16px 20px}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-heading{margin-bottom:10px}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-heading h2{font-size:18px;margin-bottom:4px}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-chart{margin:8px 0 10px}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-marker-heading{height:23px;margin-bottom:5px}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-range{margin:6px 0;gap:12px;grid-template-columns:190px minmax(0,1fr)}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-range-label{font-size:11px;line-height:1.4}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-track{height:22px}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-range-fill{top:5px;bottom:5px;height:12px}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-marker-heading,.center-pro-root.workspace-layout .center-chr-comparison .hc-axis{margin-left:202px}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-axis{margin-top:6px}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-caveat{margin:10px 0;line-height:1.5}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-list-heading{margin-top:10px;padding-top:10px}
+@media(max-width:600px){
+.center-pro-root.workspace-layout .center-chr-comparison .hospital-comparison{padding:14px}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-range{grid-template-columns:1fr;gap:4px;margin:10px 0}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-marker-heading{height:auto}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-marker-heading,.center-pro-root.workspace-layout .center-chr-comparison .hc-axis{margin-left:0}
+}
