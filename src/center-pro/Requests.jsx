@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import "./requests-polish.css";
 import { requestQuery } from "./api.js";
 import { useResource } from "./useResource.js";
 import { Alert, Pagination, Status, dateTime } from "./components.jsx";
@@ -30,7 +31,7 @@ export default function Requests({ center, navigate, initialStatus = "" }) {
     setPage(1);
   };
   return (
-    <>
+    <div className="center-requests">
       <div className="incoming-status-tabs" role="group" aria-label="Request status">
         {[["","All requests"],["pending","Needs scheduling"],["confirmed","Confirmed"],["closed","Closed"]].map(([value,label])=><button type="button" key={value} aria-pressed={status===value} onClick={()=>{setStatus(value);setPage(1)}}>{label}</button>)}
       </div>
@@ -134,6 +135,6 @@ export default function Requests({ center, navigate, initialStatus = "" }) {
           />
         )}
       </section>
-    </>
+    </div>
   );
 }

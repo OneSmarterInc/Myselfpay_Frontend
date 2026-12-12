@@ -1,0 +1,30 @@
+/* Shared Inbox and Confirmed presentation. */
+.center-pro-root.workspace-layout:has(.center-requests) .workspace-sections{gap:20px;padding-bottom:0;margin-bottom:18px}
+.center-pro-root.workspace-layout:has(.center-requests) .workspace-sections a{min-height:42px;padding:8px 2px;border-radius:0;border-bottom:2px solid transparent;background:transparent}
+.center-pro-root.workspace-layout:has(.center-requests) .workspace-sections a[aria-current="page"]{color:#192b3e;background:transparent;border-bottom-color:#b31632}
+.center-pro-root.workspace-layout .center-requests .incoming-status-tabs{gap:4px;padding:4px;margin-bottom:16px;background:#e9edf2;display:flex;width:fit-content;max-width:100%;border-radius:8px}
+.center-pro-root.workspace-layout .center-requests .incoming-status-tabs button{font-size:12px;font-weight:500;min-height:36px;padding:8px 14px;border:1px solid transparent;border-radius:6px;background:transparent;color:#526277}
+.center-pro-root.workspace-layout .center-requests .incoming-status-tabs button[aria-pressed="true"]{background:#fff;border-color:#dce2e9;color:#192b3e;font-weight:650}
+.center-pro-root.workspace-layout .center-requests .incoming-status-tabs button:hover{background:#f8f9fb;color:#192b3e}
+.center-pro-root.workspace-layout .center-requests .data-panel{padding:0;border-radius:10px;overflow:hidden}
+.center-pro-root.workspace-layout .center-requests .filters{display:grid;grid-template-columns:minmax(200px,1fr) minmax(140px,200px) minmax(110px,140px);gap:14px;padding:18px 20px;margin:0;border-bottom:1px solid var(--line);background:#fafbfc;align-items:end}
+.center-pro-root.workspace-layout .center-requests .filters label{font-size:12px;line-height:1.4;gap:6px;min-width:0;display:flex;flex-direction:column;color:#526277;font-weight:600}
+.center-pro-root.workspace-layout .center-requests .filters input,.center-pro-root.workspace-layout .center-requests .filters select{width:100%;min-height:38px;height:38px;font-size:13px;padding:8px 10px;border-radius:6px;background:#fff;color:#192b3e}
+.center-pro-root.workspace-layout .center-requests .table-state{padding:32px 20px;min-height:0;text-align:center}
+.center-pro-root.workspace-layout .center-requests .table-state h2{font-size:17px;line-height:1.4;margin:0 0 6px}
+.center-pro-root.workspace-layout .center-requests .table-state p{font-size:13px;color:#5d6b7d;margin:0 auto 16px;line-height:1.5}
+.center-pro-root.workspace-layout .center-requests button{min-height:36px;padding:7px 12px;font-size:12px;border-radius:6px}
+.center-pro-root.workspace-layout .center-requests .pagination{padding:12px 20px;font-size:12px;margin:0;border-top:1px solid var(--line)}
+.center-pro-root.workspace-layout .center-requests table{font-size:13px}
+.center-pro-root.workspace-layout .center-requests thead th{font-size:11px;font-weight:650;background:#f7f9fb;padding:12px 20px}
+.center-pro-root.workspace-layout .center-requests tbody td{padding:14px 20px;vertical-align:middle}
+.center-pro-root.workspace-layout .center-requests .cell-note{font-size:12px;margin-top:4px}
+@media(max-width:600px){
+.center-pro-root.workspace-layout .center-requests .incoming-status-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+.center-pro-root.workspace-layout .center-requests .filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:16px;gap:12px}
+.center-pro-root.workspace-layout .center-requests .filters label:first-child{grid-column:1 / -1}
+.center-pro-root.workspace-layout .center-requests .filters input,.center-pro-root.workspace-layout .center-requests .filters select{height:44px;font-size:16px}
+.center-pro-root.workspace-layout .center-requests button,.center-pro-root.workspace-layout .center-requests .incoming-status-tabs button{min-height:44px}
+.center-pro-root.workspace-layout .center-requests .table-state{padding:28px 16px}
+.center-pro-root.workspace-layout .center-requests .pagination{padding:12px 16px}
+}
