@@ -1,0 +1,14 @@
+/* Stable portal chrome: independent of which route or data has loaded. */
+html:has(.center-pro-root.workspace-layout){scrollbar-gutter:stable}
+.center-pro-root.workspace-layout{overflow-anchor:none}
+.center-pro-root.workspace-layout:not(.native-center) main.shell{padding-top:10px;margin-top:0}
+.center-pro-root.workspace-layout main.shell .workspace-sections{display:flex;align-items:center;gap:20px;min-height:42px;margin:0 0 14px;padding:0;border-bottom:1px solid var(--line)}
+.center-pro-root.workspace-layout main.shell .workspace-sections a{box-sizing:border-box;display:inline-flex;align-items:center;min-height:42px;padding:8px 2px;border-radius:0;border:0;border-bottom:2px solid transparent;background:transparent;color:#526277;font-size:13px;font-weight:500;line-height:1.4;text-decoration:none;transition:none}
+.center-pro-root.workspace-layout main.shell .workspace-sections a:hover{background:transparent;color:#192b3e;border-bottom-color:#c2cbd5}
+.center-pro-root.workspace-layout main.shell .workspace-sections a[aria-current="page"]{background:transparent;color:#192b3e;border-bottom-color:#b31632;font-weight:650}
+@media(max-width:600px){
+.center-pro-root.workspace-layout:not(.native-center) main.shell{padding-top:8px}
+.center-pro-root.workspace-layout main.shell .workspace-sections{gap:18px;margin-bottom:12px}
+.center-pro-root.workspace-layout main.shell .workspace-sections a{min-height:44px}
+}
+@media print{.center-pro-root.workspace-layout:not(.native-center) main.shell{padding-top:0}}

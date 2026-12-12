@@ -13,9 +13,10 @@ import './overview-polish.css';
 import './pricing-polish.css';
 import './directory-polish.css';
 import './settings-polish.css';
+import './workspace-chrome.css';
 import Icon from "./Icon.jsx";
 import { activityLabel, activityCategory, activityDetails } from "./activity.js";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { api } from "./api.js";
 import { useResource } from "./useResource.js";
 import { Alert, Drawer, Pagination, WorkspaceSections, dateTime } from "./components.jsx";
@@ -52,6 +53,9 @@ export default function App() {
     [busy, setBusy] = useState(false);
   const [logoutOpen,setLogoutOpen]=useState(false),[logoutError,setLogoutError]=useState("");
   const center = session?.centers.find((c) => String(c.id) === centerId);
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [route, centerId]);
   const isPublic = /^(patient|referral)\//.test(route);
   const admin = session?.user?.is_admin;
   function chooseCenter(id) {
@@ -62,7 +66,6 @@ export default function App() {
     location.hash = "center-pro/" + path;
     setRoute(path==='admin-overview'?'overview':path);
     setMenu(false);
-    window.scrollTo({ top: 0, behavior: "instant" });
   }
   useEffect(() => {
     if (route === "market" && center?.role === "owner") navigate("overview");
