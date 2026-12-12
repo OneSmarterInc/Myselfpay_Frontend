@@ -1,0 +1,47 @@
+/* Center overview: compact operational summary with a full-width activity log. */
+.center-pro-root.workspace-layout:has(.center-dashboard) .workspace-sections{gap:20px;padding-bottom:0;margin-bottom:18px}
+.center-pro-root.workspace-layout:has(.center-dashboard) .workspace-sections a{border-radius:0;background:transparent;min-height:42px;padding:8px 2px;border-bottom:2px solid transparent}
+.center-pro-root.workspace-layout:has(.center-dashboard) .workspace-sections a[aria-current="page"]{background:transparent;color:#192b3e;border-bottom-color:#b31632}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin-bottom:16px;border-radius:10px}
+.center-pro-root.workspace-layout .center-dashboard .owner-performance-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-stat{grid-column:auto;padding:16px 20px;border:0;min-width:0}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-stat+.dashboard-stat{border-left:1px solid var(--line)}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-stat>span{font-size:12px;font-weight:600}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-stat strong{font-size:28px;line-height:1.2;margin:6px 0;font-variant-numeric:tabular-nums}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-stat small{font-size:11px;line-height:1.4}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-grid>.panel{padding:20px;margin:0;min-width:0;border-radius:10px}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-grid>.panel:first-child{grid-column:1;grid-row:1;align-self:start}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-shortcuts{grid-column:2;grid-row:1}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-activity{grid-column:1 / -1;grid-row:2}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-section-heading{margin-bottom:14px;gap:12px}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-grid h2{font-size:16px;line-height:1.4;margin:0}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-section-heading>span{font-size:11px}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-grid p{font-size:13px;line-height:1.5;margin:8px 0}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-summary strong{font-variant-numeric:tabular-nums}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-status{margin:18px 0;gap:14px}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-status-row{font-size:12px}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-track{height:5px;margin-top:7px}
+.center-pro-root.workspace-layout .center-dashboard .actions{gap:8px;margin-top:18px}
+.center-pro-root.workspace-layout .center-dashboard button{min-height:38px;font-size:12px;padding:8px 12px;border-radius:7px}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-shortcuts>div>button{padding:14px 0;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;text-align:left}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-shortcuts>div>button:last-child{border-bottom:0}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-shortcuts>div>button:hover{background:#f6f8fa}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-shortcuts strong{font-size:14px}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-shortcuts small{font-size:12px;line-height:1.5;margin-top:4px}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-activity .dashboard-list>li{padding:12px 0;gap:16px;align-items:center}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-activity .dashboard-list strong{font-size:13px;font-weight:600}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-activity .dashboard-list small{font-size:11px;overflow-wrap:anywhere;margin-top:3px}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-activity .dashboard-list time{font-size:11px;white-space:normal;flex-shrink:0;text-align:right}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-empty{padding:18px;font-size:13px}
+@media(max-width:700px){
+.center-pro-root.workspace-layout .center-dashboard .dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-stat{padding:14px;border-top:0}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-stat:nth-child(odd){border-left:0}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-stat:nth-child(n+3){border-top:1px solid var(--line)}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-grid>.panel{grid-column:1;grid-row:auto;padding:16px}
+.center-pro-root.workspace-layout .center-dashboard button{min-height:44px}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-activity .dashboard-list>li{align-items:start;flex-direction:column;gap:5px}
+.center-pro-root.workspace-layout .center-dashboard .dashboard-activity .dashboard-list time{text-align:left}
+}

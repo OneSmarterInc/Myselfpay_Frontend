@@ -9,6 +9,7 @@ import CenterWorkspace from "../CenterWorkspace.jsx";
 import { CenterFaq } from "../CenterPortal.jsx";
 import './styles.css';
 import './workspace-refinements.css';
+import './overview-polish.css';
 import Icon from "./Icon.jsx";
 import { activityLabel, activityCategory, activityDetails } from "./activity.js";
 import { useEffect, useState } from "react";
