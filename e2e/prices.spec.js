@@ -38,7 +38,7 @@ test("directory cards display stored prices and keep quote-only centers distinct
   });
   await page.goto("/");
   await page
-    .getByRole("button", { name: "Find imaging options", exact: true })
+    .getByRole("button", { name: "Search prices", exact: true })
     .click();
   await page.locator("#location").fill("National");
   await page

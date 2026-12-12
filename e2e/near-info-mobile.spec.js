@@ -5,7 +5,7 @@ for (const width of [320,390,760]) {
   await context.setGeolocation({latitude:39.14,longitude:-84.5});
   await page.setViewportSize({width,height:740});
   await page.goto("/");
-  await page.getByRole("button",{name:"Find imaging options",exact:true}).click();
+  await page.getByRole("button",{name:"Search prices",exact:true}).click();
   await page.locator("#location").fill("Ohio");
   await page.getByRole("button",{name:"Find options",exact:true}).click();
   await expect(page.locator("article.card").first()).toBeVisible();
