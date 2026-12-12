@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { api } from "./api.js";
 import { useResource } from "./useResource.js";
 import { Alert, Status, Pagination, money, dateTime } from "./components.jsx";
+import { examLabel, preferenceLabel, zoneName } from "./display.js";
 
 export default function RequestDetails({ center, id, navigate }) {
   const [refresh, setRefresh] = useState(0),
@@ -83,13 +84,11 @@ export default function RequestDetails({ center, id, navigate }) {
                 <dt>Mobile number</dt>
                 <dd>{booking.data.contact_hidden ? "Hidden for closed requests" : booking.data.patient_phone ? <a href={`tel:${String(booking.data.patient_phone).replace(/[^+0-9]/g,"")}`}>{formatPhone(booking.data.patient_phone)}</a> : "Not provided"}</dd>
                 <dt>Exam</dt>
-                <dd>{booking.data.exam}</dd>
-                <dt>Agreed price</dt>
+                <dd>{examLabel(booking.data.exam)}</dd>
+                <dt>Listed price</dt>
                 <dd>{money(booking.data.price_snapshot)}</dd>
-                <dt>Source</dt>
-                <dd>{booking.data.source.replaceAll("_", " ")}</dd>
                 <dt>Preferences</dt>
-                <dd>{booking.data.preferred_slot_ids?.length ? `${booking.data.preferred_slot_ids.length} submitted slot choices` : booking.data.preferred_windows.map(value => typeof value === "object" ? `${value.date} / ${value.period === "morning" ? "Morning" : "Afternoon"}` : Number.isNaN(Date.parse(value)) ? value : dateTime(value, center.timezone)).join("; ") || "Specific slots not provided"}</dd>
+                <dd>{booking.data.preferred_slot_ids?.length ? `${booking.data.preferred_slot_ids.length} submitted slot choices` : booking.data.preferred_windows.map(value => typeof value === "object" ? preferenceLabel(value) : Number.isNaN(Date.parse(value)) ? value : dateTime(value, center.timezone)).join("; ") || "Specific slots not provided"}</dd>
                 {booking.data.slot && (
                   <>
                     <dt>Appointment</dt>
@@ -186,7 +185,7 @@ export default function RequestDetails({ center, id, navigate }) {
                       </div>
                     ))}
                   </fieldset>
-                  <p>Patient payments are handled outside Center Pro.</p>
+                  <p>Patients pay your center directly. MySelfPay takes no payments.</p>
                   {availability.data.some(group => group.slots ? group.direct_selectable || group.slots.some(item=>item.selectable) : group.selectable) && <button className="primary" type="submit" disabled={!slot?.selectable}>
                     <Icon name="check" /> Review confirmation
                   </button>}
@@ -207,7 +206,7 @@ function ClosedRequest({request,center}) {
  const cancelled=request.closed_status==='cancelled';
  const reason=({patient_cancelled:'The patient canceled this request.',scheduled_elsewhere:'The patient booked this exam at another facility.',no_openings:'The facility had no openings.',not_offered:'The facility does not offer this exam.',other:'The facility could not schedule this request.'})[request.closed_reason];
  return <div className="closed-request-summary"><p className="closed-request-notice" role="status">{cancelled?'This request was canceled.':request.closed_status==='expired'?'This request has expired.':request.closed_status==='unable'?'The facility could not schedule this request.':'This request is closed.'} It cannot be confirmed.</p>
- <dl><dt>Request</dt><dd>{request.reference}</dd><dt>Patient</dt><dd>{request.patient_name}</dd><dt>Exam</dt><dd>{request.exam}</dd><dt>Agreed price</dt><dd>{money(request.price_snapshot)}</dd><dt>{cancelled?'Canceled on':'Closed on'}</dt><dd>{request.closed_at?dateTime(request.closed_at,center.timezone):'Not recorded'}</dd><dt>Reason</dt><dd>{reason||'Not recorded'}</dd><dt>Request received</dt><dd>{dateTime(request.created_at,center.timezone)}</dd><dt>Preferred times</dt><dd>{request.preferred_windows.map(value=>typeof value==='object'?`${value.date} / ${value.period==='morning'?'Morning':'Afternoon'}`:value).join('; ')||'Not recorded'}</dd></dl></div>;
+ <dl><dt>Request</dt><dd>{request.reference}</dd><dt>Patient</dt><dd>{request.patient_name}</dd><dt>Exam</dt><dd>{examLabel(request.exam)}</dd><dt>Listed price</dt><dd>{money(request.price_snapshot)}</dd><dt>{cancelled?'Canceled on':'Closed on'}</dt><dd>{request.closed_at?dateTime(request.closed_at,center.timezone):'Not recorded'}</dd><dt>Reason</dt><dd>{reason||'Not recorded'}</dd><dt>Request received</dt><dd>{dateTime(request.created_at,center.timezone)}</dd><dt>Preferred times</dt><dd>{request.preferred_windows.map(value=>typeof value==='object'?preferenceLabel(value):value).join('; ')||'Not recorded'}</dd></dl></div>;
 }
 
 function ConfirmedAppointment({request,center}) {
@@ -216,8 +215,8 @@ function ConfirmedAppointment({request,center}) {
  const date=appointment?new Intl.DateTimeFormat('en-US',{timeZone:zone,weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(new Date(appointment.starts_at)):'';
  const clock=value=>new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'numeric',minute:'2-digit'}).format(new Date(value));
  return <div className="confirmed-appointment-summary">
-  {appointment?<div className="confirmed-appointment-time"><strong>{date}</strong><p>{clock(appointment.starts_at)}{appointment.ends_at?` – ${clock(appointment.ends_at)}`:' · End time not recorded'}</p><span>{zone}{appointment.kind==='window'?' · Confirmed time window':''}</span></div>:<p>Confirmed appointment time was not recorded.</p>}
-  <dl><dt>Request</dt><dd>{request.reference}</dd><dt>Patient</dt><dd>{request.patient_name}</dd><dt>Mobile number</dt><dd>{request.patient_phone?<a href={`tel:${String(request.patient_phone).replace(/[^+0-9]/g,'')}`}>{formatPhone(request.patient_phone)}</a>:'Not provided'}</dd><dt>Exam</dt><dd>{request.exam}</dd><dt>Agreed price</dt><dd>{money(request.price_snapshot)}</dd>{appointment?.resource&&<><dt>Scanner / resource</dt><dd>{appointment.resource}</dd></>}<dt>Request received</dt><dd>{dateTime(request.created_at,zone)}</dd><dt>Confirmed on</dt><dd>{request.confirmed_at?dateTime(request.confirmed_at,zone):'Not recorded'}</dd>{request.confirmed_by&&<><dt>Confirmed by</dt><dd>{request.confirmed_by}</dd></>}</dl>
+  {appointment?<div className="confirmed-appointment-time"><strong>{date}</strong><p>{clock(appointment.starts_at)}{appointment.ends_at?` – ${clock(appointment.ends_at)}`:' · End time not recorded'}</p><span>{zoneName(zone)}{appointment.kind==='window'?' · Confirmed time window':''}</span></div>:<p>Confirmed appointment time was not recorded.</p>}
+  <dl>{appointment?.resource&&<><dt>Scanner or room</dt><dd>{appointment.resource}</dd></>}<dt>Request received</dt><dd>{dateTime(request.created_at,zone)}</dd><dt>Confirmed on</dt><dd>{request.confirmed_at?dateTime(request.confirmed_at,zone):'Not recorded'}</dd>{request.confirmed_by&&<><dt>Confirmed by</dt><dd>{request.confirmed_by}</dd></>}</dl>
  </div>;
 }
 
@@ -287,10 +286,10 @@ function AlternativeTime({center,id,onSaved}) {
     setBusy(true);setError('');
     try{await api(`/centers/${center.id}/requests/${id}/alternative-time`,{method:'POST',body:form});onSaved()}catch(e){setError(e.message);setReview(false)}finally{setBusy(false)}
   }
-  return <details className="alternative-time"><summary>Choose an alternative time</summary><p>If the preferred times are unavailable, agree a different time with the patient. This explicitly overrides the saved working hours and patient preferences; existing appointments are still protected.</p><p>Enter times in {center.timezone}.</p>{error&&<Alert error>{error}</Alert>}<form onSubmit={submit}>
+  return <details className="alternative-time"><summary>Choose an alternative time</summary><p>Agree a different time with the patient by phone, then enter it here. It can fall outside your working hours.</p><p>Times are in {zoneName(center.timezone)}.</p>{error&&<Alert error>{error}</Alert>}<form onSubmit={submit}>
     <div className="alternative-time-fields">{[['starts_at','Start time','datetime-local'],['ends_at','End time','datetime-local'],['resource','Scanner or room','text'],['reason','Reason for alternative time','text']].map(([key,label,type])=><label className="field" key={key}>{label}<input type={type} required maxLength={key==='resource'?80:500} value={form[key]} onChange={e=>update(key,e.target.value)} /></label>)}</div>
     <label className="check-label"><input type="checkbox" required checked={form.patient_agreed} onChange={e=>update('patient_agreed',e.target.checked)} />The patient agreed to this time and the center can accommodate it.</label>
-    {review&&<p role="status">Confirm {form.starts_at.replace('T',' ')} to {form.ends_at.replace('T',' ')} in {form.resource}. Time zone: {center.timezone}.</p>}
+    {review&&<p role="status">Confirm {form.starts_at.replace('T',' ')} to {form.ends_at.replace('T',' ')} in {form.resource}. Times are in {zoneName(center.timezone)}.</p>}
     <button className="primary" disabled={busy}>{busy?'Confirming...':review?'Confirm alternative appointment':'Review alternative time'}</button>
   </form></details>;
 }

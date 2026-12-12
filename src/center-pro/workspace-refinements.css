@@ -217,7 +217,7 @@
 .center-pro-root.workspace-layout .saved-zip-history dl>div{padding:2px 18px}
 .center-pro-root.workspace-layout .saved-zip-history dt{font-size:12px;color:#64748b;font-weight:500}
 .center-pro-root.workspace-layout .saved-zip-history dd{font-size:23px;font-weight:650;letter-spacing:-.025em;line-height:1.4;font-variant-numeric:tabular-nums;margin:6px 0 0;color:#21364d}
-.center-pro-root.workspace-layout .saved-zip-history dl>div:first-child dd{color:#a91832}
+.center-pro-root.workspace-layout .saved-zip-history dl>div:first-child dd{color:inherit}
 .center-pro-root.workspace-layout .previous-scans-panel{border-radius:10px;border-color:#dce3eb}
 .center-pro-root.workspace-layout .previous-scans-panel .pricing-filters{padding:14px 18px;background:#fafbfc;border-bottom:1px solid #e1e6ed;gap:14px}
 .center-pro-root.workspace-layout .previous-scans-panel .pricing-filters label{font-size:12px;font-weight:600;color:#586a7e;gap:6px}

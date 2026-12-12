@@ -47,7 +47,7 @@ export default function ManageStaff({center}) {
   <section className="panel staff-add-panel"><h2>Add staff</h2><form onSubmit={add}>
    <div className="form-grid"><label className="field">Staff name<input required maxLength={120} autoComplete="name" value={name} onChange={event=>setName(event.target.value)} disabled={busy}/></label><label className="field">Work email<input required type="email" maxLength={254} autoComplete="email" value={email} onChange={event=>setEmail(event.target.value)} disabled={busy}/></label></div>
    <div className="actions"><button className="primary" disabled={busy}>{busy?'Saving...':'Add staff access'}</button></div>
-  </form><p className="source-note">Staff sign in with an email OTP. Access applies to this center.</p></section>
+  </form><p className="source-note">We email them a link to sign in with this work email. Staff can see requests and confirm times, and only owners can change prices, the profile or staff.</p></section>
   <dialog ref={removalDialog} className="staff-remove-dialog" aria-labelledby="remove-staff-title" aria-describedby="remove-staff-description" onCancel={event=>{event.preventDefault();if(!busy)setRemoving(null)}}>
    <h2 id="remove-staff-title">Remove staff access?</h2><p id="remove-staff-description"><strong>{removing?.name}</strong> ({removing?.email}) will lose access to {center.name}.</p>
    {error&&removing&&<Alert error>{error}</Alert>}

@@ -39,6 +39,9 @@ test("verified mobile accounts go directly to slots, without patient email or OT
         .evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
     ).toBe(true);
   }
+  // Request a Time asks which scan when the search did not choose one (P8a).
+  const scan = page.getByRole("group", { name: "Which scan?" });
+  if (await scan.count()) await scan.getByLabel("MRI").check();
   await page.locator("#bookingConsent").check();
   await page.route("**/api/booking/create", async (route) => {
     const data = route.request().postDataJSON();

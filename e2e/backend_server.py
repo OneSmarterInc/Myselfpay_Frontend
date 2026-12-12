@@ -29,6 +29,8 @@ accounts.throttle = simulated_client_throttle
 if os.getenv('E2E_FAKE_SMS') == 'true':
     from cryptography.fernet import Fernet
     os.environ.setdefault('BOOKING_ENCRYPTION_KEY', Fernet.generate_key().decode())
+    # The browser tests act as a test server, which accepts non-US numbers (backend ALLOW_NON_US_MOBILE).
+    os.environ.setdefault('ALLOW_NON_US_MOBILE', 'true')
     import booking_sms
     import secrets
     booking_sms.configuration = lambda: {}

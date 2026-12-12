@@ -27,7 +27,7 @@ describe("center portal sidebar", () => {
     const tabs = (route) => [...renderToStaticMarkup(<WorkspaceSections route={route} role="owner" />).matchAll(/href="#center-pro\/([^"]+)"/g)].map((m) => m[1]);
     expect(tabs("overview")).toEqual(["overview", "inbox", "schedule"]);
     expect(tabs("pricing")).toEqual(["self-pay-prices", "pricing"]);
-    expect(tabs("previous-scans")).toEqual(["previous-scans", "nearby-companies"]);
+    expect(tabs("previous-scans")).toEqual([]); // one page, so no tab strip until Nearby companies is wired (P13d)
     expect(tabs("availability")).toEqual(["profiles", "working-hours"]);
     expect(tabs("audit")).toEqual(["staff", "audit"]);
   });

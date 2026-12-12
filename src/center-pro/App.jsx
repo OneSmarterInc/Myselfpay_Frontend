@@ -150,8 +150,8 @@ export default function App() {
   const nativeTitle = /^request\//.test(route) ? "Request details" : ({
     overview: "Overview", inbox: "Requests", requests: "Requests", schedule: "Requests",
     staff: "Manage staff", "working-hours": "Working hours", availability: "Working hours",
-    "previous-scans": "Radiology count", "nearby-companies": "Nearby companies",
-    pricing: "Self-pay prices", "self-pay-prices": "Self-pay prices", profiles: "Center profiles",
+    "previous-scans": "Scans by ZIP code", "nearby-companies": "Nearby companies",
+    pricing: "Hospital comparison", "self-pay-prices": "Self-pay prices", profiles: "Center profiles",
     audit: "Activity log", market: "Price comparison", help: "Help", "sign-in": "Center sign in",
   }[route] || "Center workspace");
   const returnToSession = (value) => {

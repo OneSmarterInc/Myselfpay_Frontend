@@ -11,6 +11,8 @@ const labels = {
   "price.rejected": "Price rejected",
   "contact.updated": "Contact information updated",
   "appointment.confirmed": "Appointment confirmed",
+  "appointment.preference_confirmed": "Patient's preferred time confirmed",
+  "appointment.alternative_time": "Different time agreed",
   "offer.price_changed": "Offer price updated",
   "schedule.hours_updated": "Working hours updated",
   "schedule.slot_added": "Available slot added",
@@ -32,7 +34,15 @@ export function activityCategory(action) {
   return ({appointment: "Appointments", schedule: "Scheduling", patient: "Patient links", estimate: "Estimates", access: "Access", offer: "Pricing", outreach: "Outreach", profile: "Center profile", price: "Pricing", contact: "Contact details", center: "Center profile"})[action.split(".")[0]] || "Activity";
 }
 
+// Who made a change, in words a center understands (P7b, P17a).
+export function activityActor(event) {
+  if (event.is_you) return "You";
+  const name = event.performed_by || "";
+  return ({Administrator: "MySelfPay", System: "MySelfPay", "Center team": "Your center"})[name] || name;
+}
+
 export function activityDetails(event) {
+  if (event.action?.startsWith('appointment.') && event.reference) return [`Request ${event.reference}`];
   if (!event.field) return [];
   const field=({zip:'ZIP code',address:'Address',website:'Website',phone:'Phone',email:'Email'})[event.field] || event.field;
   if(event.action.startsWith('price.')) return [`${field}: ${new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(Number(event.new_value)/100)}`];

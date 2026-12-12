@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import {useResource} from './useResource.js';
 import {Alert,Pagination,dateTime} from './components.jsx';
-import {activityLabel,activityCategory,activityDetails} from './activity.js';
+import {activityLabel,activityCategory,activityDetails,activityActor} from './activity.js';
 
 
 export default function Audit({center}) {
@@ -22,7 +22,7 @@ export default function Audit({center}) {
    {loading?<div className="table-state" role="status">Loading activity…</div>:error?<Alert error>{error}</Alert>:data&&!data.count?<div className="table-state">{dates.from||dates.to?'No activity in this date range.':'No activity yet.'}</div>:data&&<>
     <table><thead><tr><th>Time</th><th>Performed by</th><th>Activity and details</th></tr></thead><tbody>{data.results.map(row=><tr key={row.id}>
      <td data-label="Time">{dateTime(row.created_at,center.timezone)}</td>
-     <td data-label="Performed by"><span>{row.performed_by||'Not recorded'}</span>{row.actor_email&&row.actor_email!==row.performed_by&&<span className="cell-note">{row.actor_email}</span>}</td>
+     <td data-label="Performed by"><span>{activityActor(row)||'Not recorded'}</span>{!row.is_you&&row.actor_email&&row.actor_email!==row.performed_by&&<span className="cell-note">{row.actor_email}</span>}</td>
      <td data-label="Activity and details"><strong className="audit-event">{activityLabel(row.action)}</strong><span className="audit-category">{activityCategory(row.action)}</span>{activityDetails(row).map((line,index)=><span className="audit-change" key={index}>{line}</span>)}{row.reason&&<span className="audit-change">Reason: {row.reason}</span>}</td>
     </tr>)}</tbody></table><Pagination count={data.count} page={page} size={size} onPage={setPage}/>
    </>}

@@ -1,4 +1,4 @@
-import { activityLabel } from "./activity.js";
+import { activityLabel, activityActor } from "./activity.js";
 
 
 import { useResource } from "./useResource.js";
@@ -29,7 +29,7 @@ export default function Dashboard({ center, navigate }) {
 
   ] : [
 
-    ["pricing", "Pricing", "Review and update published offers"],
+    ["pricing", "Prices", "Review and update your self-pay prices"],
 
   ];
 
@@ -76,7 +76,7 @@ export default function Dashboard({ center, navigate }) {
 
       <section className="panel">
 
-        <div className="dashboard-section-heading"><h2>{admin ? "Center directory" : "Scheduling snapshot"}</h2><span className="muted">{admin ? "First 5 centers" : "All saved requests"}</span></div>
+        <div className="dashboard-section-heading"><h2>{admin ? "Center directory" : "Scheduling snapshot"}</h2><span className="muted">{admin ? "First 5 centers" : "All time"}</span></div>
 
         {admin ? <>
 
@@ -94,11 +94,11 @@ export default function Dashboard({ center, navigate }) {
 
           <p className="dashboard-summary">{data ? <><strong>{data.pending.toLocaleString()}</strong> requests need scheduling</> : "Scheduling counts will appear here."}</p>
 
-          <p className="muted">{staff ? "Review patient preferences and available slots to confirm the next appointment." : "Keep track of incoming demand and your team’s appointment confirmations."}</p>
+          {staff && <p className="muted">Review patient preferences and available slots to confirm the next appointment.</p>}
 
           <div className="dashboard-status" aria-label="Request status breakdown">
 
-            {[["Needs scheduling", data?.pending, "pending"], ["Confirmed", data?.confirmed, "confirmed"]].map(([label, value, kind]) => <div className="dashboard-status-row" key={kind}>
+            {[["Needs scheduling", data?.pending, "pending"], ["Confirmed", data?.confirmed, "confirmed"], ["Closed", data?.total == null ? null : Math.max(0, data.total - (data.pending || 0) - (data.confirmed || 0)), "closed"]].map(([label, value, kind]) => <div className="dashboard-status-row" key={kind}>
 
               <div><span>{label}</span><strong>{value ?? "—"}</strong></div>
 
@@ -125,7 +125,7 @@ export default function Dashboard({ center, navigate }) {
 
         {activity.loading ? <p role="status">Loading activity…</p> : activity.error ? <Alert error>{activity.error}</Alert> : !activity.data?.results?.length ? <p className="dashboard-empty">No activity yet.</p> : <ul className="dashboard-list">{activity.data.results.slice(0, 4).map(row => <li key={row.id}>
 
-          <div><strong>{activityLabel(row.action)}</strong><small>{admin ? [row.center, row.actor].filter(Boolean).join(" · ") : row.reference}</small></div>
+          <div><strong>{activityLabel(row.action)}</strong><small>{admin ? [row.center, row.actor].filter(Boolean).join(" · ") : [activityActor(row), row.action?.startsWith("appointment.") ? row.reference : ""].filter(Boolean).join(" · ")}</small></div>
 
           <time dateTime={row.created_at}>{dateTime(row.created_at, center?.timezone || "UTC")}{admin ? " UTC" : ""}</time>
 

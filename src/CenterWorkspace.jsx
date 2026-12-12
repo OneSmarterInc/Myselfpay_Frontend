@@ -265,6 +265,14 @@ const day = (stamp) =>
       })
     : "";
 
+// P14a: "Dayton, OH" from the saved address and area (the area can read "Ohio OH").
+function profilePlace(center) {
+  const parts = String(center.address || "").split(",").map(part => part.trim()).filter(Boolean);
+  const city = parts.length >= 2 ? parts[parts.length - 2] : parts[0] || "";
+  const state = (String(center.area || "").match(/\b([A-Z]{2})$/) || [])[1] || "";
+  return [city, state].filter(Boolean).join(", ") || center.area || "";
+}
+
 export function PriceForm({ center, submissions, live = [], onSaved }) {
   const mine=live.filter(item=>item.entry_key===center.id);
   const imported=importedStartingPrices(center);
@@ -273,6 +281,14 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
   const liveFor=(exam,contrast)=>mine.find(item=>item.exam.toLowerCase()===exam.toLowerCase()&&item.contrast===contrast);
   const rows=[['without','Without contrast'],['with','With contrast'],['either','Same price with or without contrast'],['unknown','Contrast not specified']];
   const initialExams=[...new Set(['MRI','CT',...OTHER_EXAMS,...mine.map(item=>item.exam),...pending.map(item=>item.exam),...imported.map(item=>item.exam)])];
+  // P10a: say where each stored price came from.
+  const sourceNote=(exam,contrast)=>{
+    if(pending.find(item=>item.exam.toLowerCase()===exam.toLowerCase()&&item.contrast===contrast))return 'Waiting for review';
+    const item=liveFor(exam,contrast);
+    const when=item?.updated?new Date(item.updated*1000).toLocaleDateString('en-US',{month:'short',year:'numeric'}):'';
+    if(item)return item.confirmed?`You sent this${when?` · ${when}`:''}`:`From your website${when?` · checked ${when}`:''}`;
+    return importedFor(exam,contrast)?'From your website':'';
+  };
   const cell=(exam,contrast)=>{const item=pending.find(item=>item.exam.toLowerCase()===exam.toLowerCase()&&item.contrast===contrast)||liveFor(exam,contrast)||importedFor(exam,contrast);return item?(item.amount_cents/100).toFixed(2):''};
   const [exams,setExams]=useState(initialExams),[newExam,setNewExam]=useState(''),[examError,setExamError]=useState('');
   const priceTable=useRef(null),addedExam=useRef(null);
@@ -376,6 +392,7 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
                           }
                         />
                       </span>
+                      {sourceNote(exam, c) && <small className="cw-price-source">{sourceNote(exam, c)}</small>}
                     </td>
                   );
                 })}
@@ -384,7 +401,7 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
           </tbody>
         </table>
         <p className="cw-price-hint">
-          Starting prices without contrast information appear in “Contrast not specified”. Edit a price to submit a change for review. Clear an existing reviewed price to remove it when you save.
+          Each price shows where it came from. Prices you send replace the ones from your website once we review them. Prices we found without contrast details sit under Contrast not specified. Change a price to send it for review, or clear it to remove it.
         </p>
       </div>
       <div className="cw-price-footer">
@@ -409,7 +426,7 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
           ? "Please wait…"
           : hasRemovals ? (prices.length ? "Save changes" : "Remove prices") : "Submit prices for review"}
       </button>
-      <p className="cw-subtle">Removals apply immediately. New or changed prices are reviewed within 1 business day.</p>
+      <p className="cw-subtle">Removals apply right away. We review new or changed prices as soon as we can, usually within a day.</p>
       </div>
     </form>
   );
@@ -994,8 +1011,9 @@ function Profile({
               <ProfileFieldEditor center={center} field="name" heading current={center.name} pending={profile.find(p=>p.entry_key===center.id && p.field==="name" && p.status==="pending")} onDone={result=>{setNote(result.message || "Name sent for review.");onSaved?.();}} />
               <p>
                 {center.entity || "Imaging center"}
-                {center.area ? ` · ${center.area}` : ""}
+                {profilePlace(center) ? ` · ${profilePlace(center)}` : ""}
               </p>
+              <p className="cw-profile-review-note">Changes to your name, address and contact details go to MySelfPay for review before patients see them.</p>
             </div>
             {center.is_test_center && (
               <span className="cw-test-label">Test center</span>

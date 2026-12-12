@@ -13,7 +13,7 @@ export function Alert({ children, error = false }) {
 export function Status({ value }) {
   return (
     <span
-      className={"badge " + (value === "confirmed" ? "success" : "pending")}
+      className={"badge " + (value === "confirmed" ? "success" : value === "closed" ? "neutral" : "pending")}
     >
       {value === "confirmed" ? "Confirmed" : value === "closed" ? "Closed" : "Needs scheduling"}
     </span>
@@ -169,11 +169,14 @@ export function Drawer({ open, onClose, onNavigate, route, role, onSignOut, busy
   );
 }
 
+// Nearby companies stays hidden until the employer data is wired to the page (P13d, Akshay P13e).
+export const NEARBY_COMPANIES_READY = false;
+
 export function WorkspaceSections({ route, role }) {
   const groups = role === "owner" ? [
     { label: "Requests", items: [["overview", "Overview"], ["inbox", "Inbox"], ["schedule", "Confirmed"]], aliases: ["requests"] },
-    { label: "Prices", items: [["self-pay-prices", "Self-pay prices"], ["pricing", "Current offers"]], aliases: [] },
-    { label: "Insights", items: [["previous-scans", "Radiology count"], ["nearby-companies", "Nearby companies"]], aliases: ["outreach", "market"] },
+    { label: "Prices", items: [["self-pay-prices", "Self-pay prices"], ["pricing", "Hospital comparison"]], aliases: [] },
+    { label: "Insights", items: [["previous-scans", "Scans by ZIP code"], ...(NEARBY_COMPANIES_READY ? [["nearby-companies", "Nearby companies"]] : [])], aliases: ["outreach", "market", "nearby-companies"] },
     { label: "My center", items: [["profiles", "Profile"], ["working-hours", "Working hours"]], aliases: ["availability"] },
     { label: "Team and activity", items: [["staff", "Staff"], ["audit", "Activity log"]], aliases: [] },
   ] : role === "staff" ? [

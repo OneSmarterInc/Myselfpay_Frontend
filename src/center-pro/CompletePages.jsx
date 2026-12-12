@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { api } from "./api.js";
 import { useResource } from "./useResource.js";
 import { Alert, Pagination, money, dateTime } from "./components.jsx";
+import { zoneName } from "./display.js";
 
 export function LoadState({ resource, retry }) {
   return resource.loading ? (
@@ -380,8 +381,8 @@ function Hours({ center }) {
       <div className="page-heading hours-heading">
         <div><h1>Working hours</h1>
         <p>
-          Times are in {center.timezone}. Changes do not move existing
-          appointments.
+          Times are in {zoneName(center.timezone)}. Existing appointments keep
+          their times.
         </p></div>
         {rows && <button className="primary" type="submit" form="working-hours-form" disabled={busy}>
           <Icon name="save" /> {busy ? "Saving..." : "Save working hours"}

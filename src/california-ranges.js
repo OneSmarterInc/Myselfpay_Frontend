@@ -2,8 +2,8 @@ const numbers=values=>values.filter(value=>value!==null&&value!==undefined&&valu
 export function californiaRanges(rows){
  return [
   {key:'cash',label:'Hospital cash price',values:rows.flatMap(row=>numbers([row.cash_min,row.cash_max]))},
-  {key:'gross',label:'Gross charge',values:rows.flatMap(row=>numbers([row.gross_min,row.gross_max]))},
-  {key:'insured',label:'Insurer negotiated rates',values:rows.flatMap(row=>numbers([row.insured_min,row.insured_max]))},
+  {key:'gross',label:'List price (gross charge)',values:rows.flatMap(row=>numbers([row.gross_min,row.gross_max]))},
+  {key:'insured',label:'Insurer rates',values:rows.flatMap(row=>numbers([row.insured_min,row.insured_max]))},
  ];
 }
 export function californiaPriceRange(low,high){
