@@ -5,7 +5,7 @@ test("body is informational, miles are statewide and budget is optional with at 
 }) => {
   await page.goto("/");
   await page
-    .getByRole("button", { name: "Find imaging options", exact: true })
+    .getByRole("button", { name: "Search prices", exact: true })
     .click();
   await page.locator("#location").fill("Cincinnati, OH");
   const search = async () => {

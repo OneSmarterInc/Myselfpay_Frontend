@@ -17,7 +17,7 @@ test("current-location search loads the detected state and updates coverage when
   });
   await page.goto("/");
   await page
-    .getByRole("button", { name: "Find imaging options", exact: true })
+    .getByRole("button", { name: "Search prices", exact: true })
     .click();
   await page.locator("#location").fill("Ohio");
   await page.getByRole("button",{name:"Find options",exact:true}).click();
@@ -129,7 +129,7 @@ test("denied location permission provides a usable manual-search fallback", asyn
   });
   await page.goto("/");
   await page
-    .getByRole("button", { name: "Find imaging options", exact: true })
+    .getByRole("button", { name: "Search prices", exact: true })
     .click();
   await page.locator("#location").fill("Ohio");
   await page.getByRole("button",{name:"Find options",exact:true}).click();

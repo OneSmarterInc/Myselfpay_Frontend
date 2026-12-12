@@ -5,7 +5,7 @@ test("directory opens as an accordion and sample and National reset restrictive 
 }) => {
   await page.goto("/");
   await page
-    .getByRole("button", { name: "Find imaging options", exact: true })
+    .getByRole("button", { name: "Search prices", exact: true })
     .click();
   await page.locator("#browseDirectory").click();
   await expect(page.getByRole("dialog")).toBeVisible();

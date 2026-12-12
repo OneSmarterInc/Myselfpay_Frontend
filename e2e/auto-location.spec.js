@@ -25,7 +25,7 @@ for (const scenario of [
     });
     await page.goto("/");
     await page
-      .getByRole("button", { name: "Find imaging options", exact: true })
+      .getByRole("button", { name: "Search prices", exact: true })
       .click();
     await expect(page.locator("#location")).toHaveValue("");
     await expect(page.getByRole("button",{name:"Use my location",exact:true})).toHaveCount(0);
@@ -113,7 +113,7 @@ for (const scenario of [
     });
     await page.goto("/");
     await page
-      .getByRole("button", { name: "Find imaging options", exact: true })
+      .getByRole("button", { name: "Search prices", exact: true })
       .click();
     await expect(page.getByRole("switch", {name:"Near me",exact:true})).toHaveCount(0);
     await page.locator("#location").fill("National");

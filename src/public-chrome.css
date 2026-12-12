@@ -160,3 +160,13 @@
 .app-root:not(.native-app) .near-location-options>button:hover,.app-root:not(.native-app) .near-saved-option>button:first-child:hover{background:#f6f8fb;border-color:#aebfd2}
 .app-root:not(.native-app) .near-location-cancel{margin:18px 0 0 auto;min-height:36px;padding:8px 14px;font-size:12px;text-decoration:none;border:1px solid #d2dce7;border-radius:6px;background:#fff;color:#526a83}
 @media(max-width:600px){.app-root:not(.native-app) #modal.near-location-dialog>.modal-header button,.app-root:not(.native-app) .near-location-cancel{min-height:44px}}
+/* Store links and center link in the site header (walkthrough Dec 12) */
+.site-header nav .app-store-soon{align-self:center;font-size:12px;line-height:18px;color:#65768a;white-space:nowrap;padding:0 4px}
+.site-header nav>a.nav-centers{display:inline-flex;align-items:center;min-height:38px;padding:8px 13px;font-size:13px;line-height:20px;border:1px solid #d6dbe2;border-radius:7px;background:#fff;color:#253b53;text-decoration:none;white-space:nowrap}
+.site-header nav>a.nav-centers:hover{background:#f4f6f9}
+@media(max-width:900px){.site-header nav .app-store-soon{display:none}}
+@media(max-width:700px){.site-header nav>a.nav-centers{display:none}}
+.public-home .app-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:18px 0 0;font-size:13px;color:#65768a}
+.public-home .app-links a{color:#a71930;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.public-home .journey-card{position:relative;padding-right:48px}
+.public-home .journey-card::after{content:"\2192";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:18px;color:#a71930}

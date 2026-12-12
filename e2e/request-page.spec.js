@@ -38,7 +38,7 @@ test("confirmed request shows the time, directions and call", async ({ page }) =
 test("Back to results returns to the same results and scroll position", async ({ page }) => {
   await page.route("**/api/booking/patient", (route) => route.fulfill({ json: request }));
   await page.goto("/");
-  await page.getByRole("button", { name: "Find imaging options", exact: true }).click();
+  await page.getByRole("button", { name: "Search prices", exact: true }).click();
   await page.getByRole("button", { name: "Try sample: knee MRI in Cincinnati" }).click();
   await expect(page.locator("[data-detail]").first()).toBeVisible();
   const first = await page.locator("article.card h3").first().textContent();

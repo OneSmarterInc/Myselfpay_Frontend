@@ -7,7 +7,7 @@ test("National lists directory centers with ten results per page", async ({
 }) => {
   await page.goto("/");
   await page
-    .getByRole("button", { name: "Find imaging options", exact: true })
+    .getByRole("button", { name: "Search prices", exact: true })
     .click();
   await page.locator("#location").fill("National");
   await page.locator("#type").selectOption("quote");
@@ -48,7 +48,7 @@ test("state-only search works and optional filters apply independently", async (
 }) => {
   await page.goto("/");
   await page
-    .getByRole("button", { name: "Find imaging options", exact: true })
+    .getByRole("button", { name: "Search prices", exact: true })
     .click();
   await page.locator("#location").fill("Ohio");
   const search = async () => {
@@ -113,7 +113,7 @@ test("original search, comparison and directory work with the DRF backend", asyn
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
   await page
-    .getByRole("button", { name: "Find imaging options", exact: true })
+    .getByRole("button", { name: "Search prices", exact: true })
     .click();
   await expect(
     page.getByRole("heading", { name: "Find and compare imaging options" }),
@@ -164,7 +164,7 @@ test("expired cookies clear signed-in UI and permit sign-out", async ({
 }) => {
   await page.goto("/");
   await page
-    .getByRole("button", { name: "Find imaging options", exact: true })
+    .getByRole("button", { name: "Search prices", exact: true })
     .click();
   await expect(page.locator("#profile")).toHaveAttribute("aria-label", "Sign out of guest session");
   await context.clearCookies();
@@ -188,7 +188,7 @@ test("original information pages remain public", async ({ page }) => {
 
 test("request a time offers account choices and preserves the center", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Find imaging options", exact: true }).click();
+  await page.getByRole("button", { name: "Search prices", exact: true }).click();
   await page.getByRole("button", { name: "Try sample: knee MRI in Cincinnati" }).click();
   await page.locator("[data-detail]").first().click();
   await page.setViewportSize({width:390,height:844});

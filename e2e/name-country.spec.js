@@ -4,7 +4,7 @@ test("guest signup has a clean name placeholder and supports another calling cod
 }) => {
   await page.goto("/");
   await page
-    .getByRole("button", { name: "Find imaging options", exact: true })
+    .getByRole("button", { name: "Search prices", exact: true })
     .click();
   await expect(page.locator('#location')).toBeVisible();
   await page.goto('/#signup');
@@ -37,7 +37,7 @@ test("guest signup has a clean name placeholder and supports another calling cod
 
 test("account creation from time requests supports country selection",async({page})=>{
  await page.goto('/');
- await page.getByRole('button',{name:'Find imaging options',exact:true}).click();
+ await page.getByRole('button',{name:'Search prices',exact:true}).click();
  await page.locator('#location').fill('Ohio');
  await page.getByRole('button',{name:'Find options',exact:true}).click();
  await page.locator('article.card [data-appointment]').first().click();

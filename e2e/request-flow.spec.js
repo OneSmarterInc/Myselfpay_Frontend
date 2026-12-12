@@ -20,7 +20,7 @@ test("a returning member who taps Create account is logged in with a code", asyn
     });
   });
   await page.goto("/");
-  await page.getByRole("button", { name: "Find imaging options", exact: true }).click();
+  await page.getByRole("button", { name: "Search prices", exact: true }).click();
   await page.locator("#mod").selectOption("MRI");
   await page.locator("#location").fill("Ohio");
   await page.getByRole("button", { name: "Find options", exact: true }).click();
@@ -84,7 +84,7 @@ test("the request carries the exam of the listing that was picked", async ({
     return route.fulfill({ status: 400, json: { error: "stub" } });
   });
   await page.goto("/");
-  await page.getByRole("button", { name: "Find imaging options", exact: true }).click();
+  await page.getByRole("button", { name: "Search prices", exact: true }).click();
   await page.locator("#location").fill("Ohio");
   await page.getByRole("button", { name: "Find options", exact: true }).click();
   await page.locator("article.card", { hasText: "Advantage Diagnostics" }).first().locator("[data-appointment]").click();

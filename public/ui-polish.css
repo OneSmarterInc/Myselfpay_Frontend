@@ -235,3 +235,7 @@ a {
 .public-info-refined .jump a{display:inline-flex;align-items:center;min-height:38px;padding:8px 16px;border:1px solid #d5dfea;border-radius:6px;background:#f7f9fc;font-size:13px;color:#3b546f;text-decoration:none}
 .public-info-refined h2[id]{scroll-margin-top:110px}
 @media(max-width:700px){.public-info-refined main.shell{padding:0 16px;margin:22px auto}.public-info-refined .panel{padding:22px 20px}.public-info-refined h1{font-size:24px}.public-info-refined .actions a,.public-info-refined .jump a{min-height:44px}}
+/* Store links in the header of the separate pages (walkthrough Dec 12) */
+header nav .app-store-soon{align-self:center;font-size:12px;line-height:18px;color:#65768a;white-space:nowrap;padding:0 4px}
+@media(max-width:900px){header nav .app-store-soon{display:none}}
+@media(max-width:700px){.public-center-page header nav .app-store-link{display:none}}

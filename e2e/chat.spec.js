@@ -6,7 +6,7 @@ test("predefined chat keeps the reference layout and updates real directory sear
   await page.setViewportSize({ width: 1600, height: 1000 });
   await page.goto("/");
   await page
-    .getByRole("button", { name: "Find imaging options", exact: true })
+    .getByRole("button", { name: "Search prices", exact: true })
     .click();
   await page.locator("#agent").click();
   await expect(
