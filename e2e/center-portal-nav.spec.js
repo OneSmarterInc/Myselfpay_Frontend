@@ -11,9 +11,9 @@ test("an owner sees five sidebar items, and each page keeps its tabs", async ({ 
   await expect(tabs.getByRole("link", { name: "Overview" })).toHaveAttribute("aria-current", "page");
   await sidebar.getByRole("button", { name: "Prices", exact: true }).click();
   const prices = page.getByRole("navigation", { name: "Prices sections" });
-  await expect(prices.getByRole("link")).toHaveText(["Self-pay prices", "Current offers"]);
+  await expect(prices.getByRole("link")).toHaveText(["Self-pay prices", "Hospital comparison"]);
   await page.goto("/#center-pro/previous-scans");
-  await expect(page.getByRole("navigation", { name: "Insights sections" }).getByRole("link")).toHaveText(["Radiology count", "Nearby companies"]);
+  await expect(page.getByRole("heading", { name: /Medicare scans in ZIP|Scans by ZIP code/ }).first()).toBeVisible();
   await page.goto("/#center-pro/staff");
   await expect(page.getByRole("navigation", { name: "Team and activity sections" }).getByRole("link")).toHaveText(["Staff", "Activity log"]);
 });

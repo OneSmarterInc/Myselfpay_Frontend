@@ -3,6 +3,7 @@ import "./requests-polish.css";
 import { requestQuery } from "./api.js";
 import { useResource } from "./useResource.js";
 import { Alert, Pagination, Status, dateTime } from "./components.jsx";
+import { examLabel } from "./display.js";
 
 export default function Requests({ center, navigate, initialStatus = "" }) {
   const [search, setSearch] = useState(""),
@@ -111,7 +112,7 @@ export default function Requests({ center, navigate, initialStatus = "" }) {
                   <td data-label={status === "confirmed" ? "Appointment" : "Exam"}>
                     {status === "confirmed" && row.slot
                       ? dateTime(row.slot.starts_at, center.timezone)
-                      : row.exam}
+                      : examLabel(row.exam)}
                   </td>
                   <td data-label="Status">
                     <Status value={row.status} />

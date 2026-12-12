@@ -45,6 +45,9 @@ test("booking phone errors recover into OTP and the dashboard identifies the use
     .filter({ hasText: /Morning/ })
     .first()
     .click();
+  // Request a Time asks which scan when the search did not choose one (P8a).
+  const scan = page.getByRole("group", { name: "Which scan?" });
+  if (await scan.count()) await scan.getByLabel("MRI").check();
   await page.locator("#bookingConsent").check();
   await page.locator("#bookingSubmit").click();
   await expect(page.locator(".flow-reference-id")).toBeVisible();

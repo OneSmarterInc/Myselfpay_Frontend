@@ -14,14 +14,16 @@ function facilityAmount(offer, modality) {
   const line = summary.split('\n').find(value => value.startsWith(modality + ':'));
   return line ? positive(Number(line.match(/\$([\d,]+(?:\.\d+)?)/)?.[1]?.replaceAll(',',''))) : null;
 }
-export function RangeChart({ranges, facilityPrice, formatRange=rangeLabel, markerLabel="This center"}) {
-  const ceiling = chartCeiling(ranges, facilityPrice);
+export function RangeChart({ranges, facilityPrice, formatRange=rangeLabel, markerLabel="This center", capAtKey=""}) {
+  // capAtKey ends the axis at that range's highest value (P11d); longer ranges stop at the edge and keep their full figures in the label.
+  const capped = capAtKey ? ranges.find(item=>item.key===capAtKey && item.values.length) : null;
+  const ceiling = capped ? chartCeiling([capped], facilityPrice) : chartCeiling(ranges, facilityPrice);
   const marker = positive(facilityPrice) !== null ? facilityPrice / ceiling * 100 : null;
   return <div className="hc-chart" role="img" aria-label={ranges.map(item=>`${item.label}: ${formatRange(item.values)}`).join('. ') + (marker !== null ? `. ${markerLabel} ${dollars(facilityPrice)}.` : '')}>
     {marker !== null && <div className="hc-marker-heading"><span style={{'--hc-marker':`${marker}%`}}>{markerLabel} {dollars(facilityPrice)}</span></div>}
     {ranges.map(item => <div className={`hc-range hc-range-${item.key}`} key={item.key}>
       <div className="hc-range-label"><strong>{item.label}</strong><span>{formatRange(item.values)}</span></div>
-      <div className="hc-track">{item.values.length > 0 && <span className="hc-range-fill" style={{left:`${Math.min(...item.values)/ceiling*100}%`,width:`${Math.max(0.6,(Math.max(...item.values)-Math.min(...item.values))/ceiling*100)}%`,maxWidth:'100%'}}/>}{marker !== null && <span className="hc-facility-line" style={{left:`${marker}%`}}/>}{!item.values.length && <span className="hc-track-empty">Not posted</span>}</div>
+      <div className="hc-track">{item.values.length > 0 && <span className="hc-range-fill" style={{left:`${Math.min(100,Math.min(...item.values)/ceiling*100)}%`,width:`${Math.max(0.6,Math.min(100-Math.min(100,Math.min(...item.values)/ceiling*100),(Math.max(...item.values)-Math.min(...item.values))/ceiling*100))}%`,maxWidth:'100%'}}/>}{marker !== null && <span className="hc-facility-line" style={{left:`${marker}%`}}/>}{!item.values.length && <span className="hc-track-empty">Not posted</span>}</div>
     </div>)}
     <div className="hc-axis">{[0,0.25,0.5,0.75,1].map(value=><span key={value}>{value===0?'$0':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(ceiling*value)}</span>)}</div>
   </div>;

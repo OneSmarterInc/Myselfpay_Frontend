@@ -88,9 +88,13 @@ export default function OriginalBooking({
     };
   }, [entry.booking_id, offer?.id]);
   const change = (key, value) => setDraft((old) => ({ ...old, [key]: value }));
+  // P8a: when neither the search nor the listing says MRI or CT, ask the patient.
+  const [askScan] = useState(() => !["MRI", "CT"].includes(draft.service));
   async function submit(event) {
     event.preventDefault();
     event.stopPropagation();
+    if (askScan && !["MRI", "CT"].includes(draft.service))
+      return setError("Choose MRI or CT so the center knows which scan you need.");
     if (!draft.slots.length)
       return setError("Select at least one preferred time.");
     if (!draft.consent)
@@ -157,6 +161,23 @@ export default function OriginalBooking({
                 </p>
               )}
             </section>
+            {askScan && (
+              <fieldset className="flow-card flow-scan">
+                <legend>Which scan?</legend>
+                <div className="flow-scan-choices">
+                  {["MRI", "CT"].map((value) => (
+                    <label key={value}>
+                      <input type="radio" name="scan" value={value} checked={draft.service === value} onChange={() => change("service", value)} />
+                      {value}
+                    </label>
+                  ))}
+                </div>
+                <label className="flow-scan-body">
+                  Body area (optional)
+                  <input type="text" maxLength={60} placeholder="For example, knee or lower back" value={draft.exam || ""} onChange={(e) => change("exam", e.target.value)} />
+                </label>
+              </fieldset>
+            )}
             <TimeSlotPicker
               draft={draft}
               options={options}

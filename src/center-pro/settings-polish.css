@@ -69,3 +69,5 @@
 .center-pro-root.workspace-layout .hours-panel .working-time-input select{min-height:44px;height:44px;font-size:16px}
 .center-pro-root.workspace-layout .hours-row{padding:12px 0}
 }
+/* P15a: keep AM and PM fully visible */
+.center-pro-root .working-time-input select:last-child{flex:0 0 auto;min-width:72px}

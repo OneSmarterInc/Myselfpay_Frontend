@@ -9,5 +9,6 @@ export function ohioHospitalRows(hospitals = []) {
 }
 export function ohioHospitalSummary(rows) {
   const count=rows.reduce((sum,row)=>sum+row.source_records,0);
-  return `${rows.length} hospital${rows.length===1?'':'s'} in Ohio ${count?`have ${count.toLocaleString('en-US')} source price records`:'publish hospital prices'}.`;
+  const hospitals=`${rows.length} Ohio hospital${rows.length===1?'':'s'}`;
+  return count?`Based on ${count.toLocaleString('en-US')} price${count===1?'':'s'} that ${hospitals} publish.`:`Based on prices that ${hospitals} publish.`;
 }
