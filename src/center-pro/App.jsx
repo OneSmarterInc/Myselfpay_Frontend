@@ -288,7 +288,7 @@ export default function App() {
                     </option>
                     {session.centers.map((c) => (
                       <option value={c.id} key={c.id}>
-                        {c.name} Â· {c.role}
+                        {c.name} — {c.role}
                       </option>
                     ))}
                   </select>
