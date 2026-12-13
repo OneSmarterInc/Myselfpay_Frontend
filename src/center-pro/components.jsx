@@ -169,8 +169,9 @@ export function Drawer({ open, onClose, onNavigate, route, role, onSignOut, busy
   );
 }
 
-// Keep the employer directory accessible; unmapped centers show its empty state.
-export const NEARBY_COMPANIES_READY = true;
+// Nearby employers stays hidden until the employer data is wired and its sources are cleared (Vikram, Dec 13).
+// Set to true to show the tab again; the page, its note and its route are kept.
+export const NEARBY_COMPANIES_READY = false;
 
 export function WorkspaceSections({ route, role }) {
   const groups = role === "owner" ? [
