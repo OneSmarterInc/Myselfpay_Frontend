@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { Drawer, WorkspaceSections } from "../src/center-pro/components.jsx";
+import { Drawer, NEARBY_COMPANIES_READY, WorkspaceSections } from "../src/center-pro/components.jsx";
 
 globalThis.matchMedia = () => ({ matches: true, addEventListener() {}, removeEventListener() {} });
 
@@ -23,12 +23,16 @@ describe("center portal sidebar", () => {
     expect(nav("staff", "requests").labels.slice(0, 3)).toEqual(["Requests", "Scheduling", "Activity log"]);
     expect(nav("admin", "overview").labels.slice(0, 3)).toEqual(["Overview", "Centers and access", "Organization audit"]);
   });
+  it("keeps Nearby employers hidden until the employer data is ready", () => {
+    expect(NEARBY_COMPANIES_READY).toBe(false);
+    expect(renderToStaticMarkup(<WorkspaceSections route="previous-scans" role="owner" />)).not.toContain("Nearby employers");
+  });
   it("offers tabs that reach each owner page", () => {
     const tabs = (route) => [...renderToStaticMarkup(<WorkspaceSections route={route} role="owner" />).matchAll(/href="#center-pro\/([^"]+)"/g)].map((m) => m[1]);
     expect(tabs("overview")).toEqual(["overview", "inbox", "schedule"]);
     expect(tabs("pricing")).toEqual(["self-pay-prices", "pricing"]);
-    expect(tabs("previous-scans")).toEqual(["previous-scans", "nearby-companies"]);
-    expect(tabs("nearby-companies")).toEqual(["previous-scans", "nearby-companies"]);
+    expect(tabs("previous-scans")).toEqual(NEARBY_COMPANIES_READY ? ["previous-scans", "nearby-companies"] : []);
+    expect(tabs("nearby-companies")).toEqual(NEARBY_COMPANIES_READY ? ["previous-scans", "nearby-companies"] : []);
     expect(tabs("availability")).toEqual(["profiles", "working-hours"]);
     expect(tabs("audit")).toEqual(["staff", "audit"]);
   });
