@@ -8,6 +8,8 @@ const count=value=>value===null||value===undefined?'Not available':Number(value)
 
 // Scans by ZIP code (walkthrough P12): the center's own ZIP totals, then the names of the
 // imaging centers in that ZIP. The totals belong to the ZIP code, so no number sits beside a name.
+// Only web addresses become links; anything else stays plain text (F1).
+export function centerWebsite(value){try{const url=new URL(String(value||''));return ['https:','http:'].includes(url.protocol)?url.href:''}catch{return ''}}
 export default function PreviousScans({center}){
  const [page,setPage]=useState(1),[retry,setRetry]=useState(0);
  const totals=useResource(center.role==='owner'?`/centers/${center.id}/previous-scans?${new URLSearchParams({page:'1',page_size:'5'})}`:null,retry);
@@ -27,7 +29,7 @@ export default function PreviousScans({center}){
   </section>
   <section className="panel data-panel previous-scans-panel" aria-labelledby="zip-centers-heading">
    <div className="panel-heading"><h2 id="zip-centers-heading">Imaging centers in ZIP {zip}</h2></div>
-   {names.loading?<p className="table-state" role="status">Loading centers…</p>:names.error?<div className="table-state"><Alert error>{names.error}</Alert><button onClick={()=>setRetry(n=>n+1)}>Try again</button></div>:!centers.length?<p className="table-state">No other imaging centers are listed in ZIP {zip}.</p>:<ul className="zip-center-list">{centers.map(row=><li key={row.id}><span className="scan-center-name">{displayCenterName(row.center_name)}</span>{row.current&&<span className="cell-note">Your center</span>}</li>)}</ul>}
+   {names.loading?<p className="table-state" role="status">Loading centers…</p>:names.error?<div className="table-state"><Alert error>{names.error}</Alert><button onClick={()=>setRetry(n=>n+1)}>Try again</button></div>:!centers.length?<p className="table-state">No other imaging centers are listed in ZIP {zip}.</p>:<ul className="zip-center-list">{centers.map(row=><li key={row.id}>{centerWebsite(row.website)?<a className="scan-center-name" href={centerWebsite(row.website)} target="_blank" rel="noopener noreferrer">{displayCenterName(row.center_name)}</a>:<span className="scan-center-name">{displayCenterName(row.center_name)}</span>}{row.current&&<span className="cell-note">Your center</span>}</li>)}</ul>}
    {names.data&&names.data.count>20&&<Pagination count={names.data.count} page={page} size={20} onPage={setPage}/>}
   </section>
  </>;
