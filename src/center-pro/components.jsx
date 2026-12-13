@@ -169,8 +169,8 @@ export function Drawer({ open, onClose, onNavigate, route, role, onSignOut, busy
   );
 }
 
-// Nearby companies stays hidden until the employer data is wired to the page (P13d, Akshay P13e).
-export const NEARBY_COMPANIES_READY = false;
+// Keep the employer directory accessible; unmapped centers show its empty state.
+export const NEARBY_COMPANIES_READY = true;
 
 export function WorkspaceSections({ route, role }) {
   const groups = role === "owner" ? [
