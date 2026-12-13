@@ -176,7 +176,7 @@ export function WorkspaceSections({ route, role }) {
   const groups = role === "owner" ? [
     { label: "Requests", items: [["overview", "Overview"], ["inbox", "Inbox"], ["schedule", "Confirmed"]], aliases: ["requests"] },
     { label: "Prices", items: [["self-pay-prices", "Self-pay prices"], ["pricing", "Hospital comparison"]], aliases: [] },
-    { label: "Insights", items: [["previous-scans", "Scans by ZIP code"], ...(NEARBY_COMPANIES_READY ? [["nearby-companies", "Nearby companies"]] : [])], aliases: ["outreach", "market", "nearby-companies"] },
+    { label: "Insights", items: [["previous-scans", "Scans by ZIP code"], ...(NEARBY_COMPANIES_READY ? [["nearby-companies", "Nearby employers"]] : [])], aliases: ["outreach", "market", "nearby-companies"] },
     { label: "My center", items: [["profiles", "Profile"], ["working-hours", "Working hours"]], aliases: ["availability"] },
     { label: "Team and activity", items: [["staff", "Staff"], ["audit", "Activity log"]], aliases: [] },
   ] : role === "staff" ? [
