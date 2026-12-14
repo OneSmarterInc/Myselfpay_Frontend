@@ -5,8 +5,8 @@ import "./data-notes.css";
 function Note({ title, lead, children }) {
   return (
     <details className="data-note">
-      <summary><span className="data-note-title">{title}</span> <span className="data-note-lead">{lead}</span></summary>
-      <div className="data-note-body">{children}</div>
+      <summary><span className="data-note-title">{title}</span><span className="data-note-lead">{lead}</span></summary>
+      <div className="data-note-body">{children}<p className="data-note-page"><a href="/data-sources" target="_blank" rel="noopener">Open the full page: How we build our data</a></p></div>
     </details>
   );
 }
