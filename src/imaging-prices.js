@@ -1,3 +1,4 @@
+import {requiresPriceConfirmation} from './hospital-price-review.js';
 const API_ORIGIN = 'https://myselfpayheathdata.onesmarter.com';
 const BASE = (import.meta.env.VITE_IMAGING_API_BASE || '/imaging-prices').replace(/\/$/, '');
 const cache = new Map();
@@ -5,6 +6,7 @@ export const validZip = value => /^\d{5}$/.test(String(value || ''));
 export const positive = value => typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : null;
 export const dollars = value => positive(value) === null ? 'Not posted' : new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', minimumFractionDigits:Number.isInteger(value)?0:2, maximumFractionDigits:2}).format(value);
 export function rangeLabel(values) {
+  if(requiresPriceConfirmation(values))return 'Price requires confirmation';
   const numbers = values.filter(value => positive(value) !== null);
   if (!numbers.length) return 'Not posted';
   const low = Math.min(...numbers), high = Math.max(...numbers);
@@ -29,6 +31,7 @@ export function normalizeHospitals(rows, zip) {
   }).sort((a,b) => String(a.hospital_name).localeCompare(String(b.hospital_name)));
 }
 export function hospitalRanges(rows) {
+  rows=rows.map(row=>{const next={...row};for(const keys of [['self_pay_median','self_pay_min'],['gross_charge'],['insured_min','insured_max','insured_median']])if(requiresPriceConfirmation(keys.map(key=>row[key])))for(const key of keys)next[key]=null;return next;});
   return [
     {key:'cash', label:'Hospital cash price', values:rows.flatMap(row => positive(row.self_pay_median) !== null ? [row.self_pay_median] : positive(row.self_pay_min) !== null ? [row.self_pay_min] : [])},
     {key:'gross', label:'Gross charge', values:rows.map(row => row.gross_charge).filter(value => positive(value) !== null)},
