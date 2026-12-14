@@ -1,5 +1,6 @@
 import { importedStartingPrices } from "./center-price-prefill.js";
 import {centerStates} from './center-state-options.js';
+import CenterLocationEditor from './center-location-editor.jsx';
 import CenterEmails from './center-pro/CenterEmails.jsx';
 import { useEffect, useRef, useState } from "react";
 import { writeCenterSession } from "./account-menu.js";
@@ -565,7 +566,10 @@ function ContactEditor({ field, current, entryId, onDone }) {
   );
 }
 
-function ProfileFieldEditor({ center, field, current, pending, onDone, heading = false }) {
+function ProfileFieldEditor(props) {
+  return props.field === 'zip' || props.field === 'state' ? <CenterLocationEditor {...props} /> : <ProfileValueEditor {...props} />;
+}
+function ProfileValueEditor({ center, field, current, pending, onDone, heading = false }) {
   const isSite = field === "website",
     label = field === "name" ? "name" : isSite ? "website" : field === "state" ? "state" : field === "zip" ? "ZIP code" : "address",
     [editing, setEditing] = useState(false),
