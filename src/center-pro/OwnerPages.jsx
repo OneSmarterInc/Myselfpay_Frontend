@@ -1110,5 +1110,5 @@ function CenterCHRComparison({center}) {
  if(resource.error)return <section className="panel"><Alert error>{resource.error}</Alert><button onClick={()=>setRetry(n=>n+1)}>Try again</button></section>;
  if(!resource.data)return null;
  const selected=chrFacilityOffer(resource.data);
- return <section className="center-chr-comparison" aria-label="Hospital price comparison"><CHRIndex compact key={center.id} offer={selected} comparisonAPI={api} comparisonPath={`/centers/${center.id}/chr-index`} /></section>;
+ return <section className="center-chr-comparison" aria-label="Hospital price comparison"><CHRIndex compact key={center.id} offer={selected} comparisonAPI={api} comparisonPath={`/centers/${center.id}/chr-index`} /><p className="muted data-notes-link"><a href="/data-sources">How we build these numbers</a></p></section>;
 }

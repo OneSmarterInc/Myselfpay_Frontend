@@ -19,7 +19,7 @@ export default function PreviousScans({center}){
  if(center.role!=='owner')return <Alert error>Scans by ZIP code is available to center owners only.</Alert>;
  if(totals.loading)return <p className="table-state" role="status">Loading scan counts…</p>;
  if(totals.error)return <div className="table-state"><Alert error>{totals.error}</Alert><button onClick={()=>setRetry(n=>n+1)}>Try again</button></div>;
- if(!zip)return <section className="panel saved-zip-history"><div className="saved-zip-intro"><h2>Scans by ZIP code</h2><p>Add your ZIP code under My center to see scan counts for your area.</p></div></section>;
+ if(!zip)return <section className="panel saved-zip-history"><div className="saved-zip-intro"><h2>Scans by ZIP code</h2><p>Add your ZIP code under My center to see scan counts for your area.</p><p><a href="/data-sources">How we build these numbers</a></p></div></section>;
  const history=totals.data.center_zip_history;
  const centers=(names.data?.results||[]).filter(row=>row.zip_code===zip);
  return <>

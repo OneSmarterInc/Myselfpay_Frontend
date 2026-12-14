@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { employerSourceNote } from '../src/center-pro/NearbyCompanies.jsx';
 
 describe('employer source note', () => {
-  it('keeps company-wide counts distinct from ZIP employment', () => {
-    expect(employerSourceNote()).toContain('Counts may cover multiple locations and are not ZIP-level employment totals.');
+  it('uses the note Vikram approved, with the list date', () => {
+    expect(employerSourceNote()).toBe('Employer names, sizes and addresses come from open and public sources, collected with the help of AI tools, and are correct as of December 8, 2026. Employee counts may cover several locations of the same company.');
   });
-  it('does not invent a verification date or distance for the ZIP CSV', () => {
-    expect(employerSourceNote()).not.toMatch(/correct as of|distances|2026/);
+  it('mentions no distances, since the page shows none', () => {
+    expect(employerSourceNote()).not.toMatch(/distance/i);
   });
 });
