@@ -92,3 +92,8 @@
 .center-pro-root.workspace-layout .center-chr-comparison .hc-marker-heading{height:auto}
 .center-pro-root.workspace-layout .center-chr-comparison .hc-marker-heading,.center-pro-root.workspace-layout .center-chr-comparison .hc-axis{margin-left:0}
 }
+/* Wider label column so "Most hospitals … · median …" fits on two lines (Vikram, Dec 14). */
+@media(min-width:601px){
+.center-pro-root.workspace-layout .center-chr-comparison .hc-range{grid-template-columns:300px minmax(0,1fr)}
+.center-pro-root.workspace-layout .center-chr-comparison .hc-marker-heading,.center-pro-root.workspace-layout .center-chr-comparison .hc-axis{margin-left:312px}
+}
