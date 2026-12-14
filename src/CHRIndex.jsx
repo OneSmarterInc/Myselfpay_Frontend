@@ -1,4 +1,4 @@
-import {ohioHospitalRows,ohioHospitalSummary} from './ohio-ranges.js';
+import {ohioHospitalHeading,ohioHospitalRows,ohioHospitalSummary} from './ohio-ranges.js';
 import {californiaRanges,californiaPriceRange,californiaRangeLabel} from './california-ranges.js';
 import {useEffect,useRef,useState} from 'react';
 import {api} from './api.js';
@@ -27,6 +27,8 @@ function OhioCHRIndex({offer,comparisonAPI=api,comparisonPath="/chr-index",delaw
   const mri=listed(offer,'MRI')||'0';
   const ct=listed(offer,'CT')||'0';
   const referencePrice=highestDisplayedPrice(offer)||100;
+  // The marker is the center's highest listed MRI or CT price; compare and name that exam only.
+  const exam=Number(mri)>0&&Number(mri)===Number(referencePrice)?'MRI':Number(ct)>0&&Number(ct)===Number(referencePrice)?'CT':'';
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState('');
   const [result,setResult]=useState(null);
@@ -39,23 +41,22 @@ function OhioCHRIndex({offer,comparisonAPI=api,comparisonPath="/chr-index",delaw
     if(!stateOnly&&!validZip(zip)&&!(ohio&&!zip)){setError('This center has no saved five-digit ZIP code. Hospital comparison is unavailable.');return;}
     const request=++sequence.current;setBusy(true);setError('');
     const params=new URLSearchParams({zip:stateOnly?"":zip,mri,ct,threshold:String(referencePrice),view:"filtered"});
+    if(exam)params.set("exam",exam);
     if(delaware)params.set('state','DE');
     if(ohio){params.set('state',delaware?'DE':'OH');if(stateOnly){params.set('scope','state')}else{params.set('city',city);if(latitude!==undefined&&longitude!==undefined){params.set('latitude',latitude);params.set('longitude',longitude);}}}
     comparisonAPI(comparisonPath+'?'+params).then(data=>{if(request!==sequence.current)return;setResult(data);setExpanded(false);}).catch(error=>{if(request===sequence.current)setError(error.message);}).finally(()=>{if(request===sequence.current)setBusy(false);});
     return()=>{sequence.current++;};
-  },[zip,mri,ct,referencePrice,ohio,city,latitude,longitude,comparisonAPI,comparisonPath,delaware,stateOnly]);
+  },[zip,mri,ct,referencePrice,exam,ohio,city,latitude,longitude,comparisonAPI,comparisonPath,delaware,stateOnly]);
   const rows=ohioHospitalRows(result?.hospitals||[]);
   const threshold=Math.max(...Object.values(result?.thresholds||{}).filter(value=>Number.isFinite(value)&&value>0),referencePrice);
   const ranges=californiaRanges(rows.map(row=>{const p=row.prices.Combined;return {cash_min:p.self_pay_min,cash_max:p.self_pay_max,gross_min:p.gross_min,gross_max:p.gross_charge,insured_min:p.insured_min,insured_max:p.insured_max}}));
   const initialCount=phone?4:6;
   const stateName=delaware?'Delaware':'Ohio';
-  // The marker is the center's highest listed MRI or CT price; name that exam.
-  const exam=Number(mri)>0&&Number(mri)===Number(referencePrice)?'MRI':Number(ct)>0&&Number(ct)===Number(referencePrice)?'CT':'';
   const marker=result?.threshold_basis==='Default'?'Threshold':compact?(exam?`Your ${exam} price`:'Your price'):'This center';
   if(!ohio)return <section className="chr-screen"><section className="hospital-comparison" aria-labelledby="dialogTitle"><h2 id="dialogTitle">CHR index</h2><p role="status">Data for this state is not available at this moment.</p></section></section>;
   return <section className="chr-screen">
     <section className="hospital-comparison" aria-labelledby="dialogTitle">
-      <div className="hc-heading"><div><h2 id="dialogTitle">{stateName} hospital prices{exam?` for ${exam}`:''}</h2><p>{result?ohioHospitalSummary(rows):error?'Ohio hospital prices could not be loaded.':'Loading Ohio hospital prices.'}</p></div></div>
+      <div className="hc-heading"><div><h2 id="dialogTitle">{ohioHospitalHeading({stateName,exam,price:result?.threshold_basis==='Default'?null:threshold})}</h2><p>{result?ohioHospitalSummary(rows,{stateName,exam,price:result.threshold_basis==='Default'?null:threshold,statewide:result.scope==='state'}):error?`${stateName} hospital prices could not be loaded.`:`Loading ${stateName} hospital prices.`}</p></div></div>
       {error&&<p role="alert" className="hc-error">{error}</p>}
       {busy&&<div className="hc-loading" role="status"><span className="hc-spinner" aria-hidden="true"/>Checking hospital prices…</div>}
       {!busy&&result&&<>
