@@ -58,3 +58,16 @@
 .center-pro-root.workspace-layout .saved-zip-history{display:block}
 .center-pro-root.workspace-layout .saved-zip-history dl{margin-top:14px}
 }
+
+@media(min-width:681px){
+.center-pro-root.workspace-layout .nearby-companies-panel table{min-width:1000px}
+.center-pro-root.workspace-layout .nearby-companies-panel th,.center-pro-root.workspace-layout .nearby-companies-panel td{width:auto}
+.center-pro-root.workspace-layout .nearby-companies-panel th:nth-child(1){width:7%}
+.center-pro-root.workspace-layout .nearby-companies-panel th:nth-child(2){width:5%}
+.center-pro-root.workspace-layout .nearby-companies-panel th:nth-child(3){width:17%}
+.center-pro-root.workspace-layout .nearby-companies-panel th:nth-child(4){width:19%}
+.center-pro-root.workspace-layout .nearby-companies-panel th:nth-child(5){width:20%}
+.center-pro-root.workspace-layout .nearby-companies-panel th:nth-child(6){width:12%}
+.center-pro-root.workspace-layout .nearby-companies-panel th:nth-child(7){width:12%}
+.center-pro-root.workspace-layout .nearby-companies-panel th:nth-child(8){width:8%}
+}
