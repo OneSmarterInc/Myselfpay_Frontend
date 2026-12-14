@@ -1,4 +1,5 @@
 import NearLocationChoice from "./NearLocationChoice.jsx";
+import { HospitalPricesNote } from "./center-pro/DataNotes.jsx";
 import { readNativeSearch, saveNativeSearch, pushNativeSearchScreen } from './native-navigation.js';
 import { centerStates } from "./center-state-options.js";
 import { lazy, Suspense } from 'react';
@@ -1646,7 +1647,7 @@ export default function App() {
             <h2 id="dialogTitle">Log out?</h2>
             <p>Are you sure you want to log out?</p>
             <div className="actions"><button type="button" onClick={close}>Cancel</button><button type="button" className="danger" disabled={busy} onClick={()=>{const center=dialog.center;close();void (center?performCenterLogout():performLogout());}}>Log out</button></div>
-          </section> : dialog.type === "near-location" ? <NearLocationChoice zip={/^[0-9]{5}$/.test(account?.zip_code||"")?account.zip_code:""} onCurrent={chooseCurrentLocation} onSaved={()=>void chooseSavedZip()} onEdit={()=>{close();stopSpatial();setProfileZipPrompt("Update your ZIP code here.");openDashboard("profile");}} onCancel={close}/> : dialog.type === "chr-index" ? <CHRIndex offer={dialog.offer}/> : dialog.type === "booking-login" ? <section className="booking-account-choice">
+          </section> : dialog.type === "near-location" ? <NearLocationChoice zip={/^[0-9]{5}$/.test(account?.zip_code||"")?account.zip_code:""} onCurrent={chooseCurrentLocation} onSaved={()=>void chooseSavedZip()} onEdit={()=>{close();stopSpatial();setProfileZipPrompt("Update your ZIP code here.");openDashboard("profile");}} onCancel={close}/> : dialog.type === "chr-index" ? <><CHRIndex offer={dialog.offer}/><HospitalPricesNote center={false}/></> : dialog.type === "booking-login" ? <section className="booking-account-choice">
             <h2 id="dialogTitle">{nativeApp ? "Request a time" : pendingBooking?.entry?.name ? `Request a time at ${pendingBooking.entry.name}` : "Request a time"}</h2>
             {nativeApp && pendingBooking?.entry?.name && <p className="booking-choice-center">{pendingBooking.entry.name}</p>}
             <p>Enter your mobile number and we text you a code. No password.</p>

@@ -23,7 +23,7 @@ export default defineConfig({
             return;
           }
           if (
-            /^\/(about|contact|privacy-terms|for-imaging-centers|data-sources)\/?$/.test(
+            /^\/(about|contact|privacy-terms|for-imaging-centers)\/?$/.test(
               request.url,
             )
           ) {
