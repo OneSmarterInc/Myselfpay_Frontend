@@ -19,6 +19,6 @@ describe("inline data notes", () => {
     const html = renderToStaticMarkup(<ScanCountsNote />);
     expect(html).toContain("2022 to 2024: actual counts.");
     expect(html).toContain("2025 and 2026: estimates.");
-    expect(html).not.toContain("/data-sources");
+    expect(html).toContain("href=\"/data-sources\"");
   });
 });
