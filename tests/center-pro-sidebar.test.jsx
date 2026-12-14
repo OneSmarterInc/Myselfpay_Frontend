@@ -23,9 +23,9 @@ describe("center portal sidebar", () => {
     expect(nav("staff", "requests").labels.slice(0, 3)).toEqual(["Requests", "Scheduling", "Activity log"]);
     expect(nav("admin", "overview").labels.slice(0, 3)).toEqual(["Overview", "Centers and access", "Organization audit"]);
   });
-  it("keeps Nearby employers hidden until the employer data is ready", () => {
-    expect(NEARBY_COMPANIES_READY).toBe(false);
-    expect(renderToStaticMarkup(<WorkspaceSections route="previous-scans" role="owner" />)).not.toContain("Nearby employers");
+  it("shows Nearby employers beside Scans by ZIP code", () => {
+    expect(NEARBY_COMPANIES_READY).toBe(true);
+    expect(renderToStaticMarkup(<WorkspaceSections route="previous-scans" role="owner" />)).toContain("Nearby employers");
   });
   it("offers tabs that reach each owner page", () => {
     const tabs = (route) => [...renderToStaticMarkup(<WorkspaceSections route={route} role="owner" />).matchAll(/href="#center-pro\/([^"]+)"/g)].map((m) => m[1]);

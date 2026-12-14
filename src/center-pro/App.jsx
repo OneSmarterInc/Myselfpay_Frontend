@@ -19,7 +19,7 @@ import { activityLabel, activityCategory, activityDetails } from "./activity.js"
 import { useEffect, useLayoutEffect, useState } from "react";
 import { api } from "./api.js";
 import { useResource } from "./useResource.js";
-import { Alert, Drawer, NEARBY_COMPANIES_READY, Pagination, WorkspaceSections, dateTime } from "./components.jsx";
+import { Alert, Drawer, Pagination, WorkspaceSections, dateTime } from "./components.jsx";
 import Requests from "./Requests.jsx";
 import Dashboard from "./Dashboard.jsx";
 import RequestDetails from "./RequestDetails.jsx";
@@ -308,7 +308,7 @@ export default function App() {
           <>
             <WorkspaceSections route={route} role={center.role} />
             <div key={center.id + ":" + route}>
-              {route === "previous-scans" || (route === "nearby-companies" && !NEARBY_COMPANIES_READY) ? <PreviousScans center={center} /> : route === "nearby-companies" ? <NearbyCompanies center={center} /> : center.role === "owner" && ["self-pay-prices", "profiles"].includes(route) ? (
+              {route === "previous-scans" ? <PreviousScans center={center} /> : route === "nearby-companies" ? <NearbyCompanies center={center} /> : center.role === "owner" && ["self-pay-prices", "profiles"].includes(route) ? (
                 <CenterWorkspace embedded ownerCenterId={center.id} initialTab={{inbox:"open","self-pay-prices":"prices",profiles:"profile"}[route]} onLogin={()=>navigate("sign-in")} />
               ) : route === "help" ? (
                 <section className="panel"><CenterFaq /><a href="/contact">Contact MySelfPay</a></section>
