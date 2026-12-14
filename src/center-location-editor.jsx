@@ -3,6 +3,8 @@ import {api} from './api.js';
 import {centerAPI} from './center-api.js';
 import {centerStates} from './center-state-options.js';
 
+export const lookupZipState=zip=>api('/zip-state?zip='+encodeURIComponent(zip),undefined,'GET');
+
 const stateCode=value=>centerStates.find(s=>s.code===value)?.code || String(value||'').match(/\b[A-Z]{2}\b/)?.[0] || '';
 export default function CenterLocationEditor({center,field,current,pending,onDone}){
  const currentZip=String(center.zip||center.zip_code||'');
@@ -14,7 +16,7 @@ export default function CenterLocationEditor({center,field,current,pending,onDon
   setResolved(null);
   if(!/^[0-9]{5}$/.test(zip)){setLoading(false);return;}
   const controller=new AbortController();setLoading(true);setError('');
-  api('/zip-state?zip='+zip,{signal:controller.signal}).then(data=>{
+  lookupZipState(zip).then(data=>{
    if(controller.signal.aborted)return;
    setResolved(data);
    if(pinned&&state&&data.state!==state)setError(`ZIP ${zip} belongs to ${centerStates.find(s=>s.code===data.state)?.name||data.state}. Enter a ZIP in the selected state or change the state.`);
