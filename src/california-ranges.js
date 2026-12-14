@@ -1,9 +1,11 @@
 const numbers=values=>values.filter(value=>value!==null&&value!==undefined&&value!=='').map(Number).filter(value=>Number.isFinite(value)&&value>=0);
+const lows=(rows,a,b)=>rows.map(row=>numbers([row[a],row[b]])).filter(pair=>pair.length).map(pair=>Math.min(...pair));
 export function californiaRanges(rows){
  return [
-  {key:'cash',label:'Hospital cash price',values:rows.flatMap(row=>numbers([row.cash_min,row.cash_max]))},
-  {key:'gross',label:'List price (gross charge)',values:rows.flatMap(row=>numbers([row.gross_min,row.gross_max]))},
-  {key:'insured',label:'Insurer rates',values:rows.flatMap(row=>numbers([row.insured_min,row.insured_max]))},
+  // points: each hospital's lowest figure, used for the middle half and median.
+  {key:'cash',label:'Hospital cash price',values:rows.flatMap(row=>numbers([row.cash_min,row.cash_max])),points:lows(rows,'cash_min','cash_max')},
+  {key:'gross',label:'List price (gross charge)',values:rows.flatMap(row=>numbers([row.gross_min,row.gross_max])),points:lows(rows,'gross_min','gross_max')},
+  {key:'insured',label:'Insurer rates',values:rows.flatMap(row=>numbers([row.insured_min,row.insured_max])),points:lows(rows,'insured_min','insured_max')},
  ];
 }
 export function californiaPriceRange(low,high){
