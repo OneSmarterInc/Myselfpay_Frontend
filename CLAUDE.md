@@ -16,7 +16,7 @@ Claude never merges or pushes on any other message: a question, a screenshot, a 
 3. The branch is up to date with its base and has no conflicts.
 4. The PR body lists any manual step (database change, scheduler, environment variable) and whether it is done.
 
-If a manual step must come first, Claude does not merge until Vikram types **approve db** for that change record. Then Claude applies nothing itself: Vikram or the named operator runs the hosted-database step after a verified backup.
+If a manual step must come first, Claude does not merge until Vikram types **approve db** for that change record. The hosted-database step runs only after a verified backup: Vikram or the named operator runs it, or Claude runs it through the OneSmarter MCP when Vikram directs it and confirms the backup ("backup verified"). Claude records who ran it, when, and what changed in the change record. Claude never drops a table or deletes data through the MCP without Vikram's typed confirmation naming it.
 
 ## Always in force
 
