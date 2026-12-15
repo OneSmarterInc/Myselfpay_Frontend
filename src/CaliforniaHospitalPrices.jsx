@@ -18,7 +18,7 @@ export default function CaliforniaHospitalPrices({comparisonAPI,comparisonPath,m
  const reference=californiaReference(threshold)??(Math.max(californiaReference(mri)||0,californiaReference(ct)||0)||100);
  const basis=californiaReference(threshold)!==null?'Facility':californiaReference(mri)!==null||californiaReference(ct)!==null?'Facility':'Default';
  return <section className={"chr-screen"+(compact?" chr-screen-compact":"")}><section className="hospital-comparison" aria-labelledby="ca-hospital-heading">
-  <div className="hc-heading"><div><h2 id="ca-hospital-heading">Hospitals in {stateName} publish</h2><p>{state.data?`${state.data.hospital_count} hospitals in ${stateName} have ${state.data.source_records.toLocaleString('en-US')} source price records.`:`Loading ${stateName} hospital prices.`} Statewide hospital prices.</p></div></div>
+  <div className="hc-heading"><div><h2 id="ca-hospital-heading">{stateName} hospital prices</h2><p>{state.data?state.data.hospital_count?`${state.data.hospital_count} hospitals in ${stateName} have ${state.data.source_records.toLocaleString('en-US')} source price records.`:'No matching source prices were returned.':`Loading ${stateName} hospital prices.`} Statewide comparison: city searches use the state’s hospital data. Some hospitals publish only cash or gross prices.</p></div></div>
   {state.loading&&<div className="hc-loading" role="status"><span className="hc-spinner" aria-hidden="true"/>Checking hospital prices...</div>}
   {state.error&&<div role="alert"><p className="hc-error">{state.error}</p><button className="hc-button" onClick={()=>setRetry(value=>value+1)}>Retry</button></div>}
   {!state.loading&&state.data&&<>
@@ -28,7 +28,7 @@ export default function CaliforniaHospitalPrices({comparisonAPI,comparisonPath,m
     <table className="hc-hospital-table chr-hospital-table"><thead><tr><th>Hospital</th><th>Cash price</th><th>Gross charge</th><th>Insurer rates</th></tr></thead><tbody>{displayed.map(row=><tr key={row.hospital_name}><th scope="row"><strong>{row.hospital_name}</strong></th><td data-label="Cash">{californiaPriceRange(row.cash_min,row.cash_max)}</td><td data-label="Gross">{californiaPriceRange(row.gross_min,row.gross_max)}</td><td data-label="Insurer">{californiaPriceRange(row.insured_min,row.insured_max)}</td></tr>)}</tbody></table>
     {compact&&rows.length>initialCount&&<nav className="hc-compact-pages" aria-label="Hospital results pages"><span role="status">{currentPage*initialCount+1}–{Math.min((currentPage+1)*initialCount,rows.length)} of {rows.length} hospitals</span><div><button type="button" className="hc-button" disabled={currentPage===0} onClick={()=>setPage(currentPage-1)}>Previous</button><button type="button" className="hc-button" disabled={currentPage===pages-1} onClick={()=>setPage(currentPage+1)}>Next</button></div></nav>}
     {!compact&&rows.length>initialCount&&!expanded&&<button type="button" className="hc-button hc-show-all" onClick={()=>setExpanded(true)}>Show all {rows.length} hospitals</button>}
-   </>:<div className="hc-empty"><h3>No {stateName} hospital prices found</h3></div>}
+   </>:<div className="hc-empty"><h3>No matching {stateName} hospital prices available</h3><p>No hospital records were returned for this comparison. This does not mean there are no hospitals in {stateName}.</p></div>}
    
   </>}
  </section></section>;
