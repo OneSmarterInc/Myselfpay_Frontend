@@ -1,4 +1,5 @@
 import NearLocationChoice from "./NearLocationChoice.jsx";
+import { startUsage, track } from "./usage.js";
 import { HospitalPricesNote } from "./center-pro/DataNotes.jsx";
 import { readNativeSearch, saveNativeSearch, pushNativeSearchScreen } from './native-navigation.js';
 import { centerStates } from "./center-state-options.js";
@@ -62,6 +63,8 @@ const OriginalBookingLink = deferredView(() => import("./OriginalBooking.jsx"), 
 const PasswordReset = deferredView(() => import("./PasswordReset.jsx"));
 
 const nativeApp = /MySelfPay(?:Android|iOS)\//.test(globalThis.navigator?.userAgent || "");
+// Count visits and listing taps for the member app only (the center portal is a separate route).
+startUsage();
 
 const initialState = () => ({
   mod: "",
@@ -713,6 +716,7 @@ export default function App() {
   }
   function acceptResults(data) {
     data = visibleDirectoryData(data);
+    track("search",{exam:data.search?.mod,state:data.resolved_location?.state,count:(data.offers||[]).length});
     if(nativeApp) {
       const filters=!!(data.location_suggestions?.length || (data.resolved_location === null && data.search?.location?.toLowerCase() !== "national"));
       pushNativeSearchScreen(filters?'filters':'results');
