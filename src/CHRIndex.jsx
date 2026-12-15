@@ -1,4 +1,4 @@
-import {hospitalPriceReviewNote} from './hospital-price-review.js';
+import {availableHospitalPricesFirst,hospitalPriceReviewNote} from './hospital-price-review.js';
 import {ohioHospitalHeading,ohioHospitalRows,ohioHospitalSummary} from './ohio-ranges.js';
 import {californiaRanges,californiaPriceRange,californiaRangeLabel} from './california-ranges.js';
 import {useEffect,useRef,useState} from 'react';
@@ -48,7 +48,7 @@ function OhioCHRIndex({offer,comparisonAPI=api,comparisonPath="/chr-index",delaw
     comparisonAPI(comparisonPath+'?'+params).then(data=>{if(request!==sequence.current)return;setResult(data);setExpanded(false);}).catch(error=>{if(request===sequence.current)setError(error.message);}).finally(()=>{if(request===sequence.current)setBusy(false);});
     return()=>{sequence.current++;};
   },[zip,mri,ct,referencePrice,exam,ohio,city,latitude,longitude,comparisonAPI,comparisonPath,delaware,stateOnly]);
-  const rows=ohioHospitalRows(result?.hospitals||[]);
+  const rows=availableHospitalPricesFirst(ohioHospitalRows(result?.hospitals||[]),row=>{const p=row.prices.Combined;return [[p.self_pay_min,p.self_pay_max],[p.gross_min,p.gross_charge],[p.insured_min,p.insured_max]]});
   const threshold=Math.max(...Object.values(result?.thresholds||{}).filter(value=>Number.isFinite(value)&&value>0),referencePrice);
   const ranges=californiaRanges(rows.map(row=>{const p=row.prices.Combined;return {cash_min:p.self_pay_min,cash_max:p.self_pay_max,gross_min:p.gross_min,gross_max:p.gross_charge,insured_min:p.insured_min,insured_max:p.insured_max}}));
   const initialCount=phone?4:6;

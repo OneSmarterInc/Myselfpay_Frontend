@@ -1,4 +1,4 @@
-import {hospitalPriceReviewNote} from './hospital-price-review.js';
+import {availableHospitalPricesFirst,hospitalPriceReviewNote} from './hospital-price-review.js';
 import {useEffect,useState} from 'react';
 import {RangeChart} from './HospitalComparison.jsx';
 import {californiaRanges,californiaPriceRange,californiaReference,californiaRangeLabel} from './california-ranges.js';
@@ -12,7 +12,7 @@ export default function CaliforniaHospitalPrices({comparisonAPI,comparisonPath,m
   comparisonAPI(comparisonPath+'?'+new URLSearchParams({state:stateCode,view:'hospitals',mri:mri||'',ct:ct||'',threshold:threshold||''})).then(data=>{if(!Array.isArray(data.hospitals)||!Number.isFinite(data.source_records))throw new Error('Hospital price ranges are temporarily unavailable. Please try again shortly.');if(active)setState({loading:false,data,error:''})}).catch(error=>{if(active)setState({loading:false,data:null,error:error.message})});
   return()=>{active=false};
  },[comparisonAPI,comparisonPath,retry,stateCode,mri,ct,threshold]);
- const rows=state.data?.hospitals||[],ranges=californiaRanges(rows),initialCount=compact?(phone?3:4):phone?4:6;
+ const rows=availableHospitalPricesFirst(state.data?.hospitals||[]),ranges=californiaRanges(rows),initialCount=compact?(phone?3:4):phone?4:6;
  const pages=Math.max(1,Math.ceil(rows.length/initialCount)),currentPage=Math.min(page,pages-1);
  const displayed=compact?rows.slice(currentPage*initialCount,(currentPage+1)*initialCount):rows.slice(0,expanded?rows.length:initialCount);
  const reference=californiaReference(threshold)??(Math.max(californiaReference(mri)||0,californiaReference(ct)||0)||100);
