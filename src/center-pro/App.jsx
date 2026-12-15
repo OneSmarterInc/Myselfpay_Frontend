@@ -1,3 +1,4 @@
+import Population from './Population.jsx';
 import { endMemberSession } from "./end-member-session.js";
 import LogoutDialog from './LogoutDialog.jsx';
 import { AppIcon, NativeAppHeader } from "../NativeAppShell.jsx";
@@ -150,7 +151,7 @@ export default function App() {
   const nativeTitle = /^request\//.test(route) ? "Request details" : ({
     overview: "Overview", inbox: "Requests", requests: "Requests", schedule: "Requests",
     staff: "Manage staff", "working-hours": "Working hours", availability: "Working hours",
-    "previous-scans": "Scans by ZIP code", "nearby-companies": "Nearby employers",
+    "previous-scans": "Scans by ZIP code", "nearby-companies": "Nearby employers", population: "Population",
     pricing: "Hospital comparison", "self-pay-prices": "Self-pay prices", profiles: "Center profiles",
     audit: "Activity log", market: "Price comparison", help: "Help", "sign-in": "Center sign in",
   }[route] || "Center workspace");
@@ -308,7 +309,7 @@ export default function App() {
           <>
             <WorkspaceSections route={route} role={center.role} />
             <div key={center.id + ":" + route}>
-              {route === "previous-scans" ? <PreviousScans center={center} /> : route === "nearby-companies" ? <NearbyCompanies center={center} /> : center.role === "owner" && ["self-pay-prices", "profiles"].includes(route) ? (
+              {route === "population" ? <Population center={center} /> : route === "previous-scans" ? <PreviousScans center={center} /> : route === "nearby-companies" ? <NearbyCompanies center={center} /> : center.role === "owner" && ["self-pay-prices", "profiles"].includes(route) ? (
                 <CenterWorkspace embedded ownerCenterId={center.id} initialTab={{inbox:"open","self-pay-prices":"prices",profiles:"profile"}[route]} onLogin={()=>navigate("sign-in")} />
               ) : route === "help" ? (
                 <section className="panel"><CenterFaq /><a href="/contact">Contact MySelfPay</a></section>

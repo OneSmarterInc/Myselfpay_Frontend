@@ -105,7 +105,7 @@ export function Drawer({ open, onClose, onNavigate, route, role, onSignOut, busy
         : [
             ["overview", "Requests", ["overview", "inbox", "requests", "schedule", "request", "rescue", "estimate"]],
             ["self-pay-prices", "Prices", ["self-pay-prices", "pricing"]],
-            ["previous-scans", "Insights", ["previous-scans", "nearby-companies", "outreach", "market"]],
+            ["previous-scans", "Insights", ["previous-scans", "nearby-companies", "population", "outreach", "market"]],
             ["profiles", "My center", ["profiles", "working-hours", "availability"]],
             ["staff", "Team and activity", ["staff", "audit"]],
           ];
@@ -176,7 +176,7 @@ export function WorkspaceSections({ route, role }) {
   const groups = role === "owner" ? [
     { label: "Requests", items: [["overview", "Overview"], ["inbox", "Inbox"], ["schedule", "Confirmed"]], aliases: ["requests"] },
     { label: "Prices", items: [["self-pay-prices", "Self-pay prices"], ["pricing", "Hospital comparison"]], aliases: [] },
-    { label: "Insights", items: [["previous-scans", "Scans by ZIP code"], ...(NEARBY_COMPANIES_READY ? [["nearby-companies", "Nearby employers"]] : [])], aliases: ["outreach", "market", "nearby-companies"] },
+    { label: "Insights", items: [["previous-scans", "Scans by ZIP code"], ...(NEARBY_COMPANIES_READY ? [["nearby-companies", "Nearby employers"]] : []), ["population", "Population"]], aliases: ["outreach", "market", "nearby-companies"] },
     { label: "My center", items: [["profiles", "Profile"], ["working-hours", "Working hours"]], aliases: ["availability"] },
     { label: "Team and activity", items: [["staff", "Staff"], ["audit", "Activity log"]], aliases: [] },
   ] : role === "staff" ? [

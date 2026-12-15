@@ -16,7 +16,7 @@ describe("center portal sidebar", () => {
     expect(nav("owner", "overview").labels.slice(0, 5)).toEqual(["Requests", "Prices", "Insights", "My center", "Team and activity"]);
   });
   it("keeps every owner page under one active item", () => {
-    const pages = { Requests: ["overview", "inbox", "schedule", "request/12"], Prices: ["self-pay-prices", "pricing"], Insights: ["previous-scans", "nearby-companies", "outreach"], "My center": ["profiles", "working-hours", "availability"], "Team and activity": ["staff", "audit"] };
+    const pages = { Requests: ["overview", "inbox", "schedule", "request/12"], Prices: ["self-pay-prices", "pricing"], Insights: ["previous-scans", "nearby-companies", "population", "outreach"], "My center": ["profiles", "working-hours", "availability"], "Team and activity": ["staff", "audit"] };
     for (const [label, routes] of Object.entries(pages)) for (const route of routes) expect(nav("owner", route).active, route).toEqual([label]);
   });
   it("shows staff three items and admins their own", () => {
@@ -31,8 +31,8 @@ describe("center portal sidebar", () => {
     const tabs = (route) => [...renderToStaticMarkup(<WorkspaceSections route={route} role="owner" />).matchAll(/href="#center-pro\/([^"]+)"/g)].map((m) => m[1]);
     expect(tabs("overview")).toEqual(["overview", "inbox", "schedule"]);
     expect(tabs("pricing")).toEqual(["self-pay-prices", "pricing"]);
-    expect(tabs("previous-scans")).toEqual(NEARBY_COMPANIES_READY ? ["previous-scans", "nearby-companies"] : []);
-    expect(tabs("nearby-companies")).toEqual(NEARBY_COMPANIES_READY ? ["previous-scans", "nearby-companies"] : []);
+    expect(tabs("previous-scans")).toEqual(NEARBY_COMPANIES_READY ? ["previous-scans", "nearby-companies", "population"] : ["previous-scans", "population"]);
+    expect(tabs("nearby-companies")).toEqual(NEARBY_COMPANIES_READY ? ["previous-scans", "nearby-companies", "population"] : ["previous-scans", "population"]);
     expect(tabs("availability")).toEqual(["profiles", "working-hours"]);
     expect(tabs("audit")).toEqual(["staff", "audit"]);
   });
