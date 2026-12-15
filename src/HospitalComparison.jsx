@@ -43,7 +43,7 @@ export function RangeChart({ranges, facilityPrice, formatRange=rangeLabel, marke
 function HospitalRow({row,code,zip}) {
   const source=sourceUrl(row,code,zip);
   const insurer=rangeLabel([row.insured_min,row.insured_max].filter(value=>positive(value)!==null).length ? [row.insured_min,row.insured_max] : [row.insured_median]);
-  return <tr><th scope="row"><strong>{row.hospital_name || 'Hospital'}</strong></th><td data-label="Cash">{requiresPriceConfirmation([row.self_pay_median,row.self_pay_min])?'Price requires confirmation':dollars(positive(row.self_pay_median) ?? row.self_pay_min)}</td><td data-label="Gross">{requiresPriceConfirmation([row.gross_charge])?'Price requires confirmation':dollars(row.gross_charge)}</td><td data-label="Insurer">{requiresPriceConfirmation([row.insured_min,row.insured_max,row.insured_median])?'Price requires confirmation':insurer}</td><td className="hc-source"><a href={source.href} target="_blank" rel="noopener noreferrer">{source.label}<span className="sr-only"> for {row.hospital_name}</span></a></td></tr>;
+  return <tr><th scope="row"><strong>{row.hospital_name || 'Hospital'}</strong></th><td data-label="Cash">{requiresPriceConfirmation([row.self_pay_median,row.self_pay_min])?'Price requires confirmation':dollars(positive(row.self_pay_median) ?? row.self_pay_min)}</td><td data-label="Gross">{requiresPriceConfirmation([row.gross_charge])?'Price requires confirmation':dollars(row.gross_charge)}</td><td data-label="Insurer">{insurer}</td><td className="hc-source"><a href={source.href} target="_blank" rel="noopener noreferrer">{source.label}<span className="sr-only"> for {row.hospital_name}</span></a></td></tr>;
 }
 export default function HospitalComparison({offer,search={},account={}}) {
   const id=useId();

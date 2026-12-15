@@ -6,10 +6,10 @@ export const validZip = value => /^\d{5}$/.test(String(value || ''));
 export const positive = value => typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : null;
 export const dollars = value => positive(value) === null ? 'Not posted' : new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', minimumFractionDigits:Number.isInteger(value)?0:2, maximumFractionDigits:2}).format(value);
 export function rangeLabel(values) {
-  if(requiresPriceConfirmation(values))return 'Price requires confirmation';
   const numbers = values.filter(value => positive(value) !== null);
   if (!numbers.length) return 'Not posted';
   const low = Math.min(...numbers), high = Math.max(...numbers);
+  if(requiresPriceConfirmation(numbers))return requiresPriceConfirmation([low])?'Price requires confirmation':`${dollars(low)} · Maximum requires confirmation`;
   return low === high ? dollars(low) : `${dollars(low)} to ${dollars(high)}`;
 }
 export function initialZip(entry = {}, search = {}, account = {}) {

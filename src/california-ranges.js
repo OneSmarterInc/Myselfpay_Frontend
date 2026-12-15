@@ -10,11 +10,11 @@ export function californiaRanges(rows){
  ];
 }
 export function californiaPriceRange(low,high){
- if(requiresPriceConfirmation([low,high]))return 'Price requires confirmation';
  const values=numbers([low,high]);
  if(!values.length)return 'Not supplied';
  const dollars=value=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:6}).format(value);
  const min=Math.min(...values),max=Math.max(...values);
+ if(requiresPriceConfirmation(values))return requiresPriceConfirmation([min])?'Price requires confirmation':`${dollars(min)} · Maximum requires confirmation`;
  return min===max?dollars(min):`${dollars(min)} to ${dollars(max)}`;
 }
 
