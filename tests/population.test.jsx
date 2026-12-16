@@ -8,9 +8,9 @@ it('preserves zero population and distinguishes missing data',()=>{
  expect(populationCount(36678)).toBe('36,678');
  expect(populationCount(null)).toBe('Not available');
 });
-it('exposes population as an Insights tab for owners',()=>{
+it('exposes population as a Your market tab for owners',()=>{
  const html=renderToStaticMarkup(<WorkspaceSections route="population" role="owner"/>);
- expect(html).toContain('Insights sections');
+ expect(html).toContain('Your market sections');
  expect(html).toContain('#center-pro/population');
  expect(html).toContain('aria-current="page"');
  expect(renderToStaticMarkup(<WorkspaceSections route="population" role="staff"/>)).toBe('');

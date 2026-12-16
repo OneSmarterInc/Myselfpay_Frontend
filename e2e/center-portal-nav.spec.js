@@ -1,28 +1,27 @@
 import { test, expect } from "@playwright/test";
 import { signedInCenter } from "./center-pro.js";
 
-test("an owner sees five sidebar items, and each page keeps its tabs", async ({ page }) => {
+// Walkthrough Dec 16 (R1, MC1, H1).
+test("an owner sees Home, Requests, Prices, Your market, My center and Help", async ({ page }) => {
   await signedInCenter(page);
   await page.goto("/#center-pro/overview");
   const sidebar = page.getByRole("complementary", { name: "Workspace navigation" });
-  await expect(sidebar.getByRole("button")).toHaveText(["Requests", "Prices", "Insights", "My center", "Team and activity"]);
-  const tabs = page.getByRole("navigation", { name: "Requests sections" });
-  await expect(tabs.getByRole("link")).toHaveText(["Overview", "Inbox", "Confirmed"]);
-  await expect(tabs.getByRole("link", { name: "Overview" })).toHaveAttribute("aria-current", "page");
+  await expect(sidebar.getByRole("button")).toHaveText(["Home", "Requests", "Prices", "Your market", "My center", "Help"]);
+  await expect(page.getByRole("navigation", { name: "Requests sections" })).toHaveCount(0);
   await sidebar.getByRole("button", { name: "Prices", exact: true }).click();
   const prices = page.getByRole("navigation", { name: "Prices sections" });
   await expect(prices.getByRole("link")).toHaveText(["Self-pay prices", "Hospital comparison"]);
   await page.goto("/#center-pro/previous-scans");
   await expect(page.getByRole("heading", { name: /Medicare scans in ZIP|Scans by ZIP code/ }).first()).toBeVisible();
-  await page.goto("/#center-pro/staff");
-  await expect(page.getByRole("navigation", { name: "Team and activity sections" }).getByRole("link")).toHaveText(["Staff", "Activity log"]);
+  await sidebar.getByRole("button", { name: "Help", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "What does MySelfPay cost my center?" })).toBeVisible();
 });
 
-test("staff see three items and no pricing", async ({ page }) => {
+test("staff see Home, Requests, Scheduling, Activity log and Help, and no pricing", async ({ page }) => {
   await signedInCenter(page, { role: "staff" });
   await page.goto("/#center-pro/overview");
   const sidebar = page.getByRole("complementary", { name: "Workspace navigation" });
-  await expect(sidebar.getByRole("button")).toHaveText(["Requests", "Scheduling", "Activity log"]);
+  await expect(sidebar.getByRole("button")).toHaveText(["Home", "Requests", "Scheduling", "Activity log", "Help"]);
 });
 
 test("staff who open the staff page by link see a notice, and the portal keeps working", async ({ page }) => {

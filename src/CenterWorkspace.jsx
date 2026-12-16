@@ -1,6 +1,6 @@
 import { importedStartingPrices } from "./center-price-prefill.js";
 import {centerStates} from './center-state-options.js';
-import CenterLocationEditor from './center-location-editor.jsx';
+import CenterLocationEditor, { lookupZipState } from './center-location-editor.jsx';
 import CenterEmails from './center-pro/CenterEmails.jsx';
 import { useEffect, useRef, useState } from "react";
 import { writeCenterSession } from "./account-menu.js";
@@ -657,6 +657,131 @@ function ProfileValueEditor({ center, field, current, pending, onDone, heading =
   );
 }
 
+// Walkthrough Dec 16 (MC1 to MC3): the owner's listing as one card with one Edit listing form.
+const LISTING_FIELDS = [
+  ["name", "Center name", 180],
+  ["address", "Street address", 200],
+  ["zip", "ZIP code", 5],
+  ["website", "Website", 300],
+];
+
+function townCity(town) {
+  return String(town || "").split(",")[0].trim().toLowerCase();
+}
+
+function OwnerListing({ center, pending, onSaved }) {
+  const zip = String(center.zip || center.zip_code || "");
+  const stateCode = (String(center.states || center.state || "").match(/\b[A-Z]{2}\b/) || [])[0] || "";
+  const [town, setTown] = useState(""),
+    [editing, setEditing] = useState(false),
+    [note, setNote] = useState("");
+  useEffect(() => {
+    let live = true;
+    if (/^[0-9]{5}$/.test(zip)) lookupZipState(zip).then((data) => live && setTown(data.town || "")).catch(() => {});
+    return () => { live = false; };
+  }, [zip]);
+  const place = `${center.address || ""} ${center.area || ""}`.toLowerCase();
+  const mismatch = town && townCity(town) && place.trim() && !place.includes(townCity(town));
+  const stateName = centerStates.find((state) => state.code === stateCode)?.name || stateCode;
+  return (
+    <article className="panel mc-card mc-listing">
+      <div className="mc-card-head">
+        <h2>Your listing</h2>
+        {!editing && <button type="button" onClick={() => { setEditing(true); setNote(""); }}>Edit listing</button>}
+      </div>
+      {note && <p className="cw-success" role="status"><Icon name="check" />{note}</p>}
+      {editing ? (
+        <ListingForm center={center} zip={zip} stateCode={stateCode} onCancel={() => setEditing(false)} onDone={(text) => { setEditing(false); setNote(text); onSaved?.(); }} />
+      ) : (
+        <>
+          <h3 className="mc-listing-name">{center.name}</h3>
+          <p className="muted">{center.entity || "Imaging center"}</p>
+          <dl className="mc-fields">
+            <div><dt>Address</dt><dd>{center.address || "Not listed"}</dd></div>
+            <div><dt>ZIP code</dt><dd>{zip ? [zip, town].filter(Boolean).join(" · ") : "Not listed"}{stateName ? ` · ${stateName}` : ""}</dd></div>
+            <div><dt>Phone</dt><dd><ContactEditor field="phone" current={center.phone} entryId={center.id} onDone={(result) => { setNote(result.message || "Your phone number is updated."); onSaved?.(); }} /></dd></div>
+            <div><dt>Website</dt><dd>{center.source || "Not listed"}</dd></div>
+          </dl>
+          {mismatch && (
+            <p className="mc-warning" role="status">
+              ZIP {zip} is usually {town}, but your address says {profilePlace(center) || center.address}. Patients near the ZIP see your listing, and your market numbers use it. Check your ZIP code or address.
+            </p>
+          )}
+          {pending.length > 0 && (
+            <ul className="mc-pending">
+              {pending.map((p) => <li key={p.id || p.field}>Waiting for review: {p.field === "zip" ? "ZIP code" : p.field} → {p.value}</li>)}
+            </ul>
+          )}
+          <p className="cw-profile-review-note">Changes go to MySelfPay for review before patients see them. Phone changes are confirmed by a text code.</p>
+        </>
+      )}
+    </article>
+  );
+}
+
+function ListingForm({ center, zip, stateCode, onCancel, onDone }) {
+  const initial = { name: center.name || "", address: center.address || "", zip, website: center.source || "" };
+  const [values, setValues] = useState(initial),
+    [lookup, setLookup] = useState(null),
+    [busy, setBusy] = useState(false),
+    [error, setError] = useState("");
+  useEffect(() => {
+    setLookup(null);
+    if (!/^[0-9]{5}$/.test(values.zip) || values.zip === zip) return;
+    let live = true;
+    lookupZipState(values.zip).then((data) => live && setLookup(data)).catch((e) => live && setLookup({ error: e.message || "ZIP lookup failed." }));
+    return () => { live = false; };
+  }, [values.zip]);
+  const changed = LISTING_FIELDS.map(([field]) => field).filter((field) => values[field].trim() !== initial[field].trim());
+  const zipReady = !changed.includes("zip") || (lookup && !lookup.error && lookup.zip_code === values.zip);
+  async function save(event) {
+    event.preventDefault();
+    if (!changed.length || !zipReady) return;
+    setBusy(true);
+    setError("");
+    try {
+      // One review request per field, sent together (the review queue is per field).
+      for (const field of changed) {
+        const value = values[field].trim();
+        await call("profile", field === "zip" ? { id: center.id, field, value, state: lookup.state } : { id: center.id, field, value });
+      }
+      onDone(`${changed.length === 1 ? "Your change was" : `${changed.length} changes were`} sent for review.`);
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <form className="mc-listing-form" onSubmit={save}>
+      {LISTING_FIELDS.map(([field, label, max]) => (
+        <label className="field" key={field}>
+          {label}
+          <input
+            value={values[field]}
+            maxLength={max}
+            disabled={busy}
+            required={field !== "website"}
+            type={field === "website" ? "url" : "text"}
+            inputMode={field === "zip" ? "numeric" : undefined}
+            pattern={field === "zip" ? "[0-9]{5}" : undefined}
+            placeholder={field === "website" ? "https://" : undefined}
+            onChange={(e) => setValues((old) => ({ ...old, [field]: field === "zip" ? e.target.value.replace(/\D/g, "") : e.target.value }))}
+          />
+          {field === "zip" && changed.includes("zip") && (
+            <small>{lookup?.error ? lookup.error : lookup ? `ZIP ${lookup.zip_code}${lookup.town ? ` · ${lookup.town}` : ""} · ${centerStates.find((s) => s.code === lookup.state)?.name || lookup.state}. The state is updated with it.` : "Checking ZIP code…"}</small>
+          )}
+        </label>
+      ))}
+      {error && <p className="center-error" role="alert">{error}</p>}
+      <div className="cw-contact-actions">
+        <button className="primary" disabled={busy || !changed.length || !zipReady}>{busy ? "Sending…" : "Send for review"}</button>
+        <button type="button" disabled={busy} onClick={onCancel}>Cancel</button>
+      </div>
+    </form>
+  );
+}
+
 function History({
   centers,
   submissions,
@@ -955,6 +1080,23 @@ function Profile({
 }) {
   const [showHistory, setShowHistory] = useState(false),
     [note, setNote] = useState("");
+  if (ownerCenterId)
+    return (
+      <div className="cw-profiles mc-grid">
+        {centers.map((center) => (
+          <OwnerListing
+            key={center.id}
+            center={center}
+            pending={profile.filter((p) => p.entry_key === center.id && p.status === "pending")}
+            onSaved={onSaved}
+          />
+        ))}
+        <section className="panel mc-card mc-emails">
+          <div className="mc-card-head"><h2>Where requests go</h2></div>
+          <dl className="cw-profile-fields"><div><CenterEmails centerId={ownerCenterId} onSaved={onSaved} /></div></dl>
+        </section>
+      </div>
+    );
   return (
     <div className="cw-profiles">
       <div className="cw-section-title">

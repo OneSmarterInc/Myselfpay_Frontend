@@ -10,12 +10,18 @@ export const CENTER_FAQ = [
   ["How do I respond to a request?", "Open the request, choose one of the patient's time windows or enter another time, or tell us you can't schedule this exam. The patient sees your answer on their request page."],
   ["How do I update my prices?", "Sign in to the center dashboard, open Prices, enter the exam price and confirm it. Patients see it on your listing."],
   ["What if the email on file is wrong?", "Write to partners@onesmarter.com and we verify by phone, then update the email on file."],
+  // Walkthrough Dec 16 (H2): the questions a new center asks first.
+  ["What does MySelfPay cost my center?", "MySelfPay is free to centers during the pilot."],
+  ["How do patients find my listing?", "Patients search by ZIP code and scan. Your listing shows your price, distance, phone number and website. Patients who want to book send a request with the times that suit them, and it appears under Requests."],
+  ["How are prices checked?", "Prices you send are reviewed before patients see them, usually within a day. Prices we found on public web pages are marked as unverified. A price too low to be a real exam price, such as an MRI under $150, is hidden and patients are asked to request a price."],
+  ["Where do the market numbers come from?", "Scan counts are Medicare counts for your ZIP code from CMS for 2022 to 2024, with estimates for 2025 and 2026. Hospital prices come from the files hospitals publish under the federal price transparency rule. Each page explains its numbers under How we build these numbers."],
+  ["How do I pause or remove my listing?", "Write to partners@onesmarter.com from your center email and we pause or remove it."],
 ];
 
 export function CenterFaq() {
   return (
     <section className="center-faq" aria-label="Center FAQ">
-      <h2 id="dialogTitle">Center FAQ</h2>
+      <h2 id="dialogTitle">Questions centers ask</h2>
       {CENTER_FAQ.map(([question, answer]) => (
         <div key={question}>
           <h3>{question}</h3>

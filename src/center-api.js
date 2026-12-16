@@ -5,7 +5,8 @@ let csrf = "";
 export async function centerAPI(action, data) {
   const endLoading = beginLoading();
   try {
-    const ownerPage = /^#center-pro\/(inbox|self-pay-prices|profiles)(?:$|\/)/.test(location.hash);
+    // My center (walkthrough MC1) carries the listing, so it needs the owner scope too.
+    const ownerPage = /^#center-pro\/(inbox|self-pay-prices|profiles|my-center|staff|working-hours|availability)(?:$|\/)/.test(location.hash);
     const scope = ownerPage ? sessionStorage.getItem("pro-center") : null;
     const suffix = scope ? `?owner_center=${encodeURIComponent(scope)}` : "";
     const response = await fetch(`${base}/center/${action}${suffix}`, {
