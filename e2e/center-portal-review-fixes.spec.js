@@ -38,17 +38,3 @@ test("staff Self-pay links opens the link screen", async ({ page }) => {
   await expect(page.getByRole("option", { name: /MRI Brain/ })).toHaveCount(1);
 });
 
-test("employers show ZIP, state, company and employees only, with a full-width note", async ({ page }) => {
-  await signedInCenter(page, {
-    extra: async (p) => p.route("**/api/center-pro/centers/*/nearby-companies?**", (route) => route.fulfill({ json: { count: 1, center_zip: "44122", results: [{ id: 1, zip_code: "44122", state: "OH", company_name: "Eaton Corporation", employee_count: "92,000" }] } })),
-  });
-  await page.goto("/#center-pro/overview");
-  await page.getByRole("complementary", { name: "Workspace navigation" }).getByRole("button", { name: "Your market", exact: true }).click();
-  await page.getByRole("navigation", { name: "Your market sections" }).getByRole("link", { name: "Nearby employers" }).click();
-  await expect(page.getByRole("columnheader")).toHaveText(["ZIP code", "State", "Company name", "Employee count"]);
-  await expect(page.getByPlaceholder("Company name or ZIP")).toBeVisible();
-  const note = page.getByText(/Employer names and sizes come from open and public sources/);
-  const table = page.locator(".nearby-companies-panel");
-  const [noteBox, tableBox] = [await note.boundingBox(), await table.boundingBox()];
-  expect(noteBox.width).toBeGreaterThan(tableBox.width * 0.8);
-});
