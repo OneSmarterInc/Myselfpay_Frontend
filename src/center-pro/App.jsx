@@ -24,6 +24,8 @@ import { Alert, Drawer, Pagination, WorkspaceSections, dateTime } from "./compon
 import Requests from "./Requests.jsx";
 import MyCenter from "./MyCenter.jsx";
 import Dashboard from "./Dashboard.jsx";
+import Listing from "./Listing.jsx";
+import { PricePositionContext, usePricePosition } from "./usePricePosition.js";
 import RequestDetails from "./RequestDetails.jsx";
 import OwnerPages from "./OwnerPages.jsx";
 import {
@@ -312,15 +314,17 @@ export default function App() {
             <WorkspaceSections route={route} role={center.role} />
             <div key={center.id + ":" + route}>
               {route === "population" ? <Population center={center} /> : route === "previous-scans" ? <PreviousScans center={center} /> : route === "nearby-companies" ? <NearbyCompanies center={center} /> : center.role === "owner" && route === "self-pay-prices" ? (
-                <CenterWorkspace embedded ownerCenterId={center.id} initialTab="prices" onLogin={()=>navigate("sign-in")} />
+                <SelfPayPrices center={center} navigate={navigate} />
               ) : center.role === "owner" && ["my-center", "profiles", "staff", "working-hours", "availability"].includes(route) ? (
                 <MyCenter center={center} navigate={navigate} />
               ) : route === "help" ? (
                 <section className="panel center-help"><h1>Help</h1><CenterFaq /><a href="/contact">Contact MySelfPay</a></section>
               ) : route === "overview" ? (
                 <Overview center={center} navigate={navigate} />
-              ) : route === "rescue" && center.role === "staff" ? (
-                // Walkthrough E9: the Self-pay links quick action opens the link screen.
+              ) : route === "listing" ? (
+                <Listing center={center} navigate={navigate} />
+              ) : route === "rescue" ? (
+                // Walkthrough E9, O6: the Self-pay links quick action opens the link screen for owners and staff.
                 <Rescue center={center} />
               ) : ["inbox", "requests", "schedule", "rescue"].includes(route) ? (
                 <Requests center={center} navigate={navigate} />
@@ -377,6 +381,14 @@ export default function App() {
       </footer>
     </div>
   );
+}
+
+// Walkthrough SP2, SP3: the price grid reads the hospital comparison from context.
+function SelfPayPrices({ center, navigate }) {
+  const position = usePricePosition(center.id);
+  return <PricePositionContext.Provider value={{ ...position, navigate }}>
+    <CenterWorkspace embedded ownerCenterId={center.id} initialTab="prices" onLogin={()=>navigate("sign-in")} />
+  </PricePositionContext.Provider>;
 }
 
 function Overview({ center, navigate }) {

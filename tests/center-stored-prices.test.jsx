@@ -22,25 +22,25 @@ describe("center portal price form stays focused on editing", () => {
   });
 });
 
-it("gives every exam all four price columns and retains a pending custom exam",()=>{
+it("gives every exam two price columns (walkthrough SP1) and retains a pending custom exam",()=>{
  const out=renderToStaticMarkup(<PriceForm center={center({})} submissions={[{entry_key:'k1',exam:'Mammogram',contrast:'unknown',amount_cents:25000,status:'pending'}]} live={[]}/>);
- for(const exam of ['MRI','CT','Ultrasound','X-ray','Mammogram'])for(const label of ['Without contrast','With contrast','Same price with or without contrast','Contrast not specified'])expect(out).toContain(`aria-label="${exam} ${label}"`);
+ for(const exam of ['MRI','CT','Ultrasound','X-ray','Mammogram'])for(const label of ['Price','With contrast (if different)'])expect(out).toContain(`aria-label="${exam} ${label}"`);
  expect(out).toContain('Add exam');expect(out).toContain('250.00');
 });
 
-it("prefills imported starting prices only in contrast-not-specified cells",()=>{
+it("prefills imported starting prices under Price, not With contrast",()=>{
  const out=html(center({mri:"MRI starts at $600",ct:"CT starts at $300",other:"X-ray starts at $400\nDEXA starts at $100"}));
  for(const [exam,amount] of [["MRI","600.00"],["CT","300.00"],["X-ray","400.00"],["DEXA","100.00"]]) {
-  expect(out).toMatch(new RegExp(`aria-label="${exam} Contrast not specified"[^>]*value="${amount}"`));
-  expect(out).toMatch(new RegExp(`aria-label="${exam} Without contrast"[^>]*value=""`));
+  expect(out).toMatch(new RegExp(`aria-label="${exam} Price"[^>]*value="${amount}"`));
+  expect(out).toMatch(new RegExp(`aria-label="${exam} With contrast \\(if different\\)"[^>]*value=""`));
  }
 });
 it("keeps reviewed protocol prices and shows the latest pending edit",()=>{
  const out=renderToStaticMarkup(<PriceForm center={center({mri:"MRI starts at $600"})} live={[{id:'live',entry_key:'k1',exam:'MRI',contrast:'without',amount_cents:70000,price_type:'fixed'}]} submissions={[{entry_key:'k1',exam:'MRI',contrast:'without',amount_cents:75000,status:'pending'}]}/>);
- expect(out).toMatch(/aria-label="MRI Without contrast"[^>]*value="750.00"/);
- expect(out).toMatch(/aria-label="MRI Contrast not specified"[^>]*value="600.00"/);
+ expect(out).toMatch(/aria-label="MRI Price"[^>]*value="750.00"/);
+ expect(out).toContain("Also listed: $600.00 (contrast not specified)");
 });
 it("does not infer editable prices from arbitrary source dollar amounts",()=>{
  const out=html(center({mri:"MRI contrast supplement $50; call for a quote"}));
- expect(out).toMatch(/aria-label="MRI Contrast not specified"[^>]*value=""/);
+ expect(out).toMatch(/aria-label="MRI Price"[^>]*value=""/);
 });

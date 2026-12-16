@@ -573,7 +573,7 @@ function Availability({ center, navigate }) {
 
 export function Rescue({ center }) {
   const resource = useResource(
-      center.role === "staff" ? `/centers/${center.id}/rescue/offers` : null,
+      ["staff", "owner"].includes(center.role) ? `/centers/${center.id}/rescue/offers` : null,
     ),
     [offer, setOffer] = useState(""),
     [consent, setConsent] = useState(false),
@@ -615,7 +615,7 @@ export function Rescue({ center }) {
               onChange={(e) => setOffer(e.target.value)}
             >
               <option value="">Select an offer</option>
-              {resource.data?.map((row) => (
+              {(Array.isArray(resource.data) ? resource.data : []).map((row) => (
                 <option key={row.id} value={row.id}>
                   {row.exam} · {money(row.price)}
                 </option>

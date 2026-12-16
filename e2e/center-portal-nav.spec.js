@@ -2,11 +2,11 @@ import { test, expect } from "@playwright/test";
 import { signedInCenter } from "./center-pro.js";
 
 // Walkthrough Dec 16 (R1, MC1, H1).
-test("an owner sees Home, Requests, Prices, Your market, My center and Help", async ({ page }) => {
+test("an owner sees Home, Requests, Prices, Your listing, Your market, My center and Help", async ({ page }) => {
   await signedInCenter(page);
   await page.goto("/#center-pro/overview");
   const sidebar = page.getByRole("complementary", { name: "Workspace navigation" });
-  await expect(sidebar.getByRole("button")).toHaveText(["Home", "Requests", "Prices", "Your market", "My center", "Help"]);
+  await expect(sidebar.getByRole("button")).toHaveText(["Home", "Requests", "Prices", "Your listing", "Your market", "My center", "Help"]);
   await expect(page.getByRole("navigation", { name: "Requests sections" })).toHaveCount(0);
   await sidebar.getByRole("button", { name: "Prices", exact: true }).click();
   const prices = page.getByRole("navigation", { name: "Prices sections" });

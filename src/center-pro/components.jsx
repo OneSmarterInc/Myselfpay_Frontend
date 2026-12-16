@@ -109,6 +109,7 @@ export function Drawer({ open, onClose, onNavigate, route, role, onSignOut, busy
             ["overview", "Home", ["overview", "digest"]],
             ["requests", "Requests", ["requests", "inbox", "schedule", "request", "rescue", "estimate"]],
             ["self-pay-prices", "Prices", ["self-pay-prices", "pricing"]],
+            ["listing", "Your listing", ["listing"]],
             ["previous-scans", "Your market", ["previous-scans", "nearby-companies", "population", "outreach", "market"]],
             ["my-center", "My center", ["my-center", "profiles", "working-hours", "availability", "staff", "audit"]],
             ["help", "Help", ["help"]],
@@ -125,7 +126,7 @@ export function Drawer({ open, onClose, onNavigate, route, role, onSignOut, busy
               onNavigate(id);
             }}
           >
-            <Icon name={({overview:role==="admin"?"overview":"home",requests:"inbox",availability:"calendar","self-pay-prices":"prices","my-center":"profile","previous-scans":"chart",staff:"staff",audit:"activity",help:"help"})[id] || "profile"} /><span>{label}</span>
+            <Icon name={({overview:role==="admin"?"overview":"home",requests:"inbox",availability:"calendar","self-pay-prices":"prices",listing:"star","my-center":"profile","previous-scans":"chart",staff:"staff",audit:"activity",help:"help"})[id] || "profile"} /><span>{label}</span>
           </button>
         ))}
         {onSignOut && !desktop && <button type="button" className="sidebar-signout" disabled={busy} onClick={onSignOut}><Icon name="signout" /> Sign out</button>}

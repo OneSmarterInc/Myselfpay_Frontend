@@ -1,0 +1,14 @@
+/* Walkthrough HC1, HC2: per-scan summary and the line a center can copy. */
+.center-pro-root .hc-summary{padding:20px;border-radius:10px;margin-bottom:16px}
+.center-pro-root .hc-headline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.center-pro-root .hc-headline p{font-size:18px;line-height:1.45;font-weight:700;color:#192b3e;margin:0;flex:1 1 320px;max-width:none}
+.center-pro-root .hc-headline button{min-height:38px;padding:8px 14px;border-radius:7px;font-size:13px}
+.center-pro-root .hc-headline [role=status]{font-size:12px;color:#0b6b3a}
+.center-pro-root .hc-summary-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.center-pro-root .hc-summary-table th,.center-pro-root .hc-summary-table td{padding:8px 6px;text-align:left;border-bottom:1px solid var(--line,#e3e8ee)}
+.center-pro-root .hc-summary-table thead th{font-size:11px;font-weight:600;color:var(--muted,#5b6878)}
+.center-pro-root .hc-summary-table tr.active{background:#f4f8fc}
+.center-pro-root .hc-summary-table td button{min-height:32px;padding:4px 10px;font-size:12px;border-radius:6px}
+.center-pro-root .hc-below{color:#0b6b3a;font-weight:700}
+.center-pro-root p.hc-summary-note{font-size:12px;margin:10px 0 0;max-width:none}
+.center-pro-root .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
