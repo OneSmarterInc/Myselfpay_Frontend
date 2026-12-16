@@ -9,7 +9,7 @@ export function rangeLabel(values) {
   const numbers = values.filter(value => positive(value) !== null);
   if (!numbers.length) return 'Not posted';
   const low = Math.min(...numbers), high = Math.max(...numbers);
-  if(requiresPriceConfirmation(numbers))return requiresPriceConfirmation([low])?'Price requires confirmation':`${dollars(low)} · Maximum requires confirmation`;
+  if(requiresPriceConfirmation(numbers))return requiresPriceConfirmation([low])?'Being checked':`${dollars(low)} · higher figure being checked`;
   return low === high ? dollars(low) : `${dollars(low)} to ${dollars(high)}`;
 }
 export function initialZip(entry = {}, search = {}, account = {}) {
