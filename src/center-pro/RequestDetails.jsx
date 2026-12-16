@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { api } from "./api.js";
 import { useResource } from "./useResource.js";
 import { Alert, Status, Pagination, money, dateTime } from "./components.jsx";
-import { examLabel, preferenceLabel, zoneName } from "./display.js";
+import { allPreferencesPassed, examLabel, preferenceLabel, shortExamLabel, zoneName } from "./display.js";
 
 export default function RequestDetails({ center, id, navigate }) {
   const [refresh, setRefresh] = useState(0),
@@ -77,7 +77,14 @@ export default function RequestDetails({ center, id, navigate }) {
         booking.data && (
           <div className="detail-grid request-layout request-summary-layout">
             <section className="panel request-summary">
-              <div className="request-summary-heading"><h2>{booking.data.reference}</h2><Status value={booking.data.status} /></div>
+              {/* Walkthrough D1: the patient and scan are the title; the reference is small. */}
+              <div className="request-summary-heading"><div><h2>{booking.data.patient_name || "Patient"} · {shortExamLabel(booking.data.exam)}</h2><span className="cell-note">{booking.data.reference}</span></div><Status value={booking.data.status} /></div>
+              {booking.data.status === "pending" && allPreferencesPassed(booking.data.preferred_windows, center.timezone) && (
+                <p className="request-times-passed" role="status">
+                  All of {booking.data.patient_name || "the patient"}'s preferred times have passed.{" "}
+                  {booking.data.patient_phone ? <>Call <a href={`tel:${String(booking.data.patient_phone).replace(/[^+0-9]/g,"")}`}>{formatPhone(booking.data.patient_phone)}</a> or choose a new time below.</> : "Choose a new time below."}
+                </p>
+              )}
               <dl>
                 <dt>Patient</dt>
                 <dd>{booking.data.patient_name}</dd>
@@ -86,7 +93,7 @@ export default function RequestDetails({ center, id, navigate }) {
                 <dt>Exam</dt>
                 <dd>{examLabel(booking.data.exam)}</dd>
                 <dt>Listed price</dt>
-                <dd>{money(booking.data.price_snapshot)}</dd>
+                <dd>{money(booking.data.price_snapshot)}{booking.data.price_snapshot == null && center.role === "owner" && <> · <button type="button" className="text-button inline-link" onClick={() => navigate("self-pay-prices")}>Add your price so patients see it</button></>}</dd>
                 <dt>Preferences</dt>
                 <dd>{booking.data.preferred_slot_ids?.length ? `${booking.data.preferred_slot_ids.length} submitted slot choices` : booking.data.preferred_windows.map(value => typeof value === "object" ? preferenceLabel(value) : Number.isNaN(Date.parse(value)) ? value : dateTime(value, center.timezone)).join("; ") || "Specific slots not provided"}</dd>
                 {booking.data.slot && (
@@ -196,7 +203,7 @@ export default function RequestDetails({ center, id, navigate }) {
       {booking.data?.status === "confirmed" && !booking.loading && !booking.error && <section className="panel request-confirmed-top">
         <h2>Appointment confirmed</h2>
         <ConfirmedAppointment request={booking.data} center={center}/>
-        <button onClick={() => navigate("schedule")}>View confirmed requests</button>
+        <button onClick={() => navigate("requests")}>Back to requests</button>
       </section>}
     </div>
   );
@@ -234,7 +241,7 @@ function SlotOverlaps({ slot, timezone }) {
       <span><strong>{a.reference}</strong><small>{a.resource}</small></span>
       <span>{slotRange(a, timezone)}</span>
     </li>)}</ul>
-    {slot.overlap_count > slot.appointments.length && <a href="#center-pro/schedule">View confirmed requests for all appointment times</a>}
+    {slot.overlap_count > slot.appointments.length && <a href="#center-pro/requests">See upcoming appointments</a>}
   </div>;
 }
 

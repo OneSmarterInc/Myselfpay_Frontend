@@ -98,16 +98,20 @@ export function Drawer({ open, onClose, onNavigate, route, role, onSignOut, busy
         ]
       : role === "staff"
         ? [
-            ["overview", "Requests", ["overview", "requests", "schedule", "request", "rescue", "estimate"]],
+            ["overview", "Home", ["overview", "digest"]],
+            ["requests", "Requests", ["requests", "inbox", "schedule", "request", "rescue", "estimate"]],
             ["availability", "Scheduling", ["availability", "working-hours"]],
             ["audit", "Activity log", ["audit"]],
+            ["help", "Help", ["help"]],
           ]
         : [
-            ["overview", "Requests", ["overview", "inbox", "requests", "schedule", "request", "rescue", "estimate"]],
+            // Walkthrough Dec 16 (R1, MC1, H1): five plain items, Help at the foot.
+            ["overview", "Home", ["overview", "digest"]],
+            ["requests", "Requests", ["requests", "inbox", "schedule", "request", "rescue", "estimate"]],
             ["self-pay-prices", "Prices", ["self-pay-prices", "pricing"]],
-            ["previous-scans", "Insights", ["previous-scans", "nearby-companies", "population", "outreach", "market"]],
-            ["profiles", "My center", ["profiles", "working-hours", "availability"]],
-            ["staff", "Team and activity", ["staff", "audit"]],
+            ["previous-scans", "Your market", ["previous-scans", "nearby-companies", "population", "outreach", "market"]],
+            ["my-center", "My center", ["my-center", "profiles", "working-hours", "availability", "staff", "audit"]],
+            ["help", "Help", ["help"]],
           ];
   const navigation = (
       <nav aria-label="Center Pro pages">
@@ -115,13 +119,13 @@ export function Drawer({ open, onClose, onNavigate, route, role, onSignOut, busy
           <button
             key={id}
             aria-current={routes.includes(route.split("/")[0]) ? "page" : undefined}
-            className={routes.includes(route.split("/")[0]) ? "active" : ""}
+            className={(routes.includes(route.split("/")[0]) ? "active" : "") + (id === "help" ? " sidebar-help" : "")}
             onClick={() => {
               onClose();
               onNavigate(id);
             }}
           >
-            <Icon name={({overview:role==="admin"?"overview":"inbox",availability:"calendar","self-pay-prices":"prices",profiles:"profile","previous-scans":"chart",staff:"staff",audit:"activity"})[id] || "profile"} /><span>{label}</span>
+            <Icon name={({overview:role==="admin"?"overview":"home",requests:"inbox",availability:"calendar","self-pay-prices":"prices","my-center":"profile","previous-scans":"chart",staff:"staff",audit:"activity",help:"help"})[id] || "profile"} /><span>{label}</span>
           </button>
         ))}
         {onSignOut && !desktop && <button type="button" className="sidebar-signout" disabled={busy} onClick={onSignOut}><Icon name="signout" /> Sign out</button>}
@@ -173,15 +177,10 @@ export function Drawer({ open, onClose, onNavigate, route, role, onSignOut, busy
 export const NEARBY_COMPANIES_READY = true;
 
 export function WorkspaceSections({ route, role }) {
+  // Requests and My center are single pages (walkthrough R1, MC1); only Prices and Your market keep sections.
   const groups = role === "owner" ? [
-    { label: "Requests", items: [["overview", "Overview"], ["inbox", "Inbox"], ["schedule", "Confirmed"]], aliases: ["requests"] },
     { label: "Prices", items: [["self-pay-prices", "Self-pay prices"], ["pricing", "Hospital comparison"]], aliases: [] },
-    { label: "Insights", items: [["previous-scans", "Scans by ZIP code"], ...(NEARBY_COMPANIES_READY ? [["nearby-companies", "Nearby employers"]] : []), ["population", "Population"]], aliases: ["outreach", "market", "nearby-companies"] },
-    { label: "My center", items: [["profiles", "Profile"], ["working-hours", "Working hours"]], aliases: ["availability"] },
-    { label: "Team and activity", items: [["staff", "Staff"], ["audit", "Activity log"]], aliases: [] },
-  ] : role === "staff" ? [
-    { label: "Requests", items: [["overview", "Overview"], ["requests", "Requests"], ["schedule", "Confirmed"]], aliases: [] },
-    { label: "Scheduling", items: [["working-hours", "Working hours"]], aliases: ["availability"] },
+    { label: "Your market", items: [["previous-scans", "Scans by ZIP code"], ...(NEARBY_COMPANIES_READY ? [["nearby-companies", "Nearby employers"]] : []), ["population", "Population"]], aliases: ["outreach", "market", "nearby-companies"] },
   ] : [];
   const group = groups.find(g => g.items.some(([path]) => path === route) || g.aliases.includes(route));
   if (!group || group.items.length < 2) return null;

@@ -22,6 +22,7 @@ import { api } from "./api.js";
 import { useResource } from "./useResource.js";
 import { Alert, Drawer, Pagination, WorkspaceSections, dateTime } from "./components.jsx";
 import Requests from "./Requests.jsx";
+import MyCenter from "./MyCenter.jsx";
 import Dashboard from "./Dashboard.jsx";
 import RequestDetails from "./RequestDetails.jsx";
 import OwnerPages from "./OwnerPages.jsx";
@@ -149,7 +150,7 @@ export default function App() {
   const showMenu = (center || admin) && !isPublic;
   const nativeApp = /MySelfPay(?:Android|iOS)\//.test(navigator.userAgent);
   const nativeTitle = /^request\//.test(route) ? "Request details" : ({
-    overview: "Overview", inbox: "Requests", requests: "Requests", schedule: "Requests",
+    overview: "Home", "my-center": "My center", inbox: "Requests", requests: "Requests", schedule: "Requests",
     staff: "Manage staff", "working-hours": "Working hours", availability: "Working hours",
     "previous-scans": "Scans by ZIP code", "nearby-companies": "Nearby employers", population: "Population",
     pricing: "Hospital comparison", "self-pay-prices": "Self-pay prices", profiles: "Center profiles",
@@ -309,18 +310,16 @@ export default function App() {
           <>
             <WorkspaceSections route={route} role={center.role} />
             <div key={center.id + ":" + route}>
-              {route === "population" ? <Population center={center} /> : route === "previous-scans" ? <PreviousScans center={center} /> : route === "nearby-companies" ? <NearbyCompanies center={center} /> : center.role === "owner" && ["self-pay-prices", "profiles"].includes(route) ? (
-                <CenterWorkspace embedded ownerCenterId={center.id} initialTab={{inbox:"open","self-pay-prices":"prices",profiles:"profile"}[route]} onLogin={()=>navigate("sign-in")} />
+              {route === "population" ? <Population center={center} /> : route === "previous-scans" ? <PreviousScans center={center} /> : route === "nearby-companies" ? <NearbyCompanies center={center} /> : center.role === "owner" && route === "self-pay-prices" ? (
+                <CenterWorkspace embedded ownerCenterId={center.id} initialTab="prices" onLogin={()=>navigate("sign-in")} />
+              ) : center.role === "owner" && ["my-center", "profiles", "staff", "working-hours", "availability"].includes(route) ? (
+                <MyCenter center={center} navigate={navigate} />
               ) : route === "help" ? (
-                <section className="panel"><CenterFaq /><a href="/contact">Contact MySelfPay</a></section>
+                <section className="panel center-help"><h1>Help</h1><CenterFaq /><a href="/contact">Contact MySelfPay</a></section>
               ) : route === "overview" ? (
                 <Overview center={center} navigate={navigate} />
-              ) : route === "inbox" || route === "requests" || route === "schedule" ? (
-                <Requests
-                  center={center}
-                  navigate={navigate}
-                  initialStatus={route === "schedule" ? "confirmed" : ""}
-                />
+              ) : ["inbox", "requests", "schedule", "rescue"].includes(route) ? (
+                <Requests center={center} navigate={navigate} />
               ) : /^request\/\d+$/.test(route) ? (
                 <RequestDetails
                   center={center}
@@ -335,8 +334,6 @@ export default function App() {
                 <Audit center={center} />
               ) : ["working-hours", "availability"].includes(route) ? (
                 <Scheduling center={center} route={route} navigate={navigate} />
-              ) : route === "rescue" ? (
-                <Requests center={center} navigate={navigate} />
               ) : /^estimate\/\d+$/.test(route) ? (
                 <Estimates
                   center={center}

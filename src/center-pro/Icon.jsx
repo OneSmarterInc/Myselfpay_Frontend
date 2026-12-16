@@ -1,5 +1,7 @@
 const paths = {
   overview: ["M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"],
+  home: ["M3 11 12 3l9 8M5 10v11h14V10M10 21v-6h4v6"],
+  help: ["M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"],
   inbox: ["M4 4h16v16H4zM4 13h5l2 3h2l2-3h5"],
   calendar: ["M4 5h16v16H4zM8 3v4M16 3v4M4 10h16M8 14h2M14 14h2"],
   prices: ["M3 3h8l10 10-8 8L3 11zM7 7h.01"],

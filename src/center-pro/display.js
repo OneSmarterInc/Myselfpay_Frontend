@@ -28,3 +28,31 @@ export function preferenceLabel(value) {
   const period = value.period === "morning" ? "morning" : value.period === "afternoon" ? "afternoon" : "";
   return [date, period].filter(Boolean).join(", ");
 }
+
+// Short form for list rows (walkthrough R1).
+export function shortExamLabel(exam) {
+  const value = String(exam || "").trim();
+  return !value || value === "Please contact me" ? "Not chosen" : value;
+}
+
+const DAY = 24 * 60 * 60 * 1000;
+
+// "today", "yesterday", "3 days ago" for when a request arrived (walkthrough I2).
+export function receivedLabel(createdAt, now = Date.now()) {
+  const days = Math.floor((now - Date.parse(createdAt)) / DAY);
+  return Number.isNaN(days) ? "" : days <= 0 ? "today" : days === 1 ? "yesterday" : `${days} days ago`;
+}
+
+// A waiting request older than a day risks losing the patient (walkthrough I3).
+export function waitingLabel(createdAt, now = Date.now()) {
+  const days = Math.floor((now - Date.parse(createdAt)) / DAY);
+  return Number.isNaN(days) || days < 1 ? "" : `Waiting ${days} ${days === 1 ? "day" : "days"}`;
+}
+
+// True when every preferred date is before today in the center's time zone (walkthrough D2).
+export function allPreferencesPassed(windows, timezone, now = new Date()) {
+  const dates = (windows || []).map(value => typeof value === "object" ? value?.date : String(value || "").slice(0, 10)).filter(Boolean);
+  if (!dates.length) return false;
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: timezone || "UTC", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+  return dates.every(date => date < today);
+}

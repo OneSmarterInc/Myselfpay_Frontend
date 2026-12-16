@@ -1,0 +1,54 @@
+/* Walkthrough Dec 16 (MC1 to MC4): one My center page with four cards. */
+.center-pro-root.workspace-layout .my-center{display:grid;gap:18px}
+.center-pro-root.workspace-layout .my-center .page-heading{margin:0}
+.center-pro-root.workspace-layout .my-center .page-heading h1{margin:0 0 4px}
+.center-pro-root.workspace-layout .my-center .page-heading p{margin:0;color:var(--muted);font-size:14px}
+.center-pro-root.workspace-layout .my-center .center-workspace.cw-embedded{padding:0;margin:0;background:transparent}
+.center-pro-root.workspace-layout .my-center .mc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.center-pro-root.workspace-layout .my-center .mc-card{margin:0;padding:20px 22px;border-radius:10px;min-width:0}
+.center-pro-root.workspace-layout .my-center .mc-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.center-pro-root.workspace-layout .my-center .mc-card-head h1,.center-pro-root.workspace-layout .my-center .mc-card-head h2{margin:0;font-size:16px;font-weight:650;color:#192b3e}
+.center-pro-root.workspace-layout .my-center .mc-card-head button{min-height:36px;padding:7px 14px;font-size:13px;border-radius:6px}
+.center-pro-root.workspace-layout .my-center .mc-listing-name{margin:0;font-size:20px;color:#192b3e}
+.center-pro-root.workspace-layout .my-center .mc-listing .muted{margin:2px 0 14px;font-size:13px}
+.center-pro-root.workspace-layout .my-center .mc-fields,.center-pro-root.workspace-layout .my-center .mc-hours-list{display:block;margin:0}
+.center-pro-root.workspace-layout .my-center .mc-fields dt,.center-pro-root.workspace-layout .my-center .mc-fields dd,.center-pro-root.workspace-layout .my-center .mc-hours-list dt,.center-pro-root.workspace-layout .my-center .mc-hours-list dd{padding:0;border:0}
+.center-pro-root.workspace-layout .my-center .mc-fields>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.center-pro-root.workspace-layout .my-center .mc-fields dt{font-size:12px;font-weight:600;color:#526277}
+.center-pro-root.workspace-layout .my-center .mc-fields dd{margin:0;font-size:14px;color:#192b3e;overflow-wrap:anywhere}
+.center-pro-root.workspace-layout .my-center .mc-fields dd .cw-contact-view{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.center-pro-root.workspace-layout .my-center .mc-fields dd .cw-edit-button{white-space:nowrap;writing-mode:horizontal-tb;width:auto}
+.center-pro-root.workspace-layout .my-center .mc-warning{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:#fff7e0;border:1px solid #f0d58a;color:#5c4300;font-size:13px;line-height:1.5}
+.center-pro-root.workspace-layout .my-center .mc-pending{margin:12px 0 0;padding:0;list-style:none;font-size:13px;color:#5c4300}
+.center-pro-root.workspace-layout .my-center .cw-profile-review-note{margin:12px 0 0;font-size:12px;color:var(--muted)}
+.center-pro-root.workspace-layout .my-center .mc-listing-form{display:grid;gap:12px}
+.center-pro-root.workspace-layout .my-center .mc-listing-form small{font-size:12px;color:#526277;font-weight:400}
+.center-pro-root.workspace-layout .my-center .mc-emails>*:first-child{margin-top:0}
+/* The hours editor brings its own page heading; inside the card the card title is enough. */
+.center-pro-root.workspace-layout .my-center .mc-hours .hours-heading h1{display:none}
+.center-pro-root.workspace-layout .my-center .mc-hours .hours-heading{margin:0 0 12px;padding:0}
+.center-pro-root.workspace-layout .my-center .mc-hours .hours-panel{padding:0;border:0;box-shadow:none}
+.center-pro-root.workspace-layout .my-center .mc-hours-list{margin:0}
+.center-pro-root.workspace-layout .my-center .mc-hours-list>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.center-pro-root.workspace-layout .my-center .mc-hours-list dt{font-weight:600;color:#192b3e}
+.center-pro-root.workspace-layout .my-center .mc-hours-list dd{margin:0;color:#405064}
+.center-pro-root.workspace-layout .my-center .mc-team .staff-add-panel,.center-pro-root.workspace-layout .my-center .mc-team .staff-access-panel{margin:0 0 12px;padding:0;border:0;box-shadow:none;background:transparent}
+.center-pro-root.workspace-layout .my-center .mc-team .staff-add-panel h2{font-size:14px;margin:0 0 10px}
+.center-pro-root.workspace-layout .my-center .mc-team table{font-size:13px}
+/* In the narrow Team card the Account column adds little; Access shows the state. */
+.center-pro-root.workspace-layout .my-center .mc-team th:nth-child(3),.center-pro-root.workspace-layout .my-center .mc-team td:nth-child(3){display:none}
+.center-pro-root.workspace-layout .my-center .mc-team button{white-space:nowrap}
+.center-pro-root.workspace-layout .my-center .mc-emails .cw-profile-fields{display:block;margin:0}
+.center-pro-root.workspace-layout .my-center .mc-emails .cw-profile-fields>div{display:block}
+.center-pro-root.workspace-layout .my-center .mc-recent>summary{cursor:pointer;list-style:none}
+.center-pro-root.workspace-layout .my-center .mc-recent>summary::-webkit-details-marker{display:none}
+.center-pro-root.workspace-layout .my-center .mc-recent>summary h2{margin:0;font-size:16px;font-weight:650;color:#192b3e}
+.center-pro-root.workspace-layout .my-center .mc-recent ul{margin:14px 0 8px;padding:0;list-style:none}
+.center-pro-root.workspace-layout .my-center .mc-recent li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:13px}
+.center-pro-root.workspace-layout .my-center .mc-recent li span{color:var(--muted);text-align:right}
+@media(max-width:900px){
+.center-pro-root.workspace-layout .my-center .mc-grid{grid-template-columns:minmax(0,1fr)}
+.center-pro-root.workspace-layout .my-center .mc-fields>div{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+/* Help sits at the foot of the sidebar (walkthrough H1). */
+.center-pro-root .workspace-sidebar nav .sidebar-help{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}

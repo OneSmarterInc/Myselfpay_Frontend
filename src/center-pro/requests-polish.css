@@ -28,3 +28,27 @@
 .center-pro-root.workspace-layout .center-requests .table-state{padding:28px 16px}
 .center-pro-root.workspace-layout .center-requests .pagination{padding:12px 16px}
 }
+
+/* Walkthrough Dec 16 (R1): one Requests page with three stacked sections. */
+.center-pro-root.workspace-layout .requests-page{display:grid;gap:18px}
+.center-pro-root.workspace-layout .requests-page .page-heading{margin:0}
+.center-pro-root.workspace-layout .requests-page .page-heading h1{margin:0 0 4px}
+.center-pro-root.workspace-layout .requests-page .page-heading p{margin:0;color:var(--muted);font-size:14px}
+.center-pro-root.workspace-layout .request-section>h2,.center-pro-root.workspace-layout .request-section>summary{display:flex;align-items:center;gap:10px;margin:0;padding:16px 20px;border-bottom:1px solid var(--line);font-size:16px;font-weight:650;color:#192b3e}
+.center-pro-root.workspace-layout .request-section>summary{cursor:pointer;list-style:none}
+.center-pro-root.workspace-layout .request-section>summary::-webkit-details-marker{display:none}
+.center-pro-root.workspace-layout .request-section>summary::before{content:"";width:8px;height:8px;border-right:2px solid #526277;border-bottom:2px solid #526277;transform:rotate(-45deg);transition:transform .15s}
+.center-pro-root.workspace-layout .request-section[open]>summary::before{transform:rotate(45deg)}
+.center-pro-root.workspace-layout .request-section:not([open])>summary{border-bottom:0}
+.center-pro-root.workspace-layout .request-section>summary h2{display:flex;align-items:center;gap:10px;margin:0;font-size:16px}
+.center-pro-root.workspace-layout .request-section .section-count{display:inline-flex;min-width:24px;height:22px;padding:0 7px;align-items:center;justify-content:center;border-radius:11px;background:#eef1f5;color:#405064;font-size:12px;font-weight:650}
+.center-pro-root.workspace-layout .requests-page .filters{grid-template-columns:minmax(200px,420px)}
+.center-pro-root.workspace-layout .requests-page .waiting-flag{display:inline-block;margin-top:6px;width:fit-content}
+.center-pro-root.workspace-layout .requests-page tbody td>span{display:block}
+.center-pro-root.workspace-layout .requests-page tr.is-waiting-long td:first-child{box-shadow:inset 3px 0 0 #c98a00}
+/* Request details (walkthrough D1 to D3). */
+.center-pro-root .request-summary-heading>div{display:grid;gap:2px}
+.center-pro-root .request-summary-heading h2{margin:0}
+.center-pro-root .request-times-passed{margin:12px 0 4px;padding:10px 12px;border-radius:8px;background:#fff7e0;border:1px solid #f0d58a;color:#5c4300;font-size:13px;line-height:1.5}
+.center-pro-root .request-times-passed a{font-weight:650}
+.center-pro-root .inline-link{display:inline;min-height:0;padding:0;border:0;background:none;font-size:inherit;text-decoration:underline;cursor:pointer}

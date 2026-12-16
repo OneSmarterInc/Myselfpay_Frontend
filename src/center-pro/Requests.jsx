@@ -1,18 +1,36 @@
 import { useEffect, useState } from "react";
 import "./requests-polish.css";
-import { requestQuery } from "./api.js";
 import { useResource } from "./useResource.js";
-import { Alert, Pagination, Status, dateTime } from "./components.jsx";
-import { examLabel } from "./display.js";
+import { Alert, Pagination, dateTime, money } from "./components.jsx";
+import { preferenceLabel, receivedLabel, shortExamLabel, waitingLabel } from "./display.js";
 
-export default function Requests({ center, navigate, initialStatus = "" }) {
+// Walkthrough Dec 16 (R1, I2 to I7): one Requests page, three sections stacked, no tabs or filters.
+const SECTIONS = [
+  { view: "waiting", title: "Waiting for a time", ordering: "created_at", empty: "No requests are waiting. New patient requests appear here." },
+  { view: "upcoming", title: "Upcoming appointments", ordering: "slot__starts_at", empty: "No upcoming appointments." },
+  { view: "past", title: "Past and closed", ordering: "-created_at", empty: "No past or closed requests yet.", folded: true, searchable: true },
+];
+
+export default function Requests({ center, navigate }) {
+  return (
+    <div className="center-requests requests-page">
+      <div className="page-heading">
+        <h1>Requests</h1>
+        <p>Patients who asked for a scan at your center. Call or confirm a time for anyone waiting.</p>
+      </div>
+      {SECTIONS.map((section) => (
+        <RequestSection key={section.view} section={section} center={center} navigate={navigate} />
+      ))}
+    </div>
+  );
+}
+
+function RequestSection({ section, center, navigate }) {
   const [search, setSearch] = useState(""),
-    [query, setQuery] = useState("");
-  const [status, setStatus] = useState(initialStatus),
+    [query, setQuery] = useState(""),
     [page, setPage] = useState(1),
-    [size, setSize] = useState(5),
-    [order, setOrder] = useState("-created_at"),
-    [retry, setRetry] = useState(0);
+    [retry, setRetry] = useState(0),
+    [open, setOpen] = useState(!section.folded);
   useEffect(() => {
     const timer = setTimeout(() => {
       setQuery(search);
@@ -20,122 +38,103 @@ export default function Requests({ center, navigate, initialStatus = "" }) {
     }, 250);
     return () => clearTimeout(timer);
   }, [search]);
-  const { data, loading, error } = useResource(
-    `/centers/${center.id}/requests` +
-      requestQuery({ search: query, status, page, size, order }),
-    retry,
+  const params = new URLSearchParams({ view: section.view, ordering: section.ordering, page: String(page), page_size: "20", ...(query ? { search: query } : {}) });
+  const { data, loading, error } = useResource(`/centers/${center.id}/requests?${params}`, retry);
+  const count = data?.count;
+  const heading = (
+    <>
+      {section.title}
+      {typeof count === "number" && <span className="section-count">{count}</span>}
+    </>
   );
-  const reset = () => {
-    setSearch("");
-    setQuery("");
-    setStatus("");
-    setPage(1);
-  };
-  return (
-    <div className="center-requests">
-      <div className="incoming-status-tabs" role="group" aria-label="Request status">
-        {[["","All requests"],["pending","Needs scheduling"],["confirmed","Confirmed"],["closed","Closed"]].map(([value,label])=><button type="button" key={value} aria-pressed={status===value} onClick={()=>{setStatus(value);setPage(1)}}>{label}</button>)}
-      </div>
-      <section className="panel data-panel" aria-label="Booking requests">
+  const body = (
+    <>
+      {section.searchable && (
         <div className="filters">
           <label>
             Search
-            <input
-              type="search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Reference, patient or exam"
-            />
-          </label>
-          <label>
-            Sort by
-            <select
-              value={order}
-              onChange={(e) => {
-                setOrder(e.target.value);
-                setPage(1);
-              }}
-            >
-              <option value="-created_at">Newest first</option>
-              <option value="created_at">Oldest first</option>
-              <option value="reference">Reference</option>
-              <option value="patient_name">Patient name</option>
-            </select>
-          </label>
-          <label>
-            Rows per page
-            <select
-              value={size}
-              onChange={(e) => {
-                setSize(Number(e.target.value));
-                setPage(1);
-              }}
-            >
-              <option>5</option>
-              <option>10</option>
-              <option>20</option>
-            </select>
+            <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Patient, scan or reference" />
           </label>
         </div>
-        {loading ? (
-          <div className="table-state" role="status">
-            Loading requests…
-          </div>
-        ) : error ? (
-          <div className="table-state">
-            <Alert error>{error}</Alert>
-            <button onClick={() => setRetry((n) => n + 1)}>Try again</button>
-          </div>
-        ) : !data?.results.length ? (
-          <div className="table-state">
-            <h2>No matching requests</h2>
-            <p>Try another search or clear your filters.</p>
-            <button onClick={reset}>Clear filters</button>
-          </div>
+      )}
+      {loading ? (
+        <div className="table-state" role="status">Loading requests…</div>
+      ) : error ? (
+        <div className="table-state">
+          <Alert error>{error}</Alert>
+          <button onClick={() => setRetry((n) => n + 1)}>Try again</button>
+        </div>
+      ) : !data?.results.length ? (
+        <p className="table-state">{query ? "No requests match your search." : section.empty}</p>
+      ) : (
+        <table>
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Scan</th>
+              <th>Price</th>
+              <th>When</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.results.map((row) => (
+              <RequestRow key={row.id} row={row} view={section.view} center={center} navigate={navigate} />
+            ))}
+          </tbody>
+        </table>
+      )}
+      {data && data.count > 20 && <Pagination count={data.count} page={page} size={20} onPage={setPage} />}
+    </>
+  );
+  return section.folded ? (
+    <details className="panel data-panel request-section" open={open} onToggle={(e) => setOpen(e.currentTarget.open)} aria-label={section.title}>
+      <summary><h2>{heading}</h2></summary>
+      {body}
+    </details>
+  ) : (
+    <section className="panel data-panel request-section" aria-label={section.title}>
+      <h2>{heading}</h2>
+      {body}
+    </section>
+  );
+}
+
+function RequestRow({ row, view, center, navigate }) {
+  const waiting = view === "waiting" ? waitingLabel(row.created_at) : "";
+  const first = (row.preferred_windows || [])[0];
+  const preferred = first ? (typeof first === "object" ? preferenceLabel(first) : Number.isNaN(Date.parse(first)) ? String(first) : dateTime(first, center.timezone)) : "";
+  return (
+    <tr className={waiting ? "is-waiting-long" : ""}>
+      <td data-label="Patient">
+        <strong>{row.patient_name || "Patient"}</strong>
+        <span className="cell-note">{row.reference}</span>
+      </td>
+      <td data-label="Scan">{shortExamLabel(row.exam)}</td>
+      <td data-label="Price">
+        {row.price ? money(row.price) : "Not quoted"}
+        {row.price && <span className="cell-note">{row.price_basis === "quoted" ? "Quoted to patient" : "Your listed price"}</span>}
+      </td>
+      <td data-label="When">
+        {view === "waiting" ? (
+          <>
+            <span>Received {receivedLabel(row.created_at)}</span>
+            {preferred && <span className="cell-note">Prefers {preferred}</span>}
+            {waiting && <span className="badge pending waiting-flag">{waiting}</span>}
+          </>
+        ) : row.status === "closed" ? (
+          <span className="badge neutral">Closed</span>
+        ) : row.slot ? (
+          dateTime(row.slot.starts_at, center.timezone)
         ) : (
-          <table>
-            <thead>
-              <tr>
-                <th>Request</th>
-                <th>{status === "confirmed" ? "Appointment" : "Exam"}</th>
-                <th>Status</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.results.map((row) => (
-                <tr key={row.id}>
-                  <td data-label="Request">
-                    <strong>{row.reference}</strong>
-                    <span className="cell-note">{row.patient_name}</span>
-                  </td>
-                  <td data-label={status === "confirmed" ? "Appointment" : "Exam"}>
-                    {status === "confirmed" && row.slot
-                      ? dateTime(row.slot.starts_at, center.timezone)
-                      : examLabel(row.exam)}
-                  </td>
-                  <td data-label="Status">
-                    <Status value={row.status} />
-                  </td>
-                  <td data-label="Action">
-                    <button onClick={() => navigate("request/" + row.id)}>
-                      Details
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          "Time not recorded"
         )}
-        {data && (
-          <Pagination
-            count={data.count}
-            page={page}
-            size={size}
-            onPage={setPage}
-          />
-        )}
-      </section>
-    </div>
+      </td>
+      <td data-label="Action">
+        <button className={view === "waiting" ? "primary" : ""} onClick={() => navigate("request/" + row.id)}>
+          {view === "waiting" ? "Schedule" : "Details"}
+        </button>
+      </td>
+    </tr>
   );
 }
