@@ -1,3 +1,4 @@
+import {resultAction} from './result-actions.js';
 import NearLocationChoice from "./NearLocationChoice.jsx";
 import { searchResultCount, startUsage, track } from "./usage.js";
 import { HospitalPricesNote } from "./center-pro/DataNotes.jsx";
@@ -1500,8 +1501,8 @@ export default function App() {
     }
     if (
       node.name === "button" &&
-      (busy ||
-        (state.dirty && ("data-detail" in node.attribs || id === "compare")))
+      ((busy && !resultAction(node.attribs)) ||
+        (state.dirty && id === "compare"))
     )
       return (
         <button {...attributesToProps(node.attribs)} disabled>
