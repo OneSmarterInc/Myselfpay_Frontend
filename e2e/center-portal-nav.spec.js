@@ -24,3 +24,13 @@ test("staff see three items and no pricing", async ({ page }) => {
   const sidebar = page.getByRole("complementary", { name: "Workspace navigation" });
   await expect(sidebar.getByRole("button")).toHaveText(["Requests", "Scheduling", "Activity log"]);
 });
+
+test("staff who open the staff page by link see a notice, and the portal keeps working", async ({ page }) => {
+  await signedInCenter(page, { role: "staff" });
+  await page.goto("/#center-pro/overview");
+  await expect(page.getByRole("button", { name: "Scheduling", exact: true })).toBeVisible();
+  await page.evaluate(() => { location.hash = "#center-pro/staff"; });
+  await expect(page.getByText("Only center owners can manage staff access.")).toBeVisible();
+  await page.getByRole("complementary", { name: "Workspace navigation" }).getByRole("button", { name: "Requests", exact: true }).click();
+  await expect(page.getByText("This screen could not be displayed")).toHaveCount(0);
+});
