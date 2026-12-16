@@ -8,10 +8,7 @@ it('preserves zero population and distinguishes missing data',()=>{
  expect(populationCount(36678)).toBe('36,678');
  expect(populationCount(null)).toBe('Not available');
 });
-it('exposes population as a Your market tab for owners',()=>{
- const html=renderToStaticMarkup(<WorkspaceSections route="population" role="owner"/>);
- expect(html).toContain('Your market sections');
- expect(html).toContain('#center-pro/population');
- expect(html).toContain('aria-current="page"');
+it('folds population into the single Your market page (walkthrough IN1)',()=>{
+ expect(renderToStaticMarkup(<WorkspaceSections route="population" role="owner"/>)).toBe('');
  expect(renderToStaticMarkup(<WorkspaceSections route="population" role="staff"/>)).toBe('');
 });

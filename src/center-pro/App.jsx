@@ -1,11 +1,8 @@
-import Population from './Population.jsx';
 import { endMemberSession } from "./end-member-session.js";
 import LogoutDialog from './LogoutDialog.jsx';
 import { AppIcon, NativeAppHeader } from "../NativeAppShell.jsx";
 import Audit from './Audit.jsx';
 import ManageStaff from './ManageStaff.jsx';
-import PreviousScans from "./PreviousScans.jsx";
-import NearbyCompanies from "./NearbyCompanies.jsx";
 import CenterWorkspace from "../CenterWorkspace.jsx";
 import { CenterFaq } from "../CenterPortal.jsx";
 import './styles.css';
@@ -25,6 +22,7 @@ import Requests from "./Requests.jsx";
 import MyCenter from "./MyCenter.jsx";
 import Dashboard from "./Dashboard.jsx";
 import Listing from "./Listing.jsx";
+import Market from "./Market.jsx";
 import { PricePositionContext, usePricePosition } from "./usePricePosition.js";
 import RequestDetails from "./RequestDetails.jsx";
 import OwnerPages from "./OwnerPages.jsx";
@@ -72,9 +70,6 @@ export default function App() {
     setRoute(path==='admin-overview'?'overview':path);
     setMenu(false);
   }
-  useEffect(() => {
-    if (route === "market" && center?.role === "owner") navigate("overview");
-  }, [route, center?.role]);
   async function loadSession() {
     setError("");
     try {
@@ -155,9 +150,9 @@ export default function App() {
   const nativeTitle = /^request\//.test(route) ? "Request details" : ({
     overview: "Home", "my-center": "My center", inbox: "Requests", requests: "Requests", schedule: "Requests",
     staff: "Manage staff", "working-hours": "Working hours", availability: "Working hours",
-    "previous-scans": "Scans by ZIP code", "nearby-companies": "Nearby employers", population: "Population",
+    market: "Your market", "previous-scans": "Your market", "nearby-companies": "Your market", population: "Your market",
     pricing: "Hospital comparison", "self-pay-prices": "Self-pay prices", profiles: "Center profiles",
-    audit: "Activity log", market: "Price comparison", help: "Help", "sign-in": "Center sign in",
+    audit: "Activity log", help: "Help", "sign-in": "Center sign in",
   }[route] || "Center workspace");
   const returnToSession = (value) => {
     setSession(value);
@@ -313,7 +308,7 @@ export default function App() {
           <>
             <WorkspaceSections route={route} role={center.role} />
             <div key={center.id + ":" + route}>
-              {route === "population" ? <Population center={center} /> : route === "previous-scans" ? <PreviousScans center={center} /> : route === "nearby-companies" ? <NearbyCompanies center={center} /> : center.role === "owner" && route === "self-pay-prices" ? (
+              {["market", "previous-scans", "nearby-companies", "population", "outreach"].includes(route) ? <Market center={center} navigate={navigate} /> : center.role === "owner" && route === "self-pay-prices" ? (
                 <SelfPayPrices center={center} navigate={navigate} />
               ) : center.role === "owner" && ["my-center", "profiles", "staff", "working-hours", "availability"].includes(route) ? (
                 <MyCenter center={center} navigate={navigate} />

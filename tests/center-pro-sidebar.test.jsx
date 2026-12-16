@@ -17,24 +17,20 @@ describe("center portal sidebar", () => {
     expect(nav("owner", "overview").labels.slice(0, 7)).toEqual(["Home", "Requests", "Prices", "Your listing", "Your market", "My center", "Help"]);
   });
   it("keeps every owner page under one active item", () => {
-    const pages = { Home: ["overview"], Requests: ["requests", "inbox", "schedule", "request/12"], Prices: ["self-pay-prices", "pricing"], "Your listing": ["listing"], "Your market": ["previous-scans", "nearby-companies", "population", "outreach"], "My center": ["my-center", "profiles", "working-hours", "availability", "staff", "audit"], Help: ["help"] };
+    const pages = { Home: ["overview"], Requests: ["requests", "inbox", "schedule", "request/12"], Prices: ["self-pay-prices", "pricing"], "Your listing": ["listing"], "Your market": ["market", "previous-scans", "nearby-companies", "population", "outreach"], "My center": ["my-center", "profiles", "working-hours", "availability", "staff", "audit"], Help: ["help"] };
     for (const [label, routes] of Object.entries(pages)) for (const route of routes) expect(nav("owner", route).active, route).toEqual([label]);
   });
   it("shows staff their items and admins their own", () => {
     expect(nav("staff", "requests").labels.slice(0, 5)).toEqual(["Home", "Requests", "Scheduling", "Activity log", "Help"]);
     expect(nav("admin", "overview").labels.slice(0, 3)).toEqual(["Overview", "Centers and access", "Organization audit"]);
   });
-  it("shows Nearby employers beside Scans by ZIP code", () => {
-    expect(NEARBY_COMPANIES_READY).toBe(true);
-    expect(renderToStaticMarkup(<WorkspaceSections route="previous-scans" role="owner" />)).toContain("Nearby employers");
-  });
-  it("keeps tabs only on Prices and Your market", () => {
+  it("keeps tabs only on Prices; Your market is one page (walkthrough IN1)", () => {
     const tabs = (route) => [...renderToStaticMarkup(<WorkspaceSections route={route} role="owner" />).matchAll(/href="#center-pro\/([^"]+)"/g)].map((m) => m[1]);
     expect(tabs("overview")).toEqual([]);
     expect(tabs("requests")).toEqual([]);
     expect(tabs("pricing")).toEqual(["self-pay-prices", "pricing"]);
-    expect(tabs("previous-scans")).toEqual(NEARBY_COMPANIES_READY ? ["previous-scans", "nearby-companies", "population"] : ["previous-scans", "population"]);
-    expect(tabs("nearby-companies")).toEqual(NEARBY_COMPANIES_READY ? ["previous-scans", "nearby-companies", "population"] : ["previous-scans", "population"]);
+    expect(tabs("market")).toEqual([]);
+    expect(tabs("previous-scans")).toEqual([]);
     expect(tabs("my-center")).toEqual([]);
     expect(tabs("audit")).toEqual([]);
   });

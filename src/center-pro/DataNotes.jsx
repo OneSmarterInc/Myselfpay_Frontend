@@ -28,12 +28,13 @@ export function HospitalPricesNote({ center = true }) {
   );
 }
 
-export function ScanCountsNote() {
+export function ScanCountsNote({ children }) {
   return (
     <Note title="How we build these numbers" lead="2022 to 2024 are actual Medicare counts; 2025 and 2026 are estimates.">
       <p><strong>2022 to 2024: actual counts.</strong> We use the CMS Medicare Physician and Other Practitioners data from data.cms.gov. We keep 23 imaging codes across MRI, CT, ultrasound, X-ray, mammography and DEXA, for the 50 states and DC, and add up the scans in each ZIP code across hospitals, imaging centers, physician offices and mobile X-ray. When both the facility and the radiologist bill for the same scan, we count it once.</p>
       <p><strong>2025 and 2026: estimates.</strong> We project each ZIP code's 2024 count forward using two things: how Medicare enrollment in its county has changed since 2024, and how fast each type of scan grew nationally from 2022 to 2024 (held between 5% down and 8% up a year). Where a ZIP code has no Medicare claims, we estimate its scans from the number of residents aged 65 and over in Census data, using the typical 2024 rate of scans per resident in that age group.</p>
       <p><strong>Imaging centers.</strong> Our list of centers comes from the NPI Registry and the FDA mammography facility database (MQSA), with duplicates removed by name and address.</p>
+      {children}
       <p>{HOW_WE_WORK}</p>
       <p className="data-note-sources">Sources: CMS Medicare Physician and Other Practitioners and Medicare Monthly Enrollment (data.cms.gov) · NPI Registry (npiregistry.cms.hhs.gov) · FDA MQSA facility database (fda.gov) · US Census American Community Survey (census.gov). The full formulas for the 2025 and 2026 estimates are available from partners@onesmarter.com.</p>
     </Note>

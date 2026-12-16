@@ -11,8 +11,9 @@ test("an owner sees Home, Requests, Prices, Your listing, Your market, My center
   await sidebar.getByRole("button", { name: "Prices", exact: true }).click();
   const prices = page.getByRole("navigation", { name: "Prices sections" });
   await expect(prices.getByRole("link")).toHaveText(["Self-pay prices", "Hospital comparison"]);
-  await page.goto("/#center-pro/previous-scans");
-  await expect(page.getByRole("heading", { name: /Medicare scans in ZIP|Scans by ZIP code/ }).first()).toBeVisible();
+  await sidebar.getByRole("button", { name: "Your market", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Your market", exact: true })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Your market sections" })).toHaveCount(0);
   await sidebar.getByRole("button", { name: "Help", exact: true }).click();
   await expect(page.getByRole("heading", { name: "What does MySelfPay cost my center?" })).toBeVisible();
 });
@@ -39,5 +40,5 @@ test("staff who open an owner insight by link see the owners-only notice", async
   await page.goto("/#center-pro/overview");
   await expect(page.getByRole("button", { name: "Scheduling", exact: true })).toBeVisible();
   await page.evaluate(() => { location.hash = "#center-pro/nearby-companies"; });
-  await expect(page.getByText("Employer insights are available to center owners only.")).toBeVisible();
+  await expect(page.getByText("Your market is available to center owners only.")).toBeVisible();
 });

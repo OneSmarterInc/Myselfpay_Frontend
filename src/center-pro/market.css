@@ -1,0 +1,43 @@
+/* Walkthrough IN1 to IN9: Your market. */
+.center-pro-root .market-page h2{font-size:16px;margin:0 0 8px}
+.center-pro-root .market-page p.muted{font-size:12px;margin:0 0 12px;max-width:none}
+.center-pro-root .market-top{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:24px;padding:20px;border-radius:10px;margin-bottom:16px;align-items:center}
+.center-pro-root .market-map{margin:0}
+.center-pro-root .market-map-views{display:flex;align-items:flex-end;gap:14px}
+.center-pro-root .market-map-state-view{width:150px;height:auto}
+.center-pro-root .market-map-area-view{width:300px;max-width:100%;height:auto}
+.center-pro-root .market-map-state{fill:#f1f4f7;stroke:#9aa7b4;stroke-width:1}
+.center-pro-root .market-map-own{fill:#b5172b;stroke:#fff;stroke-width:1}
+.center-pro-root .market-map-near{fill:#9ec1e6;stroke:#fff;stroke-width:1}
+.center-pro-root .market-map-label{font-size:10px;font-weight:600;fill:#192b3e;text-anchor:middle;dominant-baseline:middle;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:2px}
+.center-pro-root .market-map-label.own{fill:#fff;stroke:#b5172b}
+.center-pro-root .market-map figcaption{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted,#5b6878);margin-top:8px}
+.center-pro-root .market-key{display:inline-block;width:12px;height:12px;border-radius:3px}
+.center-pro-root .market-key-own{background:#b5172b}
+.center-pro-root .market-key-near{background:#9ec1e6;margin-left:10px}
+.center-pro-root .market-summary dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0}
+.center-pro-root .market-summary dl>div{display:flex;flex-direction:column;gap:2px;border:0;padding:0;min-width:0}
+.center-pro-root .market-summary dt{font-size:12px;font-weight:600;color:var(--muted,#5b6878);border:0;padding:0}
+.center-pro-root .market-summary dd{margin:0;font-size:26px;font-weight:700;color:#192b3e;font-variant-numeric:tabular-nums;border:0;padding:0}
+.center-pro-root .market-summary small{font-size:11px;color:var(--muted,#5b6878)}
+.center-pro-root .market-page p.market-ratios{font-size:13px;margin:16px 0 0;max-width:none}
+.center-pro-root .market-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.center-pro-root .market-grid>.panel,.center-pro-root .market-employers,.center-pro-root .market-orgs{padding:20px;border-radius:10px}
+.center-pro-root .market-employers,.center-pro-root .market-orgs{margin-bottom:16px}
+.center-pro-root .market-page table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.center-pro-root .market-page table th,.center-pro-root .market-page table td{padding:8px 6px;text-align:left;border-bottom:1px solid var(--line,#e3e8ee)}
+.center-pro-root .market-page thead th{font-size:11px;font-weight:600;color:var(--muted,#5b6878)}
+.center-pro-root .market-page tbody th small{display:block;font-weight:400;font-size:11px;color:var(--muted,#5b6878)}
+.center-pro-root .market-page tr.market-own{background:#fbf3f4}
+.center-pro-root .market-more{margin-top:12px;min-height:36px;padding:6px 12px;border-radius:7px;font-size:13px}
+.center-pro-root .market-bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;height:200px;align-items:end}
+.center-pro-root .market-bar{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;text-align:center;gap:4px}
+.center-pro-root .market-bar-value{font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}
+.center-pro-root .market-bar-track{display:flex;align-items:flex-end;justify-content:center}
+.center-pro-root .market-bar-track i{display:block;width:70%;background:#2f6db5;border-radius:4px 4px 0 0}
+.center-pro-root .market-bar.estimate .market-bar-track i{background:repeating-linear-gradient(45deg,#9ec1e6 0 6px,#c3d9f0 6px 12px)}
+.center-pro-root .market-bar-year{font-size:12px;font-weight:600}
+.center-pro-root .market-bar-year small{display:block;font-size:10px;font-weight:400;color:var(--muted,#5b6878)}
+@media(max-width:900px){.center-pro-root .market-top,.center-pro-root .market-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.center-pro-root .market-map-state-view{width:90px}.center-pro-root .market-summary dd{font-size:22px}}
+.center-pro-root .market-map-marker{fill:none;stroke:#b5172b;stroke-width:2}
