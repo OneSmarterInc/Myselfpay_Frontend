@@ -1,5 +1,5 @@
 import NearLocationChoice from "./NearLocationChoice.jsx";
-import { startUsage, track } from "./usage.js";
+import { searchResultCount, startUsage, track } from "./usage.js";
 import { HospitalPricesNote } from "./center-pro/DataNotes.jsx";
 import { readNativeSearch, saveNativeSearch, pushNativeSearchScreen } from './native-navigation.js';
 import { centerStates } from "./center-state-options.js";
@@ -716,7 +716,7 @@ export default function App() {
   }
   function acceptResults(data) {
     data = visibleDirectoryData(data);
-    track("search",{exam:data.search?.mod,state:data.resolved_location?.state,count:(data.offers||[]).length});
+    track("search",{exam:data.search?.mod,state:data.resolved_location?.state,count:searchResultCount(data)});
     if(nativeApp) {
       const filters=!!(data.location_suggestions?.length || (data.resolved_location === null && data.search?.location?.toLowerCase() !== "national"));
       pushNativeSearchScreen(filters?'filters':'results');

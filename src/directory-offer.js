@@ -1,4 +1,15 @@
 // Presentation-only directory listing. Keep stored price wording and scope intact.
+// Scraped "starts at" prices below these amounts are not real exam prices
+// (usually a fee or add-on read as the exam), so the card asks for a price instead.
+export const SCAN_PRICE_FLOORS = { MRI: 150, CT: 100, PET: 500, Ultrasound: 50, Mammogram: 50, "X-ray": 25, DEXA: 25, "Other scans": 25 };
+export function belowScanFloor(line) {
+  const match = String(line).match(/^(.+?)\s+starts at \$([\d,]+(?:\.\d+)?)$/i);
+  if (!match) return false;
+  const label = match[1].trim().toLowerCase();
+  const scan = Object.keys(SCAN_PRICE_FLOORS).find(name => label === name.toLowerCase() || label.startsWith(name.toLowerCase() + " "));
+  const floor = SCAN_PRICE_FLOORS[scan] ?? SCAN_PRICE_FLOORS["Other scans"];
+  return Number(match[2].replaceAll(",", "")) < floor;
+}
 export function storedPrices(entry, service = "") {
   const fields = service
     ? [[service, service.toLowerCase()]]
@@ -9,7 +20,7 @@ export function storedPrices(entry, service = "") {
       ];
   if (entry.main_data_values) {
     const lines = String(entry.main_data_values.center_price || "").split(/\r?\n/);
-    const summaries = lines.map(line => line.trim()).filter(line => /^.+ starts at \$[\d,]+(?:\.\d+)?$/.test(line));
+    const summaries = lines.map(line => line.trim()).filter(line => /^.+ starts at \$[\d,]+(?:\.\d+)?$/.test(line) && !belowScanFloor(line));
     return summaries.filter(line => !service || new RegExp("^" + service + "\\b", "i").test(line)).map(text => ({service: /^MRI\b/i.test(text) ? "MRI" : /^CT\b/i.test(text) ? "CT" : "Other imaging", text}));
   }
   return fields.flatMap(([label, key]) => {

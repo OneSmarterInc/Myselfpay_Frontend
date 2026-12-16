@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { centerScreen, clickEvent, flush, track, usageEvent } from '../src/usage.js';
+import { centerScreen, clickEvent, flush, searchResultCount, track, usageEvent } from '../src/usage.js';
 
 const card = { querySelector: selector => selector.includes('data-appointment') ? { dataset: { appointment: 'entry:abc' } } : null };
 const el = ({ tag = 'BUTTON', data = {}, href = '', text = '' }) => ({
@@ -8,6 +8,11 @@ const el = ({ tag = 'BUTTON', data = {}, href = '', text = '' }) => ({
 });
 
 describe('usage events', () => {
+  it('counts every center the results list shows, priced or not', () => {
+    expect(searchResultCount({ offers: [1, 2], programs: [3], program_entries: [4], nearby_unpriced: Array(304).fill(0) })).toBe(308);
+    expect(searchResultCount({ offers: [], nearby_unpriced: null })).toBe(0);
+    expect(searchResultCount(undefined)).toBe(0);
+  });
   afterEach(() => { vi.restoreAllMocks(); });
 
   it('keeps only the allowed fields', () => {
