@@ -86,3 +86,8 @@ export function startUsage() {
   }, true);
   globalThis.addEventListener?.("pagehide", flush);
 }
+
+// Every center the results screen lists: priced, programs and centers without a price.
+export function searchResultCount(data) {
+  return ['offers', 'programs', 'program_entries', 'nearby_unpriced'].reduce((n, key) => n + (Array.isArray(data?.[key]) ? data[key].length : 0), 0);
+}
