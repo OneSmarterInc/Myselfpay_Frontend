@@ -52,3 +52,10 @@
 }
 /* Help sits at the foot of the sidebar (walkthrough H1). */
 .center-pro-root .workspace-sidebar nav .sidebar-help{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+/* Walkthrough E11: Your market footnotes run the full width of their table. */
+.center-pro-root.workspace-layout .employer-source-note,.center-pro-root.workspace-layout .population-note{max-width:none;width:100%}
+/* Walkthrough E4: no blank band or extra rule in the Where requests go card. */
+.center-pro-root.workspace-layout .my-center .mc-emails .cw-profile-fields,.center-pro-root.workspace-layout .my-center .mc-emails .cw-profile-fields>div{padding:0;margin:0;border:0;min-height:0}
+.center-pro-root.workspace-layout .my-center .mc-emails .mc-card-head{margin-bottom:6px}
+.center-pro-root.workspace-layout .my-center .mc-emails .cw-center-emails>:last-child,.center-pro-root.workspace-layout .my-center .mc-emails .cw-email-list,.center-pro-root.workspace-layout .my-center .mc-emails .cw-email-list>li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.center-pro-root.workspace-layout .my-center .mc-emails .cw-email-heading{margin-top:0;padding-top:0}

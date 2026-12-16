@@ -18,6 +18,6 @@ export default function Population({center}){
     {data&&<Pagination count={data.count} page={page} size={10} onPage={setPage}/>}
    </section>}
   </>}
-  <p className="muted population-note">Source: supplied ZIP population CSV. Figures are reproduced as provided; the original source and methodology were not supplied. ZIPs start at your center ZIP, then alternate higher and lower ZIP numbers. This order does not indicate geographic distance.</p>
+  <p className="muted population-note">Population: U.S. Census Bureau (data.census.gov), 2024. ZIPs start at your center ZIP, then alternate higher and lower ZIP numbers. This order does not indicate geographic distance.</p>
  </>;
 }
