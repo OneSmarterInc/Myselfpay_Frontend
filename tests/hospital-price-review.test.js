@@ -5,7 +5,7 @@ it('flags high cash, gross and insurer ranges without changing source rows',()=>
  const rows=[{cash_min:200,cash_max:26007,gross_min:200,gross_max:25420,insured_min:200,insured_max:83292.09}];
  const original=JSON.stringify(rows);
  expect(californiaRanges(rows).every(range=>range.values.length===0&&range.points.length===0)).toBe(true);
- expect(californiaPriceRange(200,83292.09)).toBe('$200.00 · Maximum requires confirmation');
+ expect(californiaPriceRange(200,83292.09)).toBe('$200.00 · higher figure being checked');
  expect(JSON.stringify(rows)).toBe(original);
 });
 it('retains prices at the threshold and below',()=>{
@@ -21,8 +21,8 @@ it('shows available prices before partially flagged and fully flagged hospitals 
 });
 
 it('does not hide usable minimums or invent missing ones',()=>{
- expect(californiaPriceRange(211,32463.86)).toBe('$211.00 · Maximum requires confirmation');
- expect(californiaPriceRange(null,32463.86)).toBe('Price requires confirmation');
- expect(californiaPriceRange(16000,32463.86)).toBe('Price requires confirmation');
- expect(californiaPriceRange(0,32463.86)).toBe('$0.00 · Maximum requires confirmation');
+ expect(californiaPriceRange(211,32463.86)).toBe('$211.00 · higher figure being checked');
+ expect(californiaPriceRange(null,32463.86)).toBe('Being checked');
+ expect(californiaPriceRange(16000,32463.86)).toBe('Being checked');
+ expect(californiaPriceRange(0,32463.86)).toBe('$0.00 · higher figure being checked');
 });

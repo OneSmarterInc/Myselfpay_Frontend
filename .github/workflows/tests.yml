@@ -1,5 +1,11 @@
 name: Frontend tests
-on: [push, pull_request, workflow_dispatch]
+# One run per pull request commit, plus main after merge. Running on every
+# branch push as well doubled each PR's runs.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -17,10 +23,13 @@ jobs:
       - run: npm audit --omit=dev --audit-level=high
   integration:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     env:
       DJANGO_DEBUG: 'true'
       FRONTEND_ORIGIN: http://localhost:5173
-      PLAYWRIGHT_CHANNEL: chromium
+      # Google Chrome is preinstalled on GitHub's Ubuntu runners. Using it skips
+      # `playwright install --with-deps`, whose apt step sometimes took 13 minutes.
+      PLAYWRIGHT_CHANNEL: chrome
       E2E_FAKE_SMS: 'true'
     steps:
       - uses: actions/checkout@v4
@@ -41,7 +50,7 @@ jobs:
       - run: python .backend/manage.py migrate --noinput
       - run: python .backend/manage.py seed_demo
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: google-chrome --version
       - name: Browser to Django integration
         run: |
           # The browser suite creates many synthetic sessions from one runner IP.
