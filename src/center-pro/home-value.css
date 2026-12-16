@@ -1,0 +1,31 @@
+/* Walkthrough O1 to O7: Home shows what MySelfPay brought the center. */
+.center-pro-root.workspace-layout .center-dashboard.home-value .home-value-grid>.panel{grid-row:auto}
+.center-pro-root.workspace-layout .center-dashboard.home-value .home-value-grid>.panel:first-child{grid-column:1;grid-row:1}
+.center-pro-root.workspace-layout .center-dashboard.home-value .dashboard-shortcuts{grid-column:2;grid-row:1}
+.center-pro-root.workspace-layout .center-dashboard.home-value .home-prices{grid-column:1;grid-row:2}
+.center-pro-root.workspace-layout .center-dashboard.home-value .home-listing{grid-column:2;grid-row:2}
+.center-pro-root.workspace-layout .center-dashboard.home-value .dashboard-activity{grid-column:1 / -1;grid-row:auto}
+.center-pro-root .home-value .dashboard-section-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.center-pro-root .home-value dl{margin:0;display:grid;gap:0}
+.center-pro-root .home-value dl>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.center-pro-root .home-value dt{font-size:12px;color:var(--muted,#5b6878);font-weight:600}
+.center-pro-root .home-value dd{margin:0;font-size:24px;line-height:1.25;font-weight:700;color:#192b3e;font-variant-numeric:tabular-nums}
+.center-pro-root .home-value .home-month-figures{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.center-pro-root .home-value .home-month-value dd{color:#0b6b3a}
+.center-pro-root .home-value .home-listing-figures{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.center-pro-root .home-value .home-listing-figures dd{font-size:20px}
+.center-pro-root .home-value p.home-fine{font-size:12px;margin:12px 0 0;max-width:none}
+.center-pro-root .home-value .home-price-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.center-pro-root .home-value .home-price-table th,.center-pro-root .home-value .home-price-table td{padding:8px 6px;text-align:left;border-bottom:1px solid var(--line,#e3e8ee)}
+.center-pro-root .home-value .home-price-table thead th{font-size:11px;font-weight:600;color:var(--muted,#5b6878)}
+.center-pro-root .home-value .home-price-table tbody th{font-weight:700}
+.center-pro-root .home-value .home-below{color:#0b6b3a;font-weight:700}
+@media(max-width:700px){
+.center-pro-root.workspace-layout .center-dashboard.home-value .home-value-grid>.panel,
+.center-pro-root.workspace-layout .center-dashboard.home-value .dashboard-shortcuts,
+.center-pro-root.workspace-layout .center-dashboard.home-value .home-prices,
+.center-pro-root.workspace-layout .center-dashboard.home-value .home-listing{grid-column:1;grid-row:auto}
+.center-pro-root .home-value .home-month-figures{grid-template-columns:1fr 1fr}
+.center-pro-root .home-value .home-month-value{grid-column:1 / -1}
+}
+.center-pro-root .home-value dl>div,.center-pro-root .home-value dl dt,.center-pro-root .home-value dl dd{border:0;padding:0}

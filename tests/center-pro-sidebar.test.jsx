@@ -13,11 +13,11 @@ const nav = (role, route) => {
 
 describe("center portal sidebar", () => {
   // Walkthrough Dec 16 (R1, MC1, H1).
-  it("shows five items and Help to an owner", () => {
-    expect(nav("owner", "overview").labels.slice(0, 6)).toEqual(["Home", "Requests", "Prices", "Your market", "My center", "Help"]);
+  it("shows six items and Help to an owner (Your listing, walkthrough F27)", () => {
+    expect(nav("owner", "overview").labels.slice(0, 7)).toEqual(["Home", "Requests", "Prices", "Your listing", "Your market", "My center", "Help"]);
   });
   it("keeps every owner page under one active item", () => {
-    const pages = { Home: ["overview"], Requests: ["requests", "inbox", "schedule", "request/12"], Prices: ["self-pay-prices", "pricing"], "Your market": ["previous-scans", "nearby-companies", "population", "outreach"], "My center": ["my-center", "profiles", "working-hours", "availability", "staff", "audit"], Help: ["help"] };
+    const pages = { Home: ["overview"], Requests: ["requests", "inbox", "schedule", "request/12"], Prices: ["self-pay-prices", "pricing"], "Your listing": ["listing"], "Your market": ["previous-scans", "nearby-companies", "population", "outreach"], "My center": ["my-center", "profiles", "working-hours", "availability", "staff", "audit"], Help: ["help"] };
     for (const [label, routes] of Object.entries(pages)) for (const route of routes) expect(nav("owner", route).active, route).toEqual([label]);
   });
   it("shows staff their items and admins their own", () => {

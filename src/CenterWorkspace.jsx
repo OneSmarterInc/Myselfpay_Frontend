@@ -10,6 +10,8 @@ import "./center-workspace.css";
 import ApprovalSlotPicker from "./ApprovalSlotPicker.jsx";
 import { approvedSlotLabel, approvalReady } from "./approved-slot.js";
 import { storedPrices } from "./directory-offer.js";
+import { usePricePositionContext } from "./center-pro/usePricePosition.js";
+import { COMPARED_SCANS, membersSee, percentBelow, scanOf, wholeDollars } from "./center-pro/price-position.js";
 
 function Icon({ name, ...props }) {
   const paths = {
@@ -280,7 +282,14 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
   const importedFor=(exam,contrast)=>imported.find(item=>item.exam.toLowerCase()===exam.toLowerCase()&&item.contrast===contrast);
   const pending=(submissions||[]).filter(item=>item.entry_key===center.id&&item.status==='pending');
   const liveFor=(exam,contrast)=>mine.find(item=>item.exam.toLowerCase()===exam.toLowerCase()&&item.contrast===contrast);
-  const rows=[['without','Without contrast'],['with','With contrast'],['either','Same price with or without contrast'],['unknown','Contrast not specified']];
+  // Walkthrough SP1: two columns. "Price" holds the price without contrast, the same-either-way price,
+  // or a website price with no contrast details; "With contrast" only when that price is different.
+  const position=usePricePositionContext();
+  const hasStored=(exam,contrast)=>Boolean(pending.find(item=>item.exam.toLowerCase()===exam.toLowerCase()&&item.contrast===contrast)||liveFor(exam,contrast)||importedFor(exam,contrast));
+  const baseContrast=exam=>['without','either','unknown'].find(contrast=>hasStored(exam,contrast))||'base';
+  const rowsFor=exam=>[[baseContrast(exam),'Price'],['with','With contrast (if different)']];
+  const rows=[['base','Price'],['with','With contrast (if different)']];
+  const extras=exam=>['without','either','unknown'].filter(contrast=>contrast!==baseContrast(exam)&&hasStored(exam,contrast));
   const initialExams=[...new Set(['MRI','CT',...OTHER_EXAMS,...mine.map(item=>item.exam),...pending.map(item=>item.exam),...imported.map(item=>item.exam)])];
   // P10a: say where each stored price came from.
   const sourceNote=(exam,contrast)=>{
@@ -300,9 +309,9 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
     if(!/^[A-Za-z0-9][A-Za-z0-9 ()/&+.,'-]{0,79}$/.test(value)){setExamError('Enter an exam name up to 80 characters.');return}
     if(exams.some(exam=>exam.toLowerCase()===value.toLowerCase())){setExamError('This exam is already in the table.');return}
     if(exams.length>=20){setExamError('You can add up to 20 exams.');return}
-    addedExam.current=value;setExams(previous=>[...previous,value]);setAmounts(previous=>({...previous,...Object.fromEntries(rows.map(([contrast])=>[`${value}:${contrast}`,'']))}));setNewExam('');setExamError('');
+    addedExam.current=value;setExams(previous=>[...previous,value]);setAmounts(previous=>({...previous,...Object.fromEntries(rowsFor(value).map(([contrast])=>[`${value}:${contrast}`,'']))}));setNewExam('');setExamError('');
   }
-  const [amounts, setAmounts] = useState(() => Object.fromEntries(initialExams.flatMap(exam=>rows.map(([contrast])=>[`${exam}:${contrast}`,cell(exam,contrast)])))),
+  const [amounts, setAmounts] = useState(() => Object.fromEntries(initialExams.flatMap(exam=>rowsFor(exam).map(([contrast])=>[`${exam}:${contrast}`,cell(exam,contrast)])))),
     [consent, setConsent] = useState(false),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
@@ -310,7 +319,8 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
   const valid = (value) => /^\d{1,5}(\.\d{1,2})?$/.test(value.trim());
   const entries = Object.entries(amounts).filter(([, v]) => v.trim()),
     prices = entries.filter(([key,value])=>{const [exam,contrast]=key.split(":");return Number(value)!==Number(cell(exam,contrast))||!cell(exam,contrast)}).map(([key, value]) => {
-      const [exam, contrast] = key.split(":");
+      const [exam, column] = key.split(":");
+      const contrast = column === "base" ? (String(amounts[`${exam}:with`] || "").trim() ? "without" : "either") : column;
       return {
         exam,
         amount: value.trim(),
@@ -371,13 +381,14 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
               {rows.map(([c, label]) => (
                 <th key={c}>{label}</th>
               ))}
+              {position && <th>Ohio hospitals</th>}
             </tr>
           </thead>
           <tbody>
             {exams.map((exam) => (
               <tr key={exam} data-exam={exam}>
                 <th scope="row">{exam}</th>
-                {rows.map(([c, label]) => {
+                {rowsFor(exam).map(([c, label]) => {
                   const key = `${exam}:${c}`;
                   return (
                     <td key={c}>
@@ -394,16 +405,19 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
                         />
                       </span>
                       {sourceNote(exam, c) && <small className="cw-price-source">{sourceNote(exam, c)}</small>}
+                      {c !== "with" && extras(exam).map(other => <small className="cw-price-source" key={other}>Also listed: ${cell(exam, other)} ({CONTRAST_LABEL[other].toLowerCase()})</small>)}
                     </td>
                   );
                 })}
+                {position && <td className="cw-price-position"><HospitalHint position={position} exam={exam} price={Number(amounts[`${exam}:${baseContrast(exam)}`])} /></td>}
               </tr>
             ))}
           </tbody>
         </table>
         <p className="cw-price-hint">
-          Each price shows where it came from. Prices you send replace the ones from your website once we review them. Prices we found without contrast details sit under Contrast not specified. Change a price to send it for review, or clear it to remove it.
+          Fill With contrast only when that price is different. Website prices without contrast details sit under Price. Each price shows where it came from; prices you send replace website prices once we review them. Change a price to send it for review, or clear it to remove it.
         </p>
+        {position?.data && membersSee(position.data.prices) && <p className="cw-members-see">{membersSee(position.data.prices)}</p>}
       </div>
       <div className="cw-price-footer">
       <label className="cw-price-consent">
@@ -431,6 +445,19 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
       </div>
     </form>
   );
+}
+
+// Walkthrough SP2: the hospital median beside each MRI and CT price, linking to Hospital comparison.
+function HospitalHint({ position, exam, price }) {
+  const scan = scanOf(exam);
+  if (!COMPARED_SCANS.includes(scan)) return <small className="cw-price-source">Not compared yet</small>;
+  if (position.loading) return <small className="cw-price-source">Checking…</small>;
+  const row = position.data?.rows?.find(item => item.scan === scan);
+  if (!position.data?.ohio || !row?.median) return <small className="cw-price-source">No hospital prices nearby</small>;
+  const below = percentBelow(price, row.median);
+  return <button type="button" className="cw-hospital-hint" onClick={() => position.navigate?.("pricing")}>
+    Median {wholeDollars(row.median)}{below != null ? <> · <strong>you are {below}% lower</strong></> : price > 0 ? " · you are at or above" : ""}
+  </button>;
 }
 
 function ContactEditor({ field, current, entryId, onDone }) {

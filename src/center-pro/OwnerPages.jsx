@@ -1,4 +1,7 @@
 import {chrFacilityOffer} from './chrFacilityOffer.js';
+import { usePricePosition } from "./usePricePosition.js";
+import { headline, scanOf, wholeDollars } from "./price-position.js";
+import "./hospital-summary.css";
 import { HospitalPricesNote } from "./DataNotes.jsx";
 import CHRIndex from "../CHRIndex.jsx";
 import {directoryOffer} from "../directory-offer.js";
@@ -1107,9 +1110,32 @@ function PriceIndicator({ price, benchmark }) {
 function CenterCHRComparison({center}) {
  const [retry,setRetry]=useState(0);
  const resource=useResource(`/centers/${center.id}/chr-offer`,retry);
+ const position=usePricePosition(center.id);
+ const [scan,setScan]=useState("");
+ const [copied,setCopied]=useState("");
  if(resource.loading)return <p role="status">Loading hospital prices…</p>;
  if(resource.error)return <section className="panel"><Alert error>{resource.error}</Alert><button onClick={()=>setRetry(n=>n+1)}>Try again</button></section>;
  if(!resource.data)return null;
- const selected=chrFacilityOffer(resource.data);
- return <section className="center-chr-comparison" aria-label="Hospital price comparison"><CHRIndex compact key={center.id} offer={selected} comparisonAPI={api} comparisonPath={`/centers/${center.id}/chr-index`} /><HospitalPricesNote/></section>;
+ // Walkthrough HC1: one summary row per priced scan; the chosen scan drives the chart.
+ const compared=(position.data?.rows||[]).filter(row=>row.compared);
+ const chosen=scan||compared[0]?.scan||"";
+ const offers=resource.data.offers||[];
+ const chosenOffers=chosen?offers.filter(item=>scanOf(item.mod||item.exam)===chosen):offers;
+ const selected=chrFacilityOffer({...resource.data,offers:chosenOffers.length?chosenOffers:offers});
+ const lead=compared.find(row=>row.scan===chosen);
+ const line=lead?headline({scan:lead.scan,price:lead.price,median:lead.median}):"";
+ async function copy(){try{await navigator.clipboard.writeText(line);setCopied("Copied");}catch{setCopied("Select the line to copy it");}setTimeout(()=>setCopied(""),2500);}
+ return <section className="center-chr-comparison" aria-label="Hospital price comparison">
+  {compared.length>0&&<section className="panel hc-summary">
+   {line&&<div className="hc-headline"><p>{line}</p><button type="button" onClick={copy}>Copy</button>{copied&&<span role="status">{copied}</span>}</div>}
+   <table className="hc-summary-table"><thead><tr><th scope="col">Scan</th><th scope="col">Your price</th><th scope="col">Hospital median</th><th scope="col">You are</th><th scope="col"><span className="visually-hidden">Chart</span></th></tr></thead>
+    <tbody>{compared.map(row=><tr key={row.scan} className={row.scan===chosen?"active":undefined}>
+     <th scope="row">{row.scan}</th><td>{wholeDollars(row.price)}</td><td>{row.median?wholeDollars(row.median):"No hospital prices"}</td>
+     <td className={row.below!=null?"hc-below":undefined}>{row.below!=null?`${row.below}% lower`:row.median?"At or above":"—"}</td>
+     <td>{row.scan===chosen?<span className="muted">Shown below</span>:<button type="button" onClick={()=>setScan(row.scan)}>Show chart</button>}</td>
+    </tr>)}</tbody></table>
+   <p className="muted hc-summary-note">Hospital median: the middle of the lowest cash price each hospital within 50 miles publishes for that scan.</p>
+  </section>}
+  <CHRIndex compact key={center.id+":"+chosen} offer={selected} comparisonAPI={api} comparisonPath={`/centers/${center.id}/chr-index`} /><HospitalPricesNote/>
+ </section>;
 }
