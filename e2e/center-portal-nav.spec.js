@@ -34,3 +34,11 @@ test("staff who open the staff page by link see a notice, and the portal keeps w
   await page.getByRole("complementary", { name: "Workspace navigation" }).getByRole("button", { name: "Requests", exact: true }).click();
   await expect(page.getByText("This screen could not be displayed")).toHaveCount(0);
 });
+
+test("staff who open an owner insight by link see the owners-only notice", async ({ page }) => {
+  await signedInCenter(page, { role: "staff" });
+  await page.goto("/#center-pro/overview");
+  await expect(page.getByRole("button", { name: "Scheduling", exact: true })).toBeVisible();
+  await page.evaluate(() => { location.hash = "#center-pro/nearby-companies"; });
+  await expect(page.getByText("Employer insights are available to center owners only.")).toBeVisible();
+});
