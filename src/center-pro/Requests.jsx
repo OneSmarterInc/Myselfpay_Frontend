@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import "./requests-polish.css";
 import { useResource } from "./useResource.js";
 import { Alert, Pagination, dateTime, money } from "./components.jsx";
-import { preferenceLabel, receivedLabel, shortExamLabel, waitingLabel } from "./display.js";
+import { allPreferencesPassed, preferenceLabel, receivedLabel, shortExamLabel, waitingLabel } from "./display.js";
 
 // Walkthrough Dec 16 (R1, I2 to I7): one Requests page, three sections stacked, no tabs or filters.
 const SECTIONS = [
@@ -119,7 +119,8 @@ function RequestRow({ row, view, center, navigate }) {
         {view === "waiting" ? (
           <>
             <span>Received {receivedLabel(row.created_at)}</span>
-            {preferred && <span className="cell-note">Prefers {preferred}</span>}
+            {/* Walkthrough E2: a preferred date already gone means call the patient. */}
+            {preferred && <span className="cell-note">Prefers {preferred}{allPreferencesPassed([first], center.timezone) ? " · passed" : ""}</span>}
             {waiting && <span className="badge pending waiting-flag">{waiting}</span>}
           </>
         ) : row.status === "closed" ? (

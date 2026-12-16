@@ -35,6 +35,7 @@ import {
   PatientPage,
   Estimates,
   OwnerExtras,
+  Rescue,
 } from "./CompletePages.jsx";
 
 const readRoute = () => {
@@ -318,6 +319,9 @@ export default function App() {
                 <section className="panel center-help"><h1>Help</h1><CenterFaq /><a href="/contact">Contact MySelfPay</a></section>
               ) : route === "overview" ? (
                 <Overview center={center} navigate={navigate} />
+              ) : route === "rescue" && center.role === "staff" ? (
+                // Walkthrough E9: the Self-pay links quick action opens the link screen.
+                <Rescue center={center} />
               ) : ["inbox", "requests", "schedule", "rescue"].includes(route) ? (
                 <Requests center={center} navigate={navigate} />
               ) : /^request\/\d+$/.test(route) ? (

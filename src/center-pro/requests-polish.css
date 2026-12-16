@@ -52,3 +52,6 @@
 .center-pro-root .request-times-passed{margin:12px 0 4px;padding:10px 12px;border-radius:8px;background:#fff7e0;border:1px solid #f0d58a;color:#5c4300;font-size:13px;line-height:1.5}
 .center-pro-root .request-times-passed a{font-weight:650}
 .center-pro-root .inline-link{display:inline;min-height:0;padding:0;border:0;background:none;font-size:inherit;text-decoration:underline;cursor:pointer}
+/* Walkthrough E3: empty messages line up with the section title. */
+.center-pro-root.workspace-layout .requests-page .request-section .table-state{display:block;margin:0;padding:18px 20px;text-align:left;max-width:none}
+.center-pro-root .request-times-passed-line{margin:4px 0 16px;color:#5c4300}
