@@ -9,6 +9,8 @@ export default function ManageStaff({center}) {
  const removalDialog=useRef(null);
  useEffect(()=>{
   const dialog=removalDialog.current;
+  // Staff see a notice instead of the page, so no dialog is rendered.
+  if(!dialog)return;
   if(removing&&!dialog.open)dialog.showModal();
   else if(!removing&&dialog.open)dialog.close();
   return()=>{if(dialog.open)dialog.close()};

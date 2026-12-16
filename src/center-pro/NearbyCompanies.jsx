@@ -7,7 +7,8 @@ export function employerSourceNote(){return 'Employer names, sizes and addresses
 export default function NearbyCompanies({center}){
  const [search,setSearch]=useState(''),[query,setQuery]=useState(''),[page,setPage]=useState(1),[size]=useState(10),[retry,setRetry]=useState(0);
  useEffect(()=>{const timer=setTimeout(()=>{setQuery(search);setPage(1)},250);return()=>clearTimeout(timer)},[search]);
- const resource=useResource(`/centers/${center.id}/nearby-companies?${new URLSearchParams({search:query,page:String(page),page_size:String(size)})}`,retry);
+ const resource=useResource(center.role==='owner'?`/centers/${center.id}/nearby-companies?${new URLSearchParams({search:query,page:String(page),page_size:String(size)})}`:null,retry);
+ if(center.role!=='owner')return <Alert error>Employer insights are available to center owners only.</Alert>;
  const zip=resource.data?.center_zip;
  const headers=['ZIP code','State','Company name','Company address','Public email','Business phone','Employee count'];
  const fields=['zip_code','state','company_name','company_address','public_email','business_phone','employee_count'];
