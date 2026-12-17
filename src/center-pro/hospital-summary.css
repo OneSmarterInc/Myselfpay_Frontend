@@ -12,3 +12,5 @@
 .center-pro-root .hc-below{color:#0b6b3a;font-weight:700}
 .center-pro-root p.hc-summary-note{font-size:12px;margin:10px 0 0;max-width:none}
 .center-pro-root .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Live check Dec 17: hospital names on white, like the other columns. */
+.center-pro-root.workspace-layout .center-chr-comparison .hc-hospital-table tbody th,.center-pro-root.workspace-layout .center-chr-comparison .hc-hospital-table tbody td:first-child{background:transparent;font-weight:500}
