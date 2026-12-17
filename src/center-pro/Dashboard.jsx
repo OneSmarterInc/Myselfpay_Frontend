@@ -1,4 +1,4 @@
-import { activityLabel, activityActor } from "./activity.js";
+import { activityLabel, activityActor, activityWhen, mergeSameMoment } from "./activity.js";
 import { useResource } from "./useResource.js";
 import { Alert, dateTime } from "./components.jsx";
 import { usePricePosition } from "./usePricePosition.js";
@@ -8,8 +8,6 @@ import "./home-value.css";
 
 const chevron = <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>;
 
-// O7: patient activity first; housekeeping stays in the Activity log.
-const patientFirst = rows => [...rows].sort((a, b) => Number(!/^(request|appointment|booking|patient)\./.test(a.action || "")) - Number(!/^(request|appointment|booking|patient)\./.test(b.action || "")));
 
 const count = (value, loading) => value == null ? (loading ? "…" : "—") : Number(value).toLocaleString();
 
@@ -17,7 +15,8 @@ export default function Dashboard({ center, navigate }) {
   const admin = !center;
   const owner = center?.role === "owner";
   const summary = useResource(admin ? "/admin/centers?page=1" : `/centers/${center.id}/overview`);
-  const activity = useResource(admin ? "/admin/audit?page=1" : `/centers/${center.id}/audit?page=1`);
+  // RA2, ST2: one list, newest first; staff get patient and scheduling work only (server side).
+  const activity = useResource(admin ? "/admin/audit?page=1" : `/centers/${center.id}/audit?page=1&page_size=8`);
   const data = summary.data;
   if (admin) return <AdminHome summary={summary} activity={activity} navigate={navigate} />;
 
@@ -33,9 +32,9 @@ export default function Dashboard({ center, navigate }) {
     ...(data?.pending > 0 ? [["requests", "Respond to waiting requests", `${data.pending} waiting for a time`]] : []),
     ["rescue", "Self-pay links", "Send a patient a secure link to request a scan"],
     ...(owner ? [["self-pay-prices", "Prices", "Review and update your self-pay prices"]] : []),
-    ["working-hours", "Working hours", "Set your weekly opening and closing times"],
+    ...(owner ? [["working-hours", "Working hours", "Set your weekly opening and closing times"]] : [["requests", "Upcoming appointments", data?.upcoming > 0 ? `${data.upcoming} confirmed and still ahead` : "See confirmed appointments"]]),
   ];
-  const recent = patientFirst(activity.data?.results || []).slice(0, 4);
+  const recent = mergeSameMoment(activity.data?.results || []).slice(0, 5);
 
   return <div className="dashboard center-dashboard home-value">
     {summary.error && <Alert error>{summary.error}</Alert>}
@@ -46,11 +45,7 @@ export default function Dashboard({ center, navigate }) {
     </section>
 
     <div className="dashboard-grid home-value-grid">
-      {owner ? <MonthValue center={center} navigate={navigate} /> : <section className="panel">
-        <div className="dashboard-section-heading"><h2>This month</h2></div>
-        <p className="dashboard-summary"><strong>{count(data?.requests_month, summary.loading)}</strong> requests received · <strong>{count(data?.confirmed_month, summary.loading)}</strong> confirmed</p>
-        <div className="actions"><button className="primary" onClick={() => navigate("requests")}>View requests</button></div>
-      </section>}
+      <MonthValue center={center} navigate={navigate} owner={owner} />
 
       <section className="panel dashboard-shortcuts"><h2>Quick actions</h2>
         <div>{shortcuts.map(([path, title, description]) => <button key={path + title} onClick={() => navigate(path)}><span><strong>{title}</strong><small>{description}</small></span>{chevron}</button>)}</div>
@@ -60,18 +55,20 @@ export default function Dashboard({ center, navigate }) {
       {owner && <ListingThisMonth center={center} navigate={navigate} />}
 
       <section className="panel dashboard-activity">
-        <div className="dashboard-section-heading"><div><h2>Recent activity</h2><p className="muted">Patient requests and appointments first.</p></div><button onClick={() => navigate("audit")}>View all activity</button></div>
-        {activity.loading ? <p role="status">Loading activity…</p> : activity.error ? <Alert error>{activity.error}</Alert> : !recent.length ? <p className="dashboard-empty">No activity yet.</p> : <ul className="dashboard-list">{recent.map(row => <li key={row.id}>
-          <div><strong>{activityLabel(row.action)}</strong><small>{[activityActor(row), row.action?.startsWith("appointment.") ? row.reference : ""].filter(Boolean).join(" · ")}</small></div>
-          <time dateTime={row.created_at}>{dateTime(row.created_at, center?.timezone || "UTC")}</time>
-        </li>)}</ul>}
+        <div className="dashboard-section-heading"><div><h2>Recent activity</h2><p className="muted">Newest first.</p></div><button onClick={() => navigate("audit")}>View all activity</button></div>
+        {activity.loading ? <p role="status">Loading activity…</p> : activity.error ? <Alert error>{activity.error}</Alert> : !recent.length ? <p className="dashboard-empty">No activity yet.</p> : <ul className="dashboard-list">{recent.map(row => {
+          // RA1: patient and scan, and the row opens the request.
+          const body = <><div><strong>{row.mergedLabel || activityLabel(row.action)}</strong><small>{row.patient ? [row.patient, row.scan].filter(Boolean).join(" · ") : activityActor(row)}</small></div>
+            <time dateTime={row.created_at}>{activityWhen(row.created_at, center?.timezone || "UTC")}</time></>;
+          return <li key={row.id}>{row.booking_id ? <button type="button" className="dashboard-row-link" onClick={() => navigate(`request/${row.booking_id}`)}>{body}</button> : body}</li>;
+        })}</ul>}
       </section>
     </div>
   </div>;
 }
 
 // O1: what MySelfPay brought the center this month.
-function MonthValue({ center, navigate }) {
+function MonthValue({ center, navigate, owner = true }) {
   const month = useResource(`/centers/${center.id}/month-summary`);
   const d = month.data;
   const name = d?.month_start ? new Date(d.month_start).toLocaleDateString("en-US", { month: "long", timeZone: center.timezone || "UTC" }) : "this month";
@@ -84,10 +81,10 @@ function MonthValue({ center, navigate }) {
       <dl className="home-month-figures">
         <div><dt>Requests received</dt><dd>{count(d?.requests, month.loading)}</dd></div>
         <div><dt>Scans confirmed</dt><dd>{count(d?.confirmed, month.loading)}</dd></div>
-        <div className="home-month-value"><dt>Value of confirmed scans</dt><dd>{d ? (d.value == null ? "—" : wholeDollars(d.value)) : month.loading ? "…" : "—"}</dd></div>
+        {owner && <div className="home-month-value"><dt>Value of confirmed scans</dt><dd>{d ? (d.value == null ? "—" : wholeDollars(d.value)) : month.loading ? "…" : "—"}</dd></div>}
       </dl>
       </div>
-      <p className="muted home-fine">At your own prices: the price quoted on each request, or your current price for that scan.{unpriced > 0 ? ` ${unpriced} confirmed scan${unpriced === 1 ? " has" : "s have"} no price yet and ${unpriced === 1 ? "is" : "are"} counted but not valued.` : ""}</p>
+      {owner && <p className="muted home-fine">At your own prices: the price quoted on each request, or your current price for that scan.{unpriced > 0 ? ` ${unpriced} confirmed scan${unpriced === 1 ? " has" : "s have"} no price yet and ${unpriced === 1 ? "is" : "are"} counted but not valued.` : ""}</p>}
     </>}
     <div className="actions"><button className="primary" onClick={() => navigate("requests")}>View requests</button></div>
   </section>;

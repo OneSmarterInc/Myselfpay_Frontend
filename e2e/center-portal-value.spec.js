@@ -40,7 +40,7 @@ test("Home shows this month's value, price position, listing reach and owner qui
   const actions = page.locator(".dashboard-shortcuts");
   for (const name of ["Respond to waiting requests", "Self-pay links", "Prices", "Working hours"]) await expect(actions.getByRole("button", { name: new RegExp("^" + name) })).toBeVisible();
   await actions.getByRole("button", { name: /^Self-pay links/ }).click();
-  await expect(page.getByRole("heading", { name: "Create a self-pay link" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Send a self-pay link" })).toBeVisible();
 });
 
 test("Your listing shows counts by period and views by scan", async ({ page }) => {

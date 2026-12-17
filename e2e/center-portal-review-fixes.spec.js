@@ -30,11 +30,26 @@ test("a passed preferred date says so in the list, and empty sections line up wi
 test("staff Self-pay links opens the link screen", async ({ page }) => {
   await signedInCenter(page, {
     role: "staff",
-    extra: async (p) => p.route("**/api/center-pro/centers/*/rescue/offers**", (route) => route.fulfill({ json: [{ id: 3, exam: "MRI Brain", price: "600.00" }] })),
+    extra: async (p) => {
+      await p.route("**/api/center-pro/centers/*/rescue/offers**", (route) => route.fulfill({ json: [{ id: "scan:MRI", exam: "MRI", label: "MRI (your listed price)", price: "600.00" }] }));
+      await p.route((url) => /\/centers\/\d+\/rescue\/?$/.test(url.pathname), (route) => route.request().method() === "GET"
+        ? route.fulfill({ json: [{ id: 1, scan: "MRI", price: "600.00", created_at: "2026-12-15T15:00:00Z", expires_at: "2026-12-22T15:00:00Z", status: "requested", booking_id: 7, sent_by: "Sam R." }] })
+        : route.fulfill({ status: 201, json: { url: "http://localhost:5173/#center-pro/patient/x", expires_at: "2026-12-24T15:00:00Z", scan: "MRI", price: "600.00", delivery: { email: "sent", text: "not_configured" } } }));
+    },
   });
   await page.goto("/#center-pro/overview");
   await page.getByText("Self-pay links").click();
-  await expect(page.getByRole("heading", { name: "Create a self-pay link" })).toBeVisible();
-  await expect(page.getByRole("option", { name: /MRI Brain/ })).toHaveCount(1);
+  await expect(page.getByRole("heading", { name: "Send a self-pay link" })).toBeVisible();
+  // SL1, SL2: listing prices show up with plain labels.
+  await expect(page.getByRole("option", { name: "MRI (your listed price) · $600.00" })).toHaveCount(1);
+  // SL5: links already sent.
+  await expect(page.getByRole("region", { name: "Links sent" }).getByText("Requested")).toBeVisible();
+  // SL6: send by email and mobile; text is not set up yet.
+  await page.getByLabel("Scan and price").selectOption("scan:MRI");
+  await page.getByLabel(/Patient email/).fill("patient@example.test");
+  await page.getByLabel(/Patient mobile/).fill("(937) 555-0100");
+  await page.getByLabel("The patient agreed to receive this link.").check();
+  await page.getByRole("button", { name: "Send link" }).click();
+  await expect(page.getByText("Email sent. Text messages are not set up yet; copy the link below.", { exact: false })).toBeVisible();
 });
 
