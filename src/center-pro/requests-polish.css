@@ -55,3 +55,13 @@
 /* Walkthrough E3: empty messages line up with the section title. */
 .center-pro-root.workspace-layout .requests-page .request-section .table-state{display:block;margin:0;padding:18px 20px;text-align:left;max-width:none}
 .center-pro-root .request-times-passed-line{margin:4px 0 16px;color:#5c4300}
+/* Walkthrough V4: requests at a glance. */
+.center-pro-root .request-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;border-radius:10px;margin-bottom:16px;overflow:hidden}
+.center-pro-root .request-strip-tile{display:flex;flex-direction:column;gap:3px;padding:16px 20px}
+.center-pro-root .request-strip-tile+.request-strip-tile{border-left:1px solid var(--line,#e3e8ee)}
+.center-pro-root .request-strip-tile span{font-size:12px;font-weight:600}
+.center-pro-root .request-strip-tile strong{font-size:28px;line-height:1.2;color:#192b3e;font-variant-numeric:tabular-nums}
+.center-pro-root .request-strip-tile small{font-size:12px;color:var(--muted,#5b6878)}
+.center-pro-root .request-strip-tile.attention{background:#fdf6e7}
+.center-pro-root .request-strip-tile.attention small{color:#8a5a00;font-weight:600}
+@media(max-width:640px){.center-pro-root .request-strip{grid-template-columns:1fr}.center-pro-root .request-strip-tile+.request-strip-tile{border-left:0;border-top:1px solid var(--line,#e3e8ee)}}
