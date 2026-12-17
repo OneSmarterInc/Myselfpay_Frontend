@@ -4,7 +4,8 @@ import { AppIcon, NativeAppHeader } from "../NativeAppShell.jsx";
 import Audit from './Audit.jsx';
 import ManageStaff from './ManageStaff.jsx';
 import CenterWorkspace from "../CenterWorkspace.jsx";
-import { CenterFaq } from "../CenterPortal.jsx";
+import PortalHelp from "./PortalHelp.jsx";
+import "./review-batch2.css";
 import './styles.css';
 import './workspace-refinements.css';
 import './overview-polish.css';
@@ -295,7 +296,7 @@ export default function App() {
                     </option>
                     {session.centers.map((c) => (
                       <option value={c.id} key={c.id}>
-                        {c.name} — {c.role}
+                        {c.name}{c.place ? ` · ${c.place}` : ""} — {c.role === "owner" ? "owner" : "staff"}
                       </option>
                     ))}
                   </select>
@@ -313,14 +314,14 @@ export default function App() {
               ) : center.role === "owner" && ["my-center", "profiles", "staff", "working-hours", "availability"].includes(route) ? (
                 <MyCenter center={center} navigate={navigate} />
               ) : route === "help" ? (
-                <section className="panel center-help"><h1>Help</h1><CenterFaq /><a href="/contact">Contact MySelfPay</a></section>
+                <PortalHelp role={center.role} />
               ) : route === "overview" ? (
                 <Overview center={center} navigate={navigate} />
               ) : route === "listing" ? (
                 <Listing center={center} navigate={navigate} />
               ) : route === "rescue" ? (
                 // Walkthrough E9, O6: the Self-pay links quick action opens the link screen for owners and staff.
-                <Rescue center={center} />
+                <Rescue center={center} navigate={navigate} />
               ) : ["inbox", "requests", "schedule", "rescue"].includes(route) ? (
                 <Requests center={center} navigate={navigate} />
               ) : /^request\/\d+$/.test(route) ? (

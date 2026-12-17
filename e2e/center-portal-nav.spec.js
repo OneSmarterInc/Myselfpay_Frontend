@@ -18,17 +18,21 @@ test("an owner sees Home, Requests, Prices, Your listing, Your market, My center
   await expect(page.getByRole("heading", { name: "What does MySelfPay cost my center?" })).toBeVisible();
 });
 
-test("staff see Home, Requests, Scheduling, Activity log and Help, and no pricing", async ({ page }) => {
+test("staff see Home, Requests, Working hours, Activity log and Help, and no pricing", async ({ page }) => {
   await signedInCenter(page, { role: "staff" });
   await page.goto("/#center-pro/overview");
   const sidebar = page.getByRole("complementary", { name: "Workspace navigation" });
-  await expect(sidebar.getByRole("button")).toHaveText(["Home", "Requests", "Scheduling", "Activity log", "Help"]);
+  await expect(sidebar.getByRole("button")).toHaveText(["Home", "Requests", "Working hours", "Activity log", "Help"]);
+  // ST3: staff Help shows staff questions only.
+  await sidebar.getByRole("button", { name: "Help", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "How do I send a patient a self-pay link?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What does MySelfPay cost my center?" })).toHaveCount(0);
 });
 
 test("staff who open the staff page by link see a notice, and the portal keeps working", async ({ page }) => {
   await signedInCenter(page, { role: "staff" });
   await page.goto("/#center-pro/overview");
-  await expect(page.getByRole("button", { name: "Scheduling", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Working hours", exact: true })).toBeVisible();
   await page.evaluate(() => { location.hash = "#center-pro/staff"; });
   await expect(page.getByText("Only center owners can manage staff access.")).toBeVisible();
   await page.getByRole("complementary", { name: "Workspace navigation" }).getByRole("button", { name: "Requests", exact: true }).click();
@@ -38,7 +42,7 @@ test("staff who open the staff page by link see a notice, and the portal keeps w
 test("staff who open an owner insight by link see the owners-only notice", async ({ page }) => {
   await signedInCenter(page, { role: "staff" });
   await page.goto("/#center-pro/overview");
-  await expect(page.getByRole("button", { name: "Scheduling", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Working hours", exact: true })).toBeVisible();
   await page.evaluate(() => { location.hash = "#center-pro/nearby-companies"; });
   await expect(page.getByText("Your market is available to center owners only.")).toBeVisible();
 });

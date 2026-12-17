@@ -100,7 +100,7 @@ export function Drawer({ open, onClose, onNavigate, route, role, onSignOut, busy
         ? [
             ["overview", "Home", ["overview", "digest"]],
             ["requests", "Requests", ["requests", "inbox", "schedule", "request", "rescue", "estimate"]],
-            ["availability", "Scheduling", ["availability", "working-hours"]],
+            ["working-hours", "Working hours", ["availability", "working-hours"]],  // SC6
             ["audit", "Activity log", ["audit"]],
             ["help", "Help", ["help"]],
           ]
@@ -126,7 +126,7 @@ export function Drawer({ open, onClose, onNavigate, route, role, onSignOut, busy
               onNavigate(id);
             }}
           >
-            <Icon name={({overview:role==="admin"?"overview":"home",requests:"inbox",availability:"calendar","self-pay-prices":"prices",listing:"star","my-center":"profile",market:"chart","previous-scans":"chart",staff:"staff",audit:"activity",help:"help"})[id] || "profile"} /><span>{label}</span>
+            <Icon name={({overview:role==="admin"?"overview":"home",requests:"inbox",availability:"calendar","working-hours":"calendar","self-pay-prices":"prices",listing:"star","my-center":"profile",market:"chart","previous-scans":"chart",staff:"staff",audit:"activity",help:"help"})[id] || "profile"} /><span>{label}</span>
           </button>
         ))}
         {onSignOut && !desktop && <button type="button" className="sidebar-signout" disabled={busy} onClick={onSignOut}><Icon name="signout" /> Sign out</button>}

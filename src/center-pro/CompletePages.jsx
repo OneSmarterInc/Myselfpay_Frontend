@@ -1,4 +1,5 @@
 import WorkingTimeInput from "./WorkingTimeInput.jsx";
+import { HoursStrip } from "./MyCenter.jsx";
 import Icon from "./Icon.jsx";
 import { activityLabel } from "./activity.js";
 import { useEffect, useState } from "react";
@@ -391,39 +392,44 @@ function Hours({ center }) {
       <LoadState resource={resource} />
       {message && <Alert>{message}</Alert>}
       {error && <Alert error>{error}</Alert>}
+      {rows && <div className="panel hours-preview"><HoursStrip rows={rows} /></div>}
       {rows && (
-        <form id="working-hours-form" className="panel hours-panel" onSubmit={save}>
-          <div className="hours-columns" aria-hidden="true"><span>Day</span><span>Status</span><span>Opens</span><span>Closes</span></div>
-          <div className="hours-list">
-            {rows.map((row, i) => (
-              <div className="hours-row" key={row.weekday}>
-                <strong>{days[row.weekday]}</strong>
-                <label className="check-label">
-                  <input
-                    aria-label={`${days[row.weekday]} closed`}
-                    type="checkbox"
-                    checked={row.closed}
-                    onChange={(e) =>
-                      setRows(
-                        rows.map((r, j) =>
-                          j === i ? { ...r, closed: e.target.checked } : r,
-                        ),
-                      )
-                    }
-                  />
-                  Closed
-                </label>
-                <div>
-                  <span className="hours-time-label">Opens</span>
-                  <WorkingTimeInput disabled={row.closed || busy} label={`${days[row.weekday]} opening time`} value={row.opens} onChange={value=>setRows(rows.map((r,j)=>j===i?{...r,opens:value}:r))} />
-                </div>
-                <div>
-                  <span className="hours-time-label">Closes</span>
-                  <WorkingTimeInput disabled={row.closed || busy} label={`${days[row.weekday]} closing time`} value={row.closes} onChange={value=>setRows(rows.map((r,j)=>j===i?{...r,closes:value}:r))} />
-                </div>
-              </div>
-            ))}
+        <form id="working-hours-form" className="panel hours-panel hours-compact" onSubmit={save}>
+          <div className="hours-tools">
+            <button type="button" disabled={busy} onClick={() => {
+              const monday = rows.find((r) => r.weekday === 0);
+              if (monday) setRows(rows.map((r) => (r.weekday >= 1 && r.weekday <= 4 ? { ...r, opens: monday.opens, closes: monday.closes, closed: monday.closed } : r)));
+            }}>Copy Monday to all weekdays</button>
           </div>
+          <table className="hours-table">
+            <thead><tr><th>Day</th><th>Open</th><th>Opens</th><th>Closes</th></tr></thead>
+            <tbody>
+              {rows.map((row, i) => (
+                <tr key={row.weekday} className={row.closed ? "hours-closed" : undefined}>
+                  <th scope="row">{days[row.weekday]}</th>
+                  <td>
+                    <label className="check-label">
+                      <input
+                        aria-label={`${days[row.weekday]} closed`}
+                        type="checkbox"
+                        checked={row.closed}
+                        onChange={(e) => setRows(rows.map((r, j) => (j === i ? { ...r, closed: e.target.checked } : r)))}
+                      />
+                      Closed
+                    </label>
+                  </td>
+                  {row.closed ? (
+                    <td colSpan={2} className="hours-closed-note">Closed</td>
+                  ) : (
+                    <>
+                      <td><WorkingTimeInput disabled={busy} label={`${days[row.weekday]} opening time`} value={row.opens} onChange={(value) => setRows(rows.map((r, j) => (j === i ? { ...r, opens: value } : r)))} /></td>
+                      <td><WorkingTimeInput disabled={busy} label={`${days[row.weekday]} closing time`} value={row.closes} onChange={(value) => setRows(rows.map((r, j) => (j === i ? { ...r, closes: value } : r)))} /></td>
+                    </>
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </form>
       )}
     </>
@@ -571,15 +577,27 @@ function Availability({ center, navigate }) {
   );
 }
 
-export function Rescue({ center }) {
-  const resource = useResource(
-      ["staff", "owner"].includes(center.role) ? `/centers/${center.id}/rescue/offers` : null,
-    ),
+// Walkthrough SL1 to SL6: scans from portal offers or listing prices, sent by email or text, and the links already sent.
+const LINK_STATUS = { sent: "Not requested yet", requested: "Requested", expired: "Expired" };
+const DELIVERY = {
+  sent: "sent",
+  failed: "could not be sent",
+  not_configured: "is not set up yet",
+};
+export function Rescue({ center, navigate }) {
+  const [refresh, setRefresh] = useState(0);
+  const allowed = ["staff", "owner"].includes(center.role);
+  const resource = useResource(allowed ? `/centers/${center.id}/rescue/offers` : null),
+    sent = useResource(allowed ? `/centers/${center.id}/rescue` : null, refresh),
     [offer, setOffer] = useState(""),
+    [email, setEmail] = useState(""),
+    [phone, setPhone] = useState(""),
     [consent, setConsent] = useState(false),
     [result, setResult] = useState(null),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
+  const offers = Array.isArray(resource.data) ? resource.data : [];
+  const expiry = new Date(Date.now() + 7 * 864e5).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: center.timezone || "UTC" });
   async function create(e) {
     e.preventDefault();
     setBusy(true);
@@ -588,83 +606,109 @@ export function Rescue({ center }) {
       setResult(
         await api(`/centers/${center.id}/rescue`, {
           method: "POST",
-          body: { offer_id: Number(offer), consent },
+          body: { offer_id: String(offer), consent, email: email.trim(), phone: phone.trim() },
         }),
       );
+      setRefresh((n) => n + 1);
     } catch (e) {
       setError(e.message);
     } finally {
       setBusy(false);
     }
   }
-  if (!["staff", "owner"].includes(center.role))
-    return <Alert error>Center owner or staff access is required.</Alert>;
+  function again() {
+    setResult(null);
+    setOffer("");
+    setEmail("");
+    setPhone("");
+    setConsent(false);
+  }
+  if (!allowed) return <Alert error>Center owner or staff access is required.</Alert>;
+  const notes = result ? deliveryNotes(result.delivery) : [];
   return (
     <>
       <LoadState resource={resource} />
       {error && <Alert error>{error}</Alert>}
       <section className="panel rescue-panel">
-        <h2>Create a self-pay link</h2>
-
-        <form className="rescue-form" onSubmit={create}>
-          <label className="field">
-            Exam offer
-            <select
-              required
-              value={offer}
-              onChange={(e) => setOffer(e.target.value)}
-            >
-              <option value="">Select an offer</option>
-              {(Array.isArray(resource.data) ? resource.data : []).map((row) => (
-                <option key={row.id} value={row.id}>
-                  {row.exam} · {money(row.price)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="check-label">
-            <input
-              type="checkbox"
-              required
-              checked={consent}
-              onChange={(e) => setConsent(e.target.checked)}
-            />
-            Patient consent to receive this self-pay link has been recorded.
-          </label>
-          <div className="actions">
-            <button className="primary" disabled={busy}>
-              <Icon name="link" /> {busy ? "Creating…" : "Create secure link"}
-            </button>
-          </div>
-        </form>
-        {result && (
-          <div className="spaced-panel">
-            <Alert>{result.detail}</Alert>
-            <a
-              className="long-link"
-              href={result.url}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Open patient link
-            </a>
+        <h2>Send a self-pay link</h2>
+        <p className="muted">The patient gets a secure link to request this scan at this price and choose their preferred times. It expires on {expiry}.</p>
+        {result ? (
+          <div className="rescue-done">
+            <Alert>Link created for {result.scan} at {money(result.price)}.{notes.length ? " " + notes.join(" ") : ""}</Alert>
             <label className="field">
-              Link to share
-              <input
-                readOnly
-                value={result.url}
-                onFocus={(e) => e.target.select()}
-              />
+              Copy link
+              <input readOnly value={result.url} onFocus={(e) => e.target.select()} />
             </label>
-            <p className="muted">
-              Expires {dateTime(result.expires_at, center.timezone)}. Do not
-              share this link publicly.
-            </p>
+            <p className="muted">Expires {dateTime(result.expires_at, center.timezone)}. Share it only with this patient.</p>
+            <div className="actions"><button className="primary" onClick={again}>Send another link</button></div>
           </div>
+        ) : (
+          <form className="link-form" onSubmit={create}>
+            <label className="field">
+              Scan and price
+              <select required value={offer} onChange={(e) => setOffer(e.target.value)}>
+                <option value="">Choose a scan</option>
+                {offers.map((row) => (
+                  <option key={row.id} value={row.id}>
+                    {row.label || row.exam} · {money(row.price)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {!resource.loading && !resource.error && !offers.length && <p className="muted">Add a price under Prices first, then send links.</p>}
+            <div className="rescue-contact">
+              <label className="field">
+                <span>Patient email <span className="muted field-optional">(optional)</span></span>
+                <input type="email" autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@example.com" />
+              </label>
+              <label className="field">
+                <span>Patient mobile <span className="muted field-optional">(optional)</span></span>
+                <input type="tel" autoComplete="off" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="(937) 555-0100" />
+              </label>
+            </div>
+            <p className="muted rescue-hint">Send to email, mobile or both. Leave both empty to copy the link yourself.</p>
+            <label className="check-label">
+              <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+              The patient agreed to receive this link.
+            </label>
+            <div className="actions">
+              <button className="primary" disabled={busy || !offers.length}>
+                <Icon name="link" /> {busy ? "Sending…" : email.trim() || phone.trim() ? "Send link" : "Create link"}
+              </button>
+            </div>
+          </form>
+        )}
+      </section>
+      <section className="panel rescue-sent" aria-labelledby="links-sent-title">
+        <h2 id="links-sent-title">Links sent</h2>
+        {sent.loading ? <p role="status">Loading…</p> : sent.error ? <Alert error>{sent.error}</Alert> : !(sent.data || []).length ? <p className="muted">No links sent yet.</p> : (
+          <table>
+            <thead><tr><th>Scan</th><th>Sent</th><th>Status</th><th>Expires</th></tr></thead>
+            <tbody>{sent.data.map((row) => (
+              <tr key={row.id}>
+                <td data-label="Scan"><strong>{row.scan}</strong><span className="cell-note">{money(row.price)}{row.sent_by ? " · " + row.sent_by : ""}</span></td>
+                <td data-label="Sent">{shortDate(row.created_at, center.timezone)}</td>
+                <td data-label="Status"><span className={"link-status link-" + row.status}>{LINK_STATUS[row.status] || row.status}</span>{row.booking_id && navigate && <button className="link-button" onClick={() => navigate(`request/${row.booking_id}`)}>Open request</button>}</td>
+                <td data-label="Expires">{row.status === "requested" ? "—" : shortDate(row.expires_at, center.timezone)}</td>
+              </tr>
+            ))}</tbody>
+          </table>
         )}
       </section>
     </>
   );
+}
+
+function deliveryNotes(delivery) {
+  if (!delivery || typeof delivery !== "object") return [];
+  const out = [];
+  if (delivery.email && delivery.email !== "not_requested") out.push(`Email ${DELIVERY[delivery.email] || delivery.email}.`);
+  if (delivery.text && delivery.text !== "not_requested") out.push(delivery.text === "not_configured" ? "Text messages are not set up yet; copy the link below." : `Text ${DELIVERY[delivery.text] || delivery.text}.`);
+  return out;
+}
+
+function shortDate(value, zone) {
+  return new Date(value).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: zone || "UTC" });
 }
 
 export function PatientPage({ route }) {

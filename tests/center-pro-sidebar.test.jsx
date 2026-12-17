@@ -21,7 +21,7 @@ describe("center portal sidebar", () => {
     for (const [label, routes] of Object.entries(pages)) for (const route of routes) expect(nav("owner", route).active, route).toEqual([label]);
   });
   it("shows staff their items and admins their own", () => {
-    expect(nav("staff", "requests").labels.slice(0, 5)).toEqual(["Home", "Requests", "Scheduling", "Activity log", "Help"]);
+    expect(nav("staff", "requests").labels.slice(0, 5)).toEqual(["Home", "Requests", "Working hours", "Activity log", "Help"]);
     expect(nav("admin", "overview").labels.slice(0, 3)).toEqual(["Overview", "Centers and access", "Organization audit"]);
   });
   it("keeps tabs only on Prices; Your market is one page (walkthrough IN1)", () => {
