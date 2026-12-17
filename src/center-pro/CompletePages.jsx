@@ -630,17 +630,17 @@ export function Rescue({ center, navigate }) {
       <LoadState resource={resource} />
       {error && <Alert error>{error}</Alert>}
       <section className="panel rescue-panel">
-        <h2>Send a self-pay link</h2>
+        <h2>Send a magic link</h2>
         <p className="muted">The patient gets a secure link to request this scan at this price and choose their preferred times. It expires on {expiry}.</p>
         {result ? (
           <div className="rescue-done">
-            <Alert>Link created for {result.scan} at {money(result.price)}.{notes.length ? " " + notes.join(" ") : ""}</Alert>
+            <Alert>Magic link created for {result.scan} at {money(result.price)}.{notes.length ? " " + notes.join(" ") : ""}</Alert>
             <label className="field">
               Copy link
               <input readOnly value={result.url} onFocus={(e) => e.target.select()} />
             </label>
             <p className="muted">Expires {dateTime(result.expires_at, center.timezone)}. Share it only with this patient.</p>
-            <div className="actions"><button className="primary" onClick={again}>Send another link</button></div>
+            <div className="actions"><button className="primary" onClick={again}>Send another magic link</button></div>
           </div>
         ) : (
           <form className="link-form" onSubmit={create}>
@@ -673,14 +673,14 @@ export function Rescue({ center, navigate }) {
             </label>
             <div className="actions">
               <button className="primary" disabled={busy || !offers.length}>
-                <Icon name="link" /> {busy ? "Sending…" : email.trim() || phone.trim() ? "Send link" : "Create link"}
+                <Icon name="link" /> {busy ? "Sending…" : email.trim() || phone.trim() ? "Send magic link" : "Create magic link"}
               </button>
             </div>
           </form>
         )}
       </section>
       <section className="panel rescue-sent" aria-labelledby="links-sent-title">
-        <h2 id="links-sent-title">Links sent</h2>
+        <h2 id="links-sent-title">Magic links sent</h2>
         {sent.loading ? <p role="status">Loading…</p> : sent.error ? <Alert error>{sent.error}</Alert> : !(sent.data || []).length ? <p className="muted">No links sent yet.</p> : (
           <table>
             <thead><tr><th>Scan</th><th>Sent</th><th>Status</th><th>Expires</th></tr></thead>

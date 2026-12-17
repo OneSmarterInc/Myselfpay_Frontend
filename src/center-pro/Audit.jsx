@@ -4,7 +4,7 @@ import {Alert,Pagination} from './components.jsx';
 import {activityLabel,activityCategory,activityDetails,activityActor,activityWhen,mergeSameMoment} from './activity.js';
 
 // Walkthrough Dec 17 (AL1 to AL6): a titled page, quick date picks, filter chips, names, compact rows.
-const KINDS=[['','All'],['appointments','Appointments'],['links','Patient links'],['scheduling','Working hours'],['pricing','Pricing'],['profile','Center profile'],['access','Access']];
+const KINDS=[['','All'],['appointments','Appointments'],['links','Magic links'],['scheduling','Working hours'],['pricing','Pricing'],['profile','Center profile'],['access','Access']];
 const STAFF_KINDS=new Set(['','appointments','links','scheduling']);
 
 function isoDay(date){return date.toISOString().slice(0,10)}

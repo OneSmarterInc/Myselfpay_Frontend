@@ -30,7 +30,7 @@ export default function Dashboard({ center, navigate }) {
   // O6: owners get the same link tool as staff.
   const shortcuts = [
     ...(data?.pending > 0 ? [["requests", "Respond to waiting requests", `${data.pending} waiting for a time`]] : []),
-    ["rescue", "Self-pay links", "Send a patient a secure link to request a scan"],
+    ["rescue", "Magic link", "Send a patient a secure link to request a scan and a time"],
     ...(owner ? [["self-pay-prices", "Prices", "Review and update your self-pay prices"]] : []),
     ...(owner ? [["working-hours", "Working hours", "Set your weekly opening and closing times"]] : [["requests", "Upcoming appointments", data?.upcoming > 0 ? `${data.upcoming} confirmed and still ahead` : "See confirmed appointments"]]),
   ];

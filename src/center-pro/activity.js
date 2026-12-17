@@ -18,7 +18,7 @@ const labels = {
   "schedule.slot_added": "Available slot added",
   "schedule.slot_blocked": "Slot blocked",
   "schedule.slot_unblocked": "Slot reopened",
-  "patient.link_created": "Self-pay link sent",
+  "patient.link_created": "Magic link sent",
   "estimate.drafted": "Estimate draft created",
   "access.assigned": "Center access assigned",
   "access.revoked": "Center access revoked",
@@ -31,7 +31,7 @@ export function activityLabel(action) {
   return label.charAt(0).toUpperCase() + label.slice(1);
 }
 export function activityCategory(action) {
-  return ({appointment: "Appointments", schedule: "Working hours", patient: "Patient links", estimate: "Estimates", access: "Access", offer: "Pricing", outreach: "Outreach", profile: "Center profile", price: "Pricing", contact: "Contact details", center: "Center profile"})[action.split(".")[0]] || "Activity";
+  return ({appointment: "Appointments", schedule: "Working hours", patient: "Magic links", estimate: "Estimates", access: "Access", offer: "Pricing", outreach: "Outreach", profile: "Center profile", price: "Pricing", contact: "Contact details", center: "Center profile"})[action.split(".")[0]] || "Activity";
 }
 
 // Who made a change, in words a center understands (P7b, P17a).

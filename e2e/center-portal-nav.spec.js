@@ -25,7 +25,7 @@ test("staff see Home, Requests, Working hours, Activity log and Help, and no pri
   await expect(sidebar.getByRole("button")).toHaveText(["Home", "Requests", "Working hours", "Activity log", "Help"]);
   // ST3: staff Help shows staff questions only.
   await sidebar.getByRole("button", { name: "Help", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "How do I send a patient a self-pay link?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "How do I send a patient a magic link?" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "What does MySelfPay cost my center?" })).toHaveCount(0);
 });
 
