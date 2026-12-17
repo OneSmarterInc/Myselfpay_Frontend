@@ -24,3 +24,4 @@
 }
 .center-pro-root .price-report-form fieldset label{white-space:nowrap}
 .center-pro-root .price-report-form input[type=radio]{width:16px;height:16px;min-height:0;min-width:0;margin:0;padding:0;flex:none;accent-color:#192b3e}
+.center-pro-root .price-report table tbody th{background:transparent}

@@ -43,18 +43,18 @@ export default function PriceReport({ center, state }) {
         <button type="button" className="price-report-pdf" onClick={() => window.print()}>Download PDF</button>
       </div>
       {!report.rows.length ? <p>Add your self-pay prices under Prices to compare them.</p> : <table>
-        <thead><tr><th scope="col">Scan</th><th scope="col">Your price</th><th scope="col">Centers compared</th><th scope="col">Median</th><th scope="col">Your rank</th><th scope="col">Low to high</th><th scope="col">Hospital cash median</th></tr></thead>
+        <thead><tr><th scope="col">Scan</th><th scope="col">Your price</th><th scope="col">Centers compared</th><th scope="col">Median</th><th scope="col">Your rank</th><th scope="col">Most centers</th><th scope="col">Hospital cash median</th></tr></thead>
         <tbody>{report.rows.map(row => <tr key={row.scan}>
           <th scope="row">{row.scan}</th>
           <td>{wholeDollars(row.your_price)}</td>
-          <td>{row.compared.toLocaleString("en-US")}<small>{row.center_confirmed} confirmed by the center · {row.public} from public pages</small></td>
+          <td>{row.compared.toLocaleString("en-US")}<small>{row.center_confirmed.toLocaleString("en-US")} confirmed by the center · {row.public.toLocaleString("en-US")} from public pages</small></td>
           <td>{row.median != null ? wholeDollars(row.median) : "—"}</td>
           <td>{reportLine(row)}</td>
-          <td>{row.low != null ? `${wholeDollars(row.low)} to ${wholeDollars(row.high)}` : "—"}</td>
+          <td>{row.p25 != null ? `${wholeDollars(row.p25)} to ${wholeDollars(row.p75)}` : "—"}<small>{row.p25 != null ? "Middle half of prices" : ""}</small></td>
           <td>{hospital[row.scan] ? <>{wholeDollars(hospital[row.scan].median)}<small>Ohio hospitals within 50 miles</small></> : "—"}</td>
         </tr>)}</tbody>
       </table>}
-      <p className="price-report-note">Prices come from MySelfPay listings: prices centers sent us, and otherwise the "starts at" prices on their public pages. We leave out public prices below a minimum for each scan (MRI $150, CT $100). Medians need at least {report.min_for_median} centers; low and high need at least {report.min_for_range}. Hospital figures are the middle of the lowest cash price each hospital publishes.</p>
+      <p className="price-report-note">Prices come from MySelfPay listings: prices centers sent us, and otherwise the "starts at" prices on their public pages. We leave out prices below a minimum for each scan (MRI $150, CT $100, X-ray $25) and above $15,000. Medians need at least {report.min_for_median} centers; "Most centers" is the middle half of prices and needs at least {report.min_for_range}. Hospital figures are the middle of the lowest cash price each hospital publishes.</p>
     </div>}
   </section>;
 }
