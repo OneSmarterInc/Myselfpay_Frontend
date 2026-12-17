@@ -1,0 +1,26 @@
+/* Walkthrough IN7: price comparison report. */
+.center-pro-root .price-report{padding:20px;border-radius:10px;margin-bottom:16px}
+.center-pro-root .price-report-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px;margin-bottom:14px}
+.center-pro-root .price-report-form fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.center-pro-root .price-report-form legend{font-size:12px;font-weight:600;margin-bottom:6px;padding:0}
+.center-pro-root .price-report-form fieldset label{display:flex;align-items:center;gap:6px;font-size:13px;min-height:32px}
+.center-pro-root .price-report-zips{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600}
+.center-pro-root .price-report-zips input{min-width:240px}
+.center-pro-root .price-report-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:8px 0 12px;flex-wrap:wrap}
+.center-pro-root .price-report-head>div{display:flex;flex-direction:column;gap:2px;font-size:13px}
+.center-pro-root .price-report-head strong{font-size:16px}
+.center-pro-root .price-report-head span{color:var(--muted,#5b6878)}
+.center-pro-root .price-report-pdf{min-height:38px;padding:8px 14px;border-radius:7px;font-size:13px}
+.center-pro-root .price-report table td small{display:block;font-size:11px;color:var(--muted,#5b6878)}
+.center-pro-root .price-report p.price-report-note{font-size:11px;color:var(--muted,#5b6878);margin:10px 0 0;max-width:none}
+@media print{
+  body *{visibility:hidden!important}
+  .price-report-print,.price-report-print *{visibility:visible!important}
+  .price-report-print{position:absolute;left:0;top:0;width:100%;padding:24px;font-size:12px;color:#000}
+  .price-report-pdf{display:none!important}
+  .price-report-print table{width:100%;border-collapse:collapse}
+  .price-report-print th,.price-report-print td{border-bottom:1px solid #999;padding:6px 4px;text-align:left}
+  @page{size:landscape;margin:12mm}
+}
+.center-pro-root .price-report-form fieldset label{white-space:nowrap}
+.center-pro-root .price-report-form input[type=radio]{width:16px;height:16px;min-height:0;min-width:0;margin:0;padding:0;flex:none;accent-color:#192b3e}

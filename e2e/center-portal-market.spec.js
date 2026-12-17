@@ -20,6 +20,11 @@ const market = {
 
 test("Your market is one page: area, map, summary, trend, ZIPs, employers and organizations", async ({ page }) => {
   await signedInCenter(page, { extra: async (p) => p.route("**/api/center-pro/centers/*/market**", (r) => r.fulfill({ json: market })) });
+  await page.route("**/api/center-pro/centers/*/price-report**", (r) => {
+    const url = new URL(r.request().url());
+    r.fulfill({ json: { area: url.searchParams.get("area"), label: url.searchParams.get("area") === "national" ? "Nationwide" : "ZIP 44122 and the ZIPs that touch it", centers_in_area: 9, min_for_median: 3, min_for_range: 5,
+      rows: [{ scan: "MRI", your_price: 600, your_confirmed: true, compared: 6, center_confirmed: 2, public: 4, median: 900, lower_than_pct: 83, low: 500, high: 1400 }, { scan: "CT", your_price: 300, your_confirmed: false, compared: 2, center_confirmed: 0, public: 2, median: null, lower_than_pct: null, low: null, high: null }] } });
+  });
   await page.goto("/#center-pro/overview");
   await page.getByRole("complementary", { name: "Workspace navigation" }).getByRole("button", { name: "Your market", exact: true }).click();
   await expect(page.getByText("Your area: ZIP 44122 (Beachwood, OH) and the 1 ZIP that touches it.")).toBeVisible();
@@ -36,4 +41,11 @@ test("Your market is one page: area, map, summary, trend, ZIPs, employers and or
   await expect(page.getByRole("link", { name: /Franklin/ })).toHaveAttribute("href", "https://example.org/");
   await expect(page.getByRole("navigation", { name: "Your market sections" })).toHaveCount(0);
   await expect(page.getByText(/person@|@example/)).toHaveCount(0);
+  const report = page.getByRole("region", { name: "Compare your prices with other centers" });
+  await report.getByRole("radio", { name: "Nationwide" }).check();
+  await report.getByRole("button", { name: "Make report" }).click();
+  await expect(report.getByText(/Self-pay price comparison · Nationwide/)).toBeVisible();
+  await expect(report.getByRole("row", { name: /MRI \$600 6.*\$900 Lower than 83% of centers \$500 to \$1,400/ })).toBeVisible();
+  await expect(report.getByRole("row", { name: /CT \$300 2.*Too few centers to rank/ })).toBeVisible();
+  await expect(report.getByRole("button", { name: "Download PDF" })).toBeVisible();
 });
