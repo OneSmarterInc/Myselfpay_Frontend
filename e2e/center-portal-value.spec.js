@@ -38,9 +38,9 @@ test("Home shows this month's value, price position, listing reach and owner qui
   await expect(page.getByRole("list", { name: "Requests per week, last 12 weeks" }).getByRole("listitem")).toHaveCount(12);
   await expect(page.getByRole("region", { name: "Your listing, last 30 days" }).getByText("41")).toBeVisible();
   const actions = page.locator(".dashboard-shortcuts");
-  for (const name of ["Respond to waiting requests", "Self-pay links", "Prices", "Working hours"]) await expect(actions.getByRole("button", { name: new RegExp("^" + name) })).toBeVisible();
-  await actions.getByRole("button", { name: /^Self-pay links/ }).click();
-  await expect(page.getByRole("heading", { name: "Send a self-pay link" })).toBeVisible();
+  for (const name of ["Respond to waiting requests", "Magic link", "Prices", "Working hours"]) await expect(actions.getByRole("button", { name: new RegExp("^" + name) })).toBeVisible();
+  await actions.getByRole("button", { name: /^Magic link/ }).click();
+  await expect(page.getByRole("heading", { name: "Send a magic link" })).toBeVisible();
 });
 
 test("Your listing shows counts by period and views by scan", async ({ page }) => {

@@ -7,7 +7,7 @@ export const HELP_GROUPS = [
     items: [
       ["How do requests arrive?", "Each request arrives by secure email at the address we have on file for your center, or at your request inbox if you set one. The email links to the request, and every request also appears under Requests."],
       ["How do I respond to a request?", "Open the request, choose one of the patient's time windows or enter another time, or tell us you can't schedule this exam. The patient sees your answer on their request page."],
-      ["How do I send a patient a self-pay link?", "On Home, choose Self-pay links. Pick the scan, enter the patient's email, mobile or both, and confirm the patient agreed to receive the link. The patient chooses their preferred times and the request appears under Requests. Links expire after 7 days."],
+      ["How do I send a patient a magic link?", "On Home, choose Magic link. Pick the scan, enter the patient's email, mobile or both, and confirm the patient agreed to receive the link. The patient chooses their preferred times and the request appears under Requests. Links expire after 7 days."],
     ],
   },
   {
@@ -43,7 +43,7 @@ export const HELP_GROUPS = [
   {
     title: "My center",
     items: [
-      ["How do I add staff?", "Open My center, then Team, and choose Add staff. Staff can respond to requests, send self-pay links, set working hours and see the Activity log for patient and scheduling work. Prices, your listing, your market and center details stay with owners."],
+      ["How do I add staff?", "Open My center, then Team, and choose Add staff. Staff can respond to requests, send magic links, set working hours and see the Activity log for patient and scheduling work. Prices, your listing, your market and center details stay with owners."],
       ["What if the email on file is wrong?", "Write to partners@onesmarter.com and we verify by phone, then update the email on file."],
     ],
   },

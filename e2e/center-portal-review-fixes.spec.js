@@ -27,7 +27,7 @@ test("a passed preferred date says so in the list, and empty sections line up wi
   expect(Math.abs(emptyBox.x - titleBox.x)).toBeLessThan(4);
 });
 
-test("staff Self-pay links opens the link screen", async ({ page }) => {
+test("staff Magic link opens the link screen", async ({ page }) => {
   await signedInCenter(page, {
     role: "staff",
     extra: async (p) => {
@@ -38,18 +38,18 @@ test("staff Self-pay links opens the link screen", async ({ page }) => {
     },
   });
   await page.goto("/#center-pro/overview");
-  await page.getByText("Self-pay links").click();
-  await expect(page.getByRole("heading", { name: "Send a self-pay link" })).toBeVisible();
+  await page.getByText("Magic link", { exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Send a magic link" })).toBeVisible();
   // SL1, SL2: listing prices show up with plain labels.
   await expect(page.getByRole("option", { name: "MRI (your listed price) · $600.00" })).toHaveCount(1);
   // SL5: links already sent.
-  await expect(page.getByRole("region", { name: "Links sent" }).getByText("Requested")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Magic links sent" }).getByText("Requested")).toBeVisible();
   // SL6: send by email and mobile; text is not set up yet.
   await page.getByLabel("Scan and price").selectOption("scan:MRI");
   await page.getByLabel(/Patient email/).fill("patient@example.test");
   await page.getByLabel(/Patient mobile/).fill("(937) 555-0100");
   await page.getByLabel("The patient agreed to receive this link.").check();
-  await page.getByRole("button", { name: "Send link" }).click();
+  await page.getByRole("button", { name: "Send magic link" }).click();
   await expect(page.getByText("Email sent. Text messages are not set up yet; copy the link below.", { exact: false })).toBeVisible();
 });
 
