@@ -11,7 +11,7 @@ const TTL = 10 * 60 * 1000;
 
 async function load(centerId) {
   const listing = await api(`/centers/${centerId}/chr-offer`);
-  const prices = lowestPrices(listing?.offers);
+  const prices = lowestPrices(listing?.offers, listing?.entry);
   const offer = chrFacilityOffer(listing || {});
   const { ohio, city, latitude, longitude } = chrLocation(offer);
   const zip = initialZip(offer.entry || {});
