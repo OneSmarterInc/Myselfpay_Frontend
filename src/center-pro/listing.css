@@ -40,3 +40,9 @@
 .center-pro-root .listing-weeks figcaption{display:flex;gap:14px;font-size:11px;color:var(--muted,#5b6878);margin-top:6px}
 .center-pro-root .listing-weeks figcaption i{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin-right:4px}
 @media(max-width:800px){.center-pro-root .listing-top{grid-template-columns:1fr}}
+/* Live check Dec 17: fixed-height weekly plot with plain-text labels. */
+.center-pro-root .listing-weeks-plot{position:relative}
+.center-pro-root .listing-weeks-plot svg{width:100%;height:160px;display:block}
+.center-pro-root .listing-weeks-top{position:absolute;left:0;top:-2px;font-size:10px;color:#5b6878}
+.center-pro-root .listing-weeks-ticks{display:flex;justify-content:space-between;font-size:10px;color:#5b6878;padding:0 4px}
+.center-pro-root .listing-top{align-items:start}

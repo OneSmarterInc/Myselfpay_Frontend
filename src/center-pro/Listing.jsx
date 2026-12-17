@@ -80,12 +80,17 @@ function WeekLines({ weeks }) {
   const label = w => new Date(w.week_start + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
   return <figure className="listing-weeks">
     <h2>Last 12 weeks</h2>
-    {!weeks.length ? <p className="muted">No weeks yet.</p> : <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Views, contacts and requests per week since ${label(weeks[0])}`}>
-      <line x1={pad} x2={width - pad} y1={height - pad} y2={height - pad} className="listing-axis" />
-      {series.map(([key, , color]) => <polyline key={key} fill="none" stroke={color} strokeWidth="2.5" strokeLinejoin="round" points={weeks.map((w, i) => `${x(i).toFixed(1)},${y(w[key] || 0).toFixed(1)}`).join(" ")} />)}
-      {[0, 6, 11].filter(i => weeks[i]).map(i => <text key={i} x={x(i)} y={height - 3} className="listing-tick">{label(weeks[i])}</text>)}
-      <text x={pad} y={pad - 6} className="listing-tick" style={{ textAnchor: "start" }}>{top.toLocaleString("en-US")}</text>
-    </svg>}
+    {!weeks.length ? <p className="muted">No weeks yet.</p> : <>
+      <div className="listing-weeks-plot">
+        <span className="listing-weeks-top">{top.toLocaleString("en-US")}</span>
+        {/* Live check Dec 17: the plot keeps a fixed height on wide screens; labels are plain text, not scaled. */}
+        <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" role="img" aria-label={`Views, contacts and requests per week since ${label(weeks[0])}`}>
+          <line x1={pad} x2={width - pad} y1={height - pad} y2={height - pad} className="listing-axis" vectorEffect="non-scaling-stroke" />
+          {series.map(([key, , color]) => <polyline key={key} fill="none" stroke={color} strokeWidth="2.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" points={weeks.map((w, i) => `${x(i).toFixed(1)},${y(w[key] || 0).toFixed(1)}`).join(" ")} />)}
+        </svg>
+      </div>
+      <div className="listing-weeks-ticks"><span>{label(weeks[0])}</span><span>{label(weeks[Math.floor(weeks.length / 2)])}</span><span>{label(weeks.at(-1))}</span></div>
+    </>}
     <figcaption>{series.map(([key, name, color]) => <span key={key}><i style={{ background: color }} /> {name}</span>)}</figcaption>
   </figure>;
 }
