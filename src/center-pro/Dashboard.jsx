@@ -3,6 +3,7 @@ import { useResource } from "./useResource.js";
 import { Alert, dateTime } from "./components.jsx";
 import { usePricePosition } from "./usePricePosition.js";
 import { wholeDollars } from "./price-position.js";
+import RangeBar from "./RangeBar.jsx";
 import "./home-value.css";
 
 const chevron = <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>;
@@ -78,15 +79,34 @@ function MonthValue({ center, navigate }) {
   return <section className="panel home-month" aria-labelledby="home-month-title">
     <div className="dashboard-section-heading"><h2 id="home-month-title">MySelfPay in {name}</h2></div>
     {month.error ? <Alert error>{month.error}</Alert> : <>
+      <div className="home-month-body">
+      <WeekBars weeks={d?.weeks || []} loading={month.loading} />
       <dl className="home-month-figures">
         <div><dt>Requests received</dt><dd>{count(d?.requests, month.loading)}</dd></div>
         <div><dt>Scans confirmed</dt><dd>{count(d?.confirmed, month.loading)}</dd></div>
         <div className="home-month-value"><dt>Value of confirmed scans</dt><dd>{d ? (d.value == null ? "—" : wholeDollars(d.value)) : month.loading ? "…" : "—"}</dd></div>
       </dl>
+      </div>
       <p className="muted home-fine">At your own prices: the price quoted on each request, or your current price for that scan.{unpriced > 0 ? ` ${unpriced} confirmed scan${unpriced === 1 ? " has" : "s have"} no price yet and ${unpriced === 1 ? "is" : "are"} counted but not valued.` : ""}</p>
     </>}
     <div className="actions"><button className="primary" onClick={() => navigate("requests")}>View requests</button></div>
   </section>;
+}
+
+// V1: requests per week, last 12 weeks: received (light) and confirmed (dark).
+function WeekBars({ weeks, loading }) {
+  if (!weeks.length) return <div className="home-weeks home-weeks-empty">{loading ? "Loading…" : ""}</div>;
+  const max = Math.max(1, ...weeks.map(w => Math.max(w.received, w.confirmed)));
+  const label = w => new Date(w.week_start + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  return <figure className="home-weeks">
+    <div className="home-weeks-bars" role="list" aria-label="Requests per week, last 12 weeks">
+      {weeks.map((w, i) => <div role="listitem" key={w.week_start} className="home-week" aria-label={`Week of ${label(w)}: ${w.received} received, ${w.confirmed} confirmed`}>
+        <span className="home-week-pair"><i className="received" style={{ height: `${(w.received / max) * 100}%` }} /><i className="confirmed" style={{ height: `${(w.confirmed / max) * 100}%` }} /></span>
+        <small>{i % 3 === 0 || i === weeks.length - 1 ? label(w) : ""}</small>
+      </div>)}
+    </div>
+    <figcaption><span className="home-legend"><span className="home-key home-key-received" /> Received</span><span className="home-legend"><span className="home-key home-key-confirmed" /> Confirmed</span><span className="home-legend-note">Requests per week, last 12 weeks</span></figcaption>
+  </figure>;
 }
 
 // O3: the center's strongest selling point, on Home.
@@ -99,14 +119,12 @@ function PriceVsHospitals({ center, navigate }) {
       : position.error ? <p className="muted">Hospital prices could not be loaded right now.</p>
       : !position.data?.ohio ? <p className="muted">Hospital comparison covers Ohio centers for now.</p>
       : !rows.length ? <p className="muted">Add an MRI or CT price to compare it with hospitals near you.</p>
-      : <table className="home-price-table">
-        <thead><tr><th scope="col">Scan</th><th scope="col">Your price</th><th scope="col">Hospital median</th><th scope="col">You are</th></tr></thead>
-        <tbody>{rows.map(row => <tr key={row.scan}>
-          <th scope="row">{row.scan}</th><td>{wholeDollars(row.price)}</td><td>{row.median ? wholeDollars(row.median) : "No hospital prices"}</td>
-          <td className={row.below != null ? "home-below" : undefined}>{row.below != null ? `${row.below}% lower` : row.median ? "At or above" : "—"}</td>
-        </tr>)}</tbody>
-      </table>}
-    <p className="muted home-fine">Median of the lowest cash price each hospital within 50 miles publishes. Not personal quotes.</p>
+      : <ul className="home-price-ranges">{rows.map(row => <li key={row.scan}>
+          <div className="home-price-head"><strong>{row.scan}</strong><span>{wholeDollars(row.price)}</span>
+            <em className={row.below != null ? "home-below" : undefined}>{row.below != null ? `${row.below}% below the median ${wholeDollars(row.median)}` : row.median ? `Median ${wholeDollars(row.median)}` : "No hospital prices"}</em></div>
+          <RangeBar row={row} />
+        </li>)}</ul>}
+    <p className="muted home-fine"><span className="home-legend"><span className="home-key home-key-band" /> Middle half of hospitals</span><span className="home-legend"><span className="home-key home-key-you" /> Your price</span><span className="home-legend-note">Lowest cash price each hospital within 50 miles publishes; not personal quotes.</span></p>
   </section>;
 }
 

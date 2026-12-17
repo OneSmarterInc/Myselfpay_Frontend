@@ -11,7 +11,7 @@ async function owner(page) {
   return signedInCenter(page, {
     overview: { pending: 2, confirmed: 3, total: 6, upcoming: 1, requests_month: 4, confirmed_month: 2 },
     extra: async (p) => {
-      await p.route("**/api/center-pro/centers/*/month-summary**", (r) => r.fulfill({ json: { month_start: new Date().toISOString(), requests: 4, confirmed: 2, value: "900.00", priced_confirmed: 2 } }));
+      await p.route("**/api/center-pro/centers/*/month-summary**", (r) => r.fulfill({ json: { month_start: new Date().toISOString(), requests: 4, confirmed: 2, value: "900.00", priced_confirmed: 2, weeks: Array.from({ length: 12 }, (_, i) => ({ week_start: `2026-${String(9 + Math.floor((i * 7 + 28) / 30)).padStart(2, "0")}-${String(((i * 7) % 28) + 1).padStart(2, "0")}`, received: i % 4, confirmed: i % 2 })) } }));
       await p.route("**/api/center-pro/centers/*/listing-stats**", (r) => {
         const days = Number(new URL(r.request().url()).searchParams.get("days"));
         r.fulfill({ json: { days, counts: { facility_opened: days === 7 ? 5 : 41, tap_call: 6, tap_website: 3, tap_directions: 2, hospital_compare: 1, request_started: 4, request_sent: 4, request_confirmed: 2 }, views_by_scan: [{ scan: "MRI", count: 30 }, { scan: "CT", count: 11 }] } });
@@ -32,8 +32,10 @@ test("Home shows this month's value, price position, listing reach and owner qui
   await expect(page.getByText("Value of confirmed scans")).toBeVisible();
   await expect(page.getByText("$900", { exact: true })).toBeVisible();
   const prices = page.getByRole("region", { name: "Your price vs Ohio hospitals" });
-  await expect(prices.getByRole("row", { name: /MRI \$600 \$1,084 45% lower/ })).toBeVisible();
-  await expect(prices.getByRole("row", { name: /CT \$300 \$500 40% lower/ })).toBeVisible();
+  await expect(prices.getByText("45% below the median $1,084")).toBeVisible();
+  await expect(prices.getByText("40% below the median $500")).toBeVisible();
+  await expect(prices.getByRole("img", { name: /^Ohio hospitals \$900 to \$2,027, .*your price \$600$/ })).toBeVisible();
+  await expect(page.getByRole("list", { name: "Requests per week, last 12 weeks" }).getByRole("listitem")).toHaveCount(12);
   await expect(page.getByRole("region", { name: "Your listing, last 30 days" }).getByText("41")).toBeVisible();
   const actions = page.locator(".dashboard-shortcuts");
   for (const name of ["Respond to waiting requests", "Self-pay links", "Prices", "Working hours"]) await expect(actions.getByRole("button", { name: new RegExp("^" + name) })).toBeVisible();

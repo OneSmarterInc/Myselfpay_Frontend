@@ -42,16 +42,18 @@ export function lowestPrices(offers, entry) {
   return prices;
 }
 
-// Median of each hospital's lowest posted cash price for one scan.
+// Each hospital's lowest posted cash price for one scan: median, middle half, low and high.
 export function hospitalMedian(result, scan) {
   const values = (result?.hospitals || [])
     .map(row => Number(row?.prices?.[scan]?.cash_price))
     .filter(value => Number.isFinite(value) && value > 0)
     .sort((a, b) => a - b);
   if (!values.length) return null;
-  const middle = Math.floor(values.length / 2);
-  const median = values.length % 2 ? values[middle] : (values[middle - 1] + values[middle]) / 2;
-  return { median, count: values.length };
+  const at = share => {
+    const position = (values.length - 1) * share, low = Math.floor(position), high = Math.min(low + 1, values.length - 1);
+    return values[low] + (values[high] - values[low]) * (position - low);
+  };
+  return { median: at(0.5), count: values.length, low: values[0], p25: at(0.25), p75: at(0.75), high: values.at(-1) };
 }
 
 export function percentBelow(price, median) {
