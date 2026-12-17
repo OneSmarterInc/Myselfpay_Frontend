@@ -631,10 +631,10 @@ export function Rescue({ center, navigate }) {
       {error && <Alert error>{error}</Alert>}
       <section className="panel rescue-panel">
         <h2>Send a magic link</h2>
-        <p className="muted">The patient gets a secure link to request this scan at this price and choose their preferred times. It expires on {expiry}.</p>
+        <p className="muted">{offer ? "The patient gets a secure link to request this scan at this price and choose their preferred times." : "The patient gets a secure link, picks the scan from your prices and chooses their preferred times."} It expires on {expiry}.</p>
         {result ? (
           <div className="rescue-done">
-            <Alert>Magic link created for {result.scan} at {money(result.price)}.{notes.length ? " " + notes.join(" ") : ""}</Alert>
+            <Alert>{result.price ? `Magic link created for ${result.scan} at ${money(result.price)}.` : "Magic link created. The patient chooses the scan."}{notes.length ? " " + notes.join(" ") : ""}</Alert>
             <label className="field">
               Copy link
               <input readOnly value={result.url} onFocus={(e) => e.target.select()} />
@@ -646,8 +646,8 @@ export function Rescue({ center, navigate }) {
           <form className="link-form" onSubmit={create}>
             <label className="field">
               Scan and price
-              <select required value={offer} onChange={(e) => setOffer(e.target.value)}>
-                <option value="">Choose a scan</option>
+              <select value={offer} onChange={(e) => setOffer(e.target.value)}>
+                <option value="">Let the patient choose</option>
                 {offers.map((row) => (
                   <option key={row.id} value={row.id}>
                     {row.label || row.exam} · {money(row.price)}
@@ -686,7 +686,7 @@ export function Rescue({ center, navigate }) {
             <thead><tr><th>Scan</th><th>Sent</th><th>Status</th><th>Expires</th></tr></thead>
             <tbody>{sent.data.map((row) => (
               <tr key={row.id}>
-                <td data-label="Scan"><strong>{row.scan}</strong><span className="cell-note">{money(row.price)}{row.sent_by ? " · " + row.sent_by : ""}</span></td>
+                <td data-label="Scan"><strong>{row.scan}</strong><span className="cell-note">{[row.price ? money(row.price) : "", row.sent_by].filter(Boolean).join(" · ")}</span></td>
                 <td data-label="Sent">{shortDate(row.created_at, center.timezone)}</td>
                 <td data-label="Status"><span className={"link-status link-" + row.status}>{LINK_STATUS[row.status] || row.status}</span>{row.booking_id && navigate && <button className="link-button" onClick={() => navigate(`request/${row.booking_id}`)}>Open request</button>}</td>
                 <td data-label="Expires">{row.status === "requested" ? "—" : shortDate(row.expires_at, center.timezone)}</td>
@@ -738,7 +738,7 @@ export function PatientPage({ route }) {
           body: {
             patient_name: name,
             preferences: windows,
-            ...(referral ? { offer_id: Number(offer) } : {}),
+            ...(referral ? { offer_id: Number(offer) } : Array.isArray(resource.data?.offers) ? { offer_id: String(offer) } : {}),
           },
         }),
       );
@@ -750,8 +750,10 @@ export function PatientPage({ route }) {
     }
   }
   const data = resource.data,
-    selected = referral
-      ? data?.offers.find((o) => String(o.id) === offer)
+    // SL6: a link sent without a scan lets the patient choose, like the referral page.
+    choosing = referral || Array.isArray(data?.offers),
+    selected = choosing
+      ? data?.offers?.find((o) => String(o.id) === offer)
       : data;
   return (
     <section className="panel patient-panel">
@@ -797,9 +799,9 @@ export function PatientPage({ route }) {
             </>
           ) : (
             <>
-              {referral && (
+              {choosing && (
                 <label className="field">
-                  Exam
+                  Scan
                   <select
                     required
                     value={offer}
@@ -808,10 +810,10 @@ export function PatientPage({ route }) {
                       setStep(0);
                     }}
                   >
-                    <option value="">Select an exam</option>
+                    <option value="">Choose a scan</option>
                     {data.offers.map((o) => (
                       <option key={o.id} value={o.id}>
-                        {o.exam} · {money(o.price)}
+                        {o.label || o.exam} · {money(o.price)}
                       </option>
                     ))}
                   </select>
@@ -821,7 +823,7 @@ export function PatientPage({ route }) {
                 <>
                   <dl>
                     <dt>Exam</dt>
-                    <dd>{selected.exam}</dd>
+                    <dd>{selected.label || selected.exam}</dd>
                     <dt>Expected self-pay price</dt>
                     <dd>{money(selected.price)}</dd>
                   </dl>
