@@ -295,9 +295,12 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
   const sourceNote=(exam,contrast)=>{
     if(pending.find(item=>item.exam.toLowerCase()===exam.toLowerCase()&&item.contrast===contrast))return 'Waiting for review';
     const item=liveFor(exam,contrast);
-    const when=item?.updated?new Date(item.updated*1000).toLocaleDateString('en-US',{month:'short',year:'numeric'}):'';
-    if(item)return item.confirmed?`You sent this${when?` · ${when}`:''}`:`From your website${when?` · checked ${when}`:''}`;
-    return importedFor(exam,contrast)?'From your website':'';
+    // Live check, Dec 17: every price shows when it was sent, checked or first found.
+    const when=item?.updated?new Date(item.updated*1000).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
+    if(item)return item.confirmed?`You sent this${when?` · updated ${when}`:''}`:`From your website${when?` · checked ${when}`:''}`;
+    if(!importedFor(exam,contrast))return '';
+    const found=scrapeDate(center);
+    return `From your website${found?` · found ${found}`:''}`;
   };
   const cell=(exam,contrast)=>{const item=pending.find(item=>item.exam.toLowerCase()===exam.toLowerCase()&&item.contrast===contrast)||liveFor(exam,contrast)||importedFor(exam,contrast);return item?(item.amount_cents/100).toFixed(2):''};
   const [exams,setExams]=useState(initialExams),[newExam,setNewExam]=useState(''),[examError,setExamError]=useState('');
@@ -448,6 +451,14 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
 }
 
 // Walkthrough SP2: the hospital median beside each MRI and CT price, linking to Hospital comparison.
+// "12/01/2026" from the scraper, or the listing's checked date, as "Dec 1, 2026".
+export function scrapeDate(center) {
+  const raw = String(center?.main_data_values?.scraper_date || center?.checked || "").trim();
+  const us = raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  const date = us ? new Date(Number(us[3]), Number(us[1]) - 1, Number(us[2])) : /^\d{4}-\d{2}-\d{2}/.test(raw) ? new Date(raw.slice(0, 10) + "T12:00:00") : null;
+  return date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "";
+}
+
 function HospitalHint({ position, exam, price }) {
   const scan = scanOf(exam);
   if (!COMPARED_SCANS.includes(scan)) return <small className="cw-price-source">Not compared yet</small>;
