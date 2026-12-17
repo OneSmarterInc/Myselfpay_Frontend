@@ -474,7 +474,7 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
 // Walkthrough SP2: the hospital median beside each MRI and CT price, linking to Hospital comparison.
 // "12/01/2026" from the scraper, or the listing's checked date, as "Dec 1, 2026".
 export function scrapeDate(center) {
-  const raw = String(center?.main_data_values?.scraper_date || center?.checked || "").trim();
+  const raw = String(center?.main_data_values?.scraper_date || center?.scraper_date || center?.checked || "").trim();
   const us = raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
   const date = us ? new Date(Number(us[3]), Number(us[1]) - 1, Number(us[2])) : /^\d{4}-\d{2}-\d{2}/.test(raw) ? new Date(raw.slice(0, 10) + "T12:00:00") : null;
   return date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "";
@@ -757,7 +757,7 @@ function OwnerListing({ center, pending, onSaved }) {
           <p className="muted">{center.entity || "Imaging center"}</p>
           <dl className="mc-fields">
             <div><dt>Address</dt><dd>{center.address || "Not listed"}</dd></div>
-            <div><dt>ZIP code</dt><dd>{zip ? [zip, town].filter(Boolean).join(" · ") : "Not listed"}{stateName ? ` · ${stateName}` : ""}</dd></div>
+            <div><dt>ZIP code</dt><dd>{zip ? [zip, town].filter(Boolean).join(" · ") : "Not listed"}{stateName && !town ? ` · ${stateName}` : ""}</dd></div>
             <div><dt>Phone</dt><dd><ContactEditor field="phone" current={center.phone} entryId={center.id} onDone={(result) => { setNote(result.message || "Your phone number is updated."); onSaved?.(); }} /></dd></div>
             <div><dt>Website</dt><dd>{center.source || "Not listed"}</dd></div>
           </dl>

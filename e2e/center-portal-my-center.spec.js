@@ -26,7 +26,7 @@ test("My center shows the listing with the ZIP town, hours, team and recent chan
   await page.goto("/#center-pro/overview");
   await page.getByRole("complementary", { name: "Workspace navigation" }).getByRole("button", { name: "My center", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Your listing" })).toBeVisible();
-  await expect(page.getByText("44122 · Beachwood, OH · Ohio")).toBeVisible();
+  await expect(page.getByText("44122 · Beachwood, OH")).toBeVisible();
   await expect(page.getByText(/ZIP 44122 is usually Beachwood, OH, but your address says Dayton/)).toBeVisible();
   await expect(page.getByRole("heading", { name: "Where requests go" })).toBeVisible();
   await expect(page.getByText("Mon–Fri")).toBeVisible();
