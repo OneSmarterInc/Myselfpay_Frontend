@@ -4,8 +4,8 @@ import ManageStaff from "./ManageStaff.jsx";
 import { Scheduling } from "./CompletePages.jsx";
 import { useResource } from "./useResource.js";
 import { api } from "./api.js";
-import { Alert, dateTime } from "./components.jsx";
-import { activityActor, activityLabel } from "./activity.js";
+import { Alert } from "./components.jsx";
+import { activityActor, activityLabel, activityWhen } from "./activity.js";
 import { AreaMap } from "./Market.jsx";
 import { areaSentence } from "./market.js";
 import "./my-center.css";
@@ -152,7 +152,7 @@ function RecentChanges({ center, navigate }) {
           {data.results.map((row) => (
             <li key={row.id}>
               <strong>{activityLabel(row.action)}</strong>
-              <span>{[activityActor(row), dateTime(row.created_at, center.timezone)].filter(Boolean).join(" · ")}</span>
+              <span>{[activityActor(row), activityWhen(row.created_at, center.timezone)].filter(Boolean).join(" · ")}</span>
             </li>
           ))}
         </ul>
