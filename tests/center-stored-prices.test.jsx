@@ -48,6 +48,7 @@ it("does not infer editable prices from arbitrary source dollar amounts",()=>{
 it("dates every price: found, checked or updated (live check, Dec 17)",()=>{
  expect(scrapeDate({main_data_values:{scraper_date:'12/01/2026'}})).toBe('Dec 1, 2026');
  expect(scrapeDate({checked:'2026-11-20'})).toBe('Nov 20, 2026');
+ expect(scrapeDate({scraper_date:'12/01/2026'})).toBe('Dec 1, 2026');
  expect(scrapeDate({})).toBe('');
  const out=renderToStaticMarkup(<PriceForm center={{id:'k1',name:'T',main_data_values:{center_price:'MRI starts at $600',scraper_date:'12/01/2026'}}} live={[{id:'l',entry_key:'k1',exam:'CT',contrast:'without',amount_cents:30000,price_type:'fixed',confirmed:true,updated:Date.UTC(2026,11,9,15)/1000}]} submissions={[]}/>);
  expect(out).toContain('From your website · found Dec 1, 2026');
