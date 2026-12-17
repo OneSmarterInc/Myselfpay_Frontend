@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { headline, hospitalMedian, lowestPrices, membersSee, percentBelow, scanOf, wholeDollars } from "../src/center-pro/price-position.js";
+import { headline, hospitalMedian, lowestPrices, startingPrices, membersSee, percentBelow, scanOf, wholeDollars } from "../src/center-pro/price-position.js";
 
 describe("price position (walkthrough O3, SP2, SP3, HC1, HC2, HC4)", () => {
   it("reads the scan from a label", () => {
@@ -31,5 +31,11 @@ describe("price position (walkthrough O3, SP2, SP3, HC1, HC2, HC4)", () => {
   it("lists what members see, MRI first", () => {
     expect(membersSee({ CT: 300, "X-ray": 400, MRI: 600 })).toBe("Members see: MRI from $600 · CT from $300 · X-ray from $400");
     expect(membersSee({})).toBe("");
+  });
+  it("falls back to the listing's public starts-at prices (live check, Dec 17)", () => {
+    const entry = { main_data_values: { center_price: "MRI starts at $600\nCT starts at $300\nX-ray starts at $40\nMRI starts at $90" } };
+    expect(startingPrices(entry)).toEqual({ MRI: 600, CT: 300, "X-ray": 40 });
+    expect(lowestPrices([{ mod: "MRI", amount: 550 }], entry)).toEqual({ MRI: 550, CT: 300, "X-ray": 40 });
+    expect(lowestPrices([], null)).toEqual({});
   });
 });

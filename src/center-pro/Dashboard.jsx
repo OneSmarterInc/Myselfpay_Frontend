@@ -81,7 +81,7 @@ function MonthValue({ center, navigate }) {
       <dl className="home-month-figures">
         <div><dt>Requests received</dt><dd>{count(d?.requests, month.loading)}</dd></div>
         <div><dt>Scans confirmed</dt><dd>{count(d?.confirmed, month.loading)}</dd></div>
-        <div className="home-month-value"><dt>Value of confirmed scans</dt><dd>{d ? (d.value == null ? "$0" : wholeDollars(d.value)) : month.loading ? "…" : "—"}</dd></div>
+        <div className="home-month-value"><dt>Value of confirmed scans</dt><dd>{d ? (d.value == null ? "—" : wholeDollars(d.value)) : month.loading ? "…" : "—"}</dd></div>
       </dl>
       <p className="muted home-fine">At your own prices: the price quoted on each request, or your current price for that scan.{unpriced > 0 ? ` ${unpriced} confirmed scan${unpriced === 1 ? " has" : "s have"} no price yet and ${unpriced === 1 ? "is" : "are"} counted but not valued.` : ""}</p>
     </>}

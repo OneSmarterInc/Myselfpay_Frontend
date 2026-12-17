@@ -1,3 +1,5 @@
+import { storedPrices } from "../directory-offer.js";
+
 // Walkthrough O3, SP2, HC1, HC2: a center's price next to the hospital cash prices near it.
 // Plain functions so the numbers are tested on their own.
 
@@ -9,8 +11,25 @@ export function scanOf(label) {
   return (text.split(/[\s·:]/)[0] || "").toUpperCase();
 }
 
-// Lowest listed price per scan from the listing's offers (quotes and conflicts left out).
-export function lowestPrices(offers) {
+// "MRI starts at $600" lines a listing carries from its public pages (scan floors already applied).
+export function startingPrices(entry) {
+  const prices = {};
+  if (!entry) return prices;
+  for (const { text } of storedPrices(entry)) {
+    for (const line of String(text || "").split(/\r?\n/)) {
+      const match = line.trim().match(/^(.+?)\s+starts at \$([\d,]+(?:\.\d+)?)$/i);
+      if (!match) continue;
+      const scan = scanOf(match[1]);
+      const amount = Number(match[2].replaceAll(",", ""));
+      if (scan && amount > 0 && (prices[scan] == null || amount < prices[scan])) prices[scan] = amount;
+    }
+  }
+  return prices;
+}
+
+// Lowest listed price per scan: priced offers first (quotes and conflicts left out), then the
+// listing's public "starts at" prices for scans with no priced offer.
+export function lowestPrices(offers, entry) {
   const prices = {};
   for (const item of Array.isArray(offers) ? offers : []) {
     if (["quote", "conflict"].includes(item?.type)) continue;
@@ -19,6 +38,7 @@ export function lowestPrices(offers) {
     if (!scan || !Number.isFinite(amount) || amount <= 0) continue;
     if (prices[scan] == null || amount < prices[scan]) prices[scan] = amount;
   }
+  for (const [scan, amount] of Object.entries(startingPrices(entry))) if (prices[scan] == null) prices[scan] = amount;
   return prices;
 }
 

@@ -8,6 +8,8 @@ export function reportQuery(scope, zips = "") {
 
 export function reportLine(row) {
   if (row.median == null) return row.compared ? "Too few centers to rank" : "No other centers priced";
-  if (row.lower_than_pct === 0) return "Not lower than any center compared";
-  return `Lower than ${row.lower_than_pct}% of centers`;
+  // Live check Dec 17: say the larger side, so a high price reads "Higher than 97%", not "Lower than 3%".
+  if (row.lower_than_pct >= 50) return `Lower than ${row.lower_than_pct}% of centers`;
+  if (row.higher_than_pct != null && row.higher_than_pct > 0) return `Higher than ${row.higher_than_pct}% of centers`;
+  return row.lower_than_pct > 0 ? `Lower than ${row.lower_than_pct}% of centers` : "Not lower than any center compared";
 }
