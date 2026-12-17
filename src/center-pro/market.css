@@ -41,3 +41,6 @@
 @media(max-width:900px){.center-pro-root .market-top,.center-pro-root .market-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.center-pro-root .market-map-state-view{width:90px}.center-pro-root .market-summary dd{font-size:22px}}
 .center-pro-root .market-map-marker{fill:none;stroke:#b5172b;stroke-width:2}
+/* Live check Dec 17: ZIP names on white, like the other columns. */
+.center-pro-root .market-page table tbody th{background:transparent}
+.center-pro-root .market-page tr.market-own th{background:transparent}
