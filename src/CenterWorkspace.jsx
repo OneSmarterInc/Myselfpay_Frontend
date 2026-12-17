@@ -12,6 +12,7 @@ import { approvedSlotLabel, approvalReady } from "./approved-slot.js";
 import { storedPrices } from "./directory-offer.js";
 import { usePricePositionContext } from "./center-pro/usePricePosition.js";
 import { COMPARED_SCANS, membersSee, percentBelow, scanOf, wholeDollars } from "./center-pro/price-position.js";
+import RangeBar from "./center-pro/RangeBar.jsx";
 
 function Icon({ name, ...props }) {
   const paths = {
@@ -285,6 +286,8 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
   // Walkthrough SP1: two columns. "Price" holds the price without contrast, the same-either-way price,
   // or a website price with no contrast details; "With contrast" only when that price is different.
   const position=usePricePositionContext();
+  // Walkthrough V3: in the portal, prices open as cards; Edit opens this form at that scan.
+  const [editing,setEditing]=useState(!position);
   const hasStored=(exam,contrast)=>Boolean(pending.find(item=>item.exam.toLowerCase()===exam.toLowerCase()&&item.contrast===contrast)||liveFor(exam,contrast)||importedFor(exam,contrast));
   const baseContrast=exam=>['without','either','unknown'].find(contrast=>hasStored(exam,contrast))||'base';
   const rowsFor=exam=>[[baseContrast(exam),'Price'],['with','With contrast (if different)']];
@@ -305,7 +308,7 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
   const cell=(exam,contrast)=>{const item=pending.find(item=>item.exam.toLowerCase()===exam.toLowerCase()&&item.contrast===contrast)||liveFor(exam,contrast)||importedFor(exam,contrast);return item?(item.amount_cents/100).toFixed(2):''};
   const [exams,setExams]=useState(initialExams),[newExam,setNewExam]=useState(''),[examError,setExamError]=useState('');
   const priceTable=useRef(null),addedExam=useRef(null);
-  useEffect(()=>{if(!addedExam.current)return;const row=[...priceTable.current.querySelectorAll('tbody tr')].find(row=>row.dataset.exam===addedExam.current);row?.querySelector('input')?.focus();addedExam.current=null},[exams]);
+  useEffect(()=>{if(!addedExam.current)return;const row=[...priceTable.current.querySelectorAll('tbody tr')].find(row=>row.dataset.exam===addedExam.current);row?.querySelector('input')?.focus();addedExam.current=null},[exams,editing]);
   function addExam(){
     const raw=newExam.trim().replace(/\s+/g,' ');
     const value=({'mri':'MRI','ct':'CT','ultrasound':'Ultrasound','x ray':'X-ray','x-ray':'X-ray','dexa':'DEXA','pet/ct':'PET/CT','mammogram':'Mammogram'})[raw.toLowerCase()]||raw;
@@ -372,8 +375,26 @@ export function PriceForm({ center, submissions, live = [], onSaved }) {
     }
   }
   const stored = storedPrices(center);
+  if(position&&!editing){
+    const shown=exams.filter(exam=>rowsFor(exam).some(([c])=>String(amounts[`${exam}:${c}`]||'').trim()));
+    const edit=exam=>{addedExam.current=exam||null;setEditing(true)};
+    return <section className="cw-price-cards" aria-label="Your self-pay prices">
+      {position.data&&membersSee(position.data.prices)&&<p className="cw-members-see">{membersSee(position.data.prices)}</p>}
+      {!shown.length?<p className="muted">No self-pay prices yet. Add your first price so members see it.</p>:<div className="cw-price-card-grid">{shown.map(exam=>{
+        const base=Number(amounts[`${exam}:${baseContrast(exam)}`]),withContrast=Number(amounts[`${exam}:with`]);
+        const row=position.data?.rows?.find(item=>item.scan===scanOf(exam));
+        return <article className="panel cw-price-card" key={exam}>
+          <div className="cw-price-card-head"><h3>{exam}</h3><button type="button" onClick={()=>edit(exam)}>Edit</button></div>
+          <p className="cw-price-card-price">{base>0?wholeDollars(base):'No price'}{withContrast>0&&<small>With contrast {wholeDollars(withContrast)}</small>}</p>
+          {row?.median?<><RangeBar row={{...row,price:base}}/><p className="cw-price-card-compare">{percentBelow(base,row.median)!=null?<strong>{percentBelow(base,row.median)}% below</strong>:'At or above'} the Ohio hospital median {wholeDollars(row.median)}</p></>:<p className="cw-price-card-compare muted">{COMPARED_SCANS.includes(scanOf(exam))?'No hospital prices nearby':'Not compared with hospitals yet'}</p>}
+          {sourceNote(exam,baseContrast(exam))&&<small className="cw-price-source">{sourceNote(exam,baseContrast(exam))}</small>}
+        </article>})}</div>}
+      <div className="cw-price-card-actions"><button type="button" className="primary" onClick={()=>edit(null)}>Edit or add prices</button>{position.data?.rows?.some(item=>item.median)&&<span className="muted"><span className="home-key home-key-band"/> Middle half of Ohio hospitals within 50 miles <span className="home-key home-key-you"/> Your price</span>}</div>
+    </section>;
+  }
   return (
     <form className="cw-price-form" onSubmit={submit}>
+      {position&&<div className="cw-price-back"><button type="button" onClick={()=>setEditing(false)}>Back to price cards</button></div>}
       <div className="cw-exam-toolbar"><label>Exam name<input value={newExam} maxLength={80} placeholder="Enter exam name" disabled={busy} onChange={event=>{setNewExam(event.target.value);setExamError('')}} onKeyDown={event=>{if(event.key==='Enter'){event.preventDefault();addExam()}}}/></label><button type="button" disabled={busy||!newExam.trim()||exams.length>=20} onClick={addExam}>+ Add exam</button></div>
       {examError&&<p className="center-error" role="alert">{examError}</p>}
       <div className="cw-price-grid">

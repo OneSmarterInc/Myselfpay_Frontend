@@ -29,3 +29,30 @@
 .center-pro-root .home-value .home-month-value{grid-column:1 / -1}
 }
 .center-pro-root .home-value dl>div,.center-pro-root .home-value dl dt,.center-pro-root .home-value dl dd{border:0;padding:0}
+/* V1: picture first. */
+.center-pro-root .home-value .home-month-body{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+.center-pro-root .home-value .home-month-body .home-month-figures{grid-template-columns:1fr;gap:12px}
+.center-pro-root .home-weeks{margin:0}
+.center-pro-root .home-weeks-bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;height:130px;align-items:end}
+.center-pro-root .home-week{display:grid;grid-template-rows:minmax(0,1fr) 14px;height:100%;gap:4px}
+.center-pro-root .home-week-pair{display:flex;align-items:flex-end;justify-content:center;gap:2px;border-bottom:1px solid var(--line,#e3e8ee)}
+.center-pro-root .home-week-pair i{display:block;width:40%;min-height:0;border-radius:3px 3px 0 0}
+.center-pro-root .home-week-pair i.received{background:#9ec1e6}
+.center-pro-root .home-week-pair i.confirmed{background:#2f6db5}
+.center-pro-root .home-week small{font-size:9px;color:var(--muted,#5b6878);text-align:center;white-space:nowrap}
+.center-pro-root .home-weeks figcaption,.center-pro-root .home-value p.home-fine{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;color:var(--muted,#5b6878);margin-top:8px}
+.center-pro-root .home-key{display:inline-block;width:10px;height:10px;border-radius:2px}
+.center-pro-root .home-key-received{background:#9ec1e6}
+.center-pro-root .home-key-confirmed{background:#2f6db5;margin-left:8px}
+.center-pro-root .home-key-band{background:#5b6b7d}
+.center-pro-root .home-key-you{background:#b5172b;width:3px;margin-left:8px}
+.center-pro-root .home-price-ranges{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.center-pro-root .home-price-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:13px}
+.center-pro-root .home-price-head strong{font-size:14px}
+.center-pro-root .home-price-head span{font-weight:700;font-variant-numeric:tabular-nums}
+.center-pro-root .home-price-head em{font-style:normal;color:var(--muted,#5b6878)}
+.center-pro-root .home-price-head em.home-below{color:#0b6b3a;font-weight:600}
+@media(max-width:700px){.center-pro-root .home-value .home-month-body{grid-template-columns:1fr}}
+.center-pro-root .home-legend{display:inline-flex;align-items:center;gap:5px;margin-right:12px}
+.center-pro-root .home-legend .home-key{margin-left:0}
+.center-pro-root .home-legend-note{flex-basis:100%}

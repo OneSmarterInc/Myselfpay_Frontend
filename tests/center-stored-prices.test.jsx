@@ -53,3 +53,15 @@ it("dates every price: found, checked or updated (live check, Dec 17)",()=>{
  expect(out).toContain('From your website · found Dec 1, 2026');
  expect(out).toContain('You sent this · updated Dec 9, 2026');
 });
+
+it("shows price cards in the portal, with the hospital range (walkthrough V3)",async()=>{
+ const { PricePositionContext } = await import("../src/center-pro/usePricePosition.js");
+ const position={loading:false,data:{ohio:true,prices:{MRI:600,CT:300},rows:[{scan:"MRI",price:600,median:1084,low:621,p25:1084,p75:1818,high:9971,compared:true}]}};
+ const out=renderToStaticMarkup(<PricePositionContext.Provider value={position}><PriceForm center={{id:'k1',name:'T',main_data_values:{center_price:'MRI starts at $600\nCT starts at $300',scraper_date:'12/01/2026'}}} live={[]} submissions={[]}/></PricePositionContext.Provider>);
+ expect(out).toContain('Members see: MRI from $600 · CT from $300');
+ expect(out).toContain('45% below</strong> the Ohio hospital median $1,084');
+ expect(out).toContain('No hospital prices nearby');
+ expect(out).toContain('From your website · found Dec 1, 2026');
+ expect(out).toContain('Edit or add prices');
+ expect(out).not.toContain('<table');
+});

@@ -32,7 +32,8 @@ async function load(centerId) {
   }
   const rows = Object.keys(prices).map(scan => {
     const median = medians[scan]?.median ?? null;
-    return { scan, price: prices[scan], median, hospitals: medians[scan]?.count || 0, below: percentBelow(prices[scan], median), compared: COMPARED_SCANS.includes(scan) && ohio };
+    const m = medians[scan] || {};
+    return { scan, price: prices[scan], median, hospitals: m.count || 0, low: m.low ?? null, p25: m.p25 ?? null, p75: m.p75 ?? null, high: m.high ?? null, below: percentBelow(prices[scan], median), compared: COMPARED_SCANS.includes(scan) && ohio };
   }).sort((a, b) => (COMPARED_SCANS.indexOf(a.scan) + 1 || 9) - (COMPARED_SCANS.indexOf(b.scan) + 1 || 9) || a.scan.localeCompare(b.scan));
   return { rows, prices, ohio, state: "Ohio" };
 }

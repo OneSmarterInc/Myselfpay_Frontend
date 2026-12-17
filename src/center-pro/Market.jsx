@@ -90,7 +90,7 @@ export default function Market({ center, navigate }) {
   </div>;
 }
 
-function AreaMap({ map }) {
+export function AreaMap({ map }) {
   const state = mapPaths(map, { width: 150 });
   const near = mapPaths(map, { width: 300, focus: true });
   const own = near.zips.find(z => z.center);

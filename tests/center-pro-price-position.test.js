@@ -14,8 +14,8 @@ describe("price position (walkthrough O3, SP2, SP3, HC1, HC2, HC4)", () => {
   });
   it("takes the median of each hospital's cash price for the scan", () => {
     const result = { hospitals: [1200, 900, 1084, 3000].map(cash_price => ({ prices: { MRI: { cash_price } } })).concat([{ prices: { CT: { cash_price: 400 } } }]) };
-    expect(hospitalMedian(result, "MRI")).toEqual({ median: 1142, count: 4 });
-    expect(hospitalMedian(result, "CT")).toEqual({ median: 400, count: 1 });
+    expect(hospitalMedian(result, "MRI")).toEqual({ median: 1142, count: 4, low: 900, p25: 1038, p75: 1650, high: 3000 });
+    expect(hospitalMedian(result, "CT")).toMatchObject({ median: 400, count: 1, low: 400, high: 400 });
     expect(hospitalMedian({ hospitals: [] }, "MRI")).toBeNull();
   });
   it("says how much lower, only when lower", () => {

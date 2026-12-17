@@ -59,3 +59,19 @@
 .center-pro-root.workspace-layout .my-center .mc-emails .mc-card-head{margin-bottom:6px}
 .center-pro-root.workspace-layout .my-center .mc-emails .cw-center-emails>:last-child,.center-pro-root.workspace-layout .my-center .mc-emails .cw-email-list,.center-pro-root.workspace-layout .my-center .mc-emails .cw-email-list>li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
 .center-pro-root.workspace-layout .my-center .mc-emails .cw-email-heading{margin-top:0;padding-top:0}
+/* Walkthrough V5: location map and hours strip. */
+.center-pro-root .mc-location .market-map-views{justify-content:flex-start}
+.center-pro-root .mc-location .market-map-state-view{width:90px}
+.center-pro-root .mc-location .market-map-area-view{width:220px}
+.center-pro-root .mc-location p.mc-location-zip{font-size:15px;margin:0 0 8px}
+.center-pro-root .mc-location p.mc-location-note{font-size:11px;margin:8px 0 0;max-width:none}
+.center-pro-root .mc-hours-strip{display:grid;gap:5px;margin:4px 0 14px}
+.center-pro-root .mc-hours-day,.center-pro-root .mc-hours-scale{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:8px;font-size:12px;font-weight:600}
+.center-pro-root .mc-hours-track{position:relative;height:14px;background:#f1f4f7;border-radius:4px}
+.center-pro-root .mc-hours-track i{position:absolute;top:0;bottom:0;background:#2f6db5;border-radius:4px}
+.center-pro-root .mc-hours-track em{position:absolute;left:8px;top:-1px;font-style:normal;font-size:10px;font-weight:400;color:#5b6878}
+.center-pro-root .mc-hours-scale small{font-size:9px;font-weight:400;color:#5b6878}
+.center-pro-root .mc-hours-ticks{position:relative;height:12px}
+.center-pro-root .mc-hours-ticks small{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.center-pro-root .mc-hours-ticks small:first-child{transform:none}
+.center-pro-root .mc-hours-ticks small:last-child{transform:translateX(-100%)}
