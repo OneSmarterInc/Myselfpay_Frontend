@@ -14,7 +14,7 @@ async function owner(page) {
       await p.route("**/api/center-pro/centers/*/month-summary**", (r) => r.fulfill({ json: { month_start: new Date().toISOString(), requests: 4, confirmed: 2, value: "900.00", priced_confirmed: 2, weeks: Array.from({ length: 12 }, (_, i) => ({ week_start: `2026-${String(9 + Math.floor((i * 7 + 28) / 30)).padStart(2, "0")}-${String(((i * 7) % 28) + 1).padStart(2, "0")}`, received: i % 4, confirmed: i % 2 })) } }));
       await p.route("**/api/center-pro/centers/*/listing-stats**", (r) => {
         const days = Number(new URL(r.request().url()).searchParams.get("days"));
-        r.fulfill({ json: { days, counts: { facility_opened: days === 7 ? 5 : 41, tap_call: 6, tap_website: 3, tap_directions: 2, hospital_compare: 1, request_started: 4, request_sent: 4, request_confirmed: 2 }, views_by_scan: [{ scan: "MRI", count: 30 }, { scan: "CT", count: 11 }] } });
+        r.fulfill({ json: { days, counts: { facility_opened: days === 7 ? 5 : 41, tap_call: 6, tap_website: 3, tap_directions: 2, hospital_compare: 1, request_started: 4, request_sent: 4, request_confirmed: 2 }, views_by_scan: [{ scan: "MRI", count: 30 }, { scan: "CT", count: 11 }], weeks: Array.from({ length: 12 }, (_, i) => ({ week_start: `2026-${String(9 + Math.floor(i / 4)).padStart(2, "0")}-${String((i % 4) * 7 + 1).padStart(2, "0")}`, views: 2 + i, contacts: Math.floor(i / 2), requests: i % 3 })) } });
       });
       await p.route("**/api/center-pro/centers/*/rescue/offers**", (r) => r.fulfill({ json: [{ id: 7, exam: "MRI Brain", price: "600.00" }] }));
       await p.route("**/api/center-pro/centers/*/chr-offer**", (r) => r.fulfill({ json: listing }));
@@ -53,6 +53,9 @@ test("Your listing shows counts by period and views by scan", async ({ page }) =
   await page.getByRole("button", { name: "Last 7 days" }).click();
   await expect(steps.getByText("5", { exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Views by scan" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "From views to confirmed scans" })).toBeVisible();
+  await expect(page.getByText("36% of the step above")).toBeVisible();
+  await expect(page.getByRole("img", { name: /^Views, contacts and requests per week since/ })).toBeVisible();
 });
 
 test("Hospital comparison leads with a copyable line, a row per scan and whole dollars", async ({ page }) => {
@@ -74,4 +77,14 @@ test("staff Home has this month's counts and no owner cards", async ({ page }) =
   await expect(page.getByText("Requests this month")).toBeVisible();
   await expect(page.getByRole("region", { name: "Your price vs Ohio hospitals" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: /^Respond to waiting requests/ })).toHaveCount(0);
+});
+
+test("Requests opens with waiting, this week and this month (walkthrough V4)", async ({ page }) => {
+  await signedInCenter(page, { overview: { pending: 2, confirmed: 3, total: 6, upcoming: 4, upcoming_week: 1, requests_month: 5, confirmed_month: 3, oldest_waiting_at: new Date(Date.now() - 3 * 86400000 - 3600000).toISOString() } });
+  await page.goto("/#center-pro/overview");
+  await page.getByRole("complementary", { name: "Workspace navigation" }).getByRole("button", { name: "Requests", exact: true }).click();
+  const strip = page.getByRole("region", { name: "Requests at a glance" });
+  await expect(strip.getByText("Oldest waiting 3 days")).toBeVisible();
+  await expect(strip.getByText("4 upcoming in all")).toBeVisible();
+  await expect(strip.getByText("5 requests this month")).toBeVisible();
 });

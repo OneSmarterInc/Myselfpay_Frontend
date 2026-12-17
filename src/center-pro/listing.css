@@ -21,3 +21,22 @@
 .center-pro-root .listing-note .link-button{background:none;border:0;padding:0;min-height:0;color:#2f6db5;text-decoration:underline;cursor:pointer;font-size:12px}
 @media(max-width:900px){.center-pro-root .listing-steps{grid-template-columns:repeat(3,minmax(0,1fr))}.center-pro-root .listing-step:nth-child(4){border-left:0}.center-pro-root .listing-step:nth-child(n+4){border-top:1px solid var(--line,#e3e8ee)}}
 @media(max-width:560px){.center-pro-root .listing-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.center-pro-root .listing-step{border-left:0!important;border-top:1px solid var(--line,#e3e8ee)}.center-pro-root .listing-step:nth-child(-n+2){border-top:0}.center-pro-root .listing-step:nth-child(even){border-left:1px solid var(--line,#e3e8ee)!important}}
+/* Walkthrough V2: funnel and weekly lines. */
+.center-pro-root .listing-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;padding:20px;border-radius:10px;margin-bottom:12px}
+.center-pro-root .listing-top h2{font-size:15px;margin:0 0 12px}
+.center-pro-root .listing-funnel ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.center-pro-root .listing-funnel li{display:grid;grid-template-columns:minmax(0,1fr) 56px;grid-template-areas:"label value" "bar value" "note note";column-gap:12px;row-gap:3px;align-items:center}
+.center-pro-root .listing-funnel-label{grid-area:label;font-size:12px;font-weight:600}
+.center-pro-root .listing-funnel-bar{grid-area:bar;height:14px;background:#eef2f6;border-radius:4px;overflow:hidden}
+.center-pro-root .listing-funnel-bar i{display:block;height:100%;background:#2f6db5;border-radius:4px}
+.center-pro-root .listing-funnel li:first-child .listing-funnel-bar i{background:#9ec1e6}
+.center-pro-root .listing-funnel li:last-child .listing-funnel-bar i{background:#0b6b3a}
+.center-pro-root .listing-funnel strong{grid-area:value;font-size:20px;text-align:right;font-variant-numeric:tabular-nums}
+.center-pro-root .listing-funnel small{grid-area:note;font-size:10px;color:var(--muted,#5b6878);min-height:12px}
+.center-pro-root .listing-weeks{margin:0}
+.center-pro-root .listing-weeks svg{width:100%;height:auto;display:block}
+.center-pro-root .listing-axis{stroke:#d7dee6;stroke-width:1}
+.center-pro-root .listing-tick{font-size:9px;fill:#5b6878;text-anchor:middle}
+.center-pro-root .listing-weeks figcaption{display:flex;gap:14px;font-size:11px;color:var(--muted,#5b6878);margin-top:6px}
+.center-pro-root .listing-weeks figcaption i{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin-right:4px}
+@media(max-width:800px){.center-pro-root .listing-top{grid-template-columns:1fr}}

@@ -19,8 +19,6 @@ export default function Listing({ center, navigate }) {
   const stats = useResource(`/centers/${center.id}/listing-stats?days=${days}`);
   const counts = stats.data?.counts || {};
   const byScan = stats.data?.views_by_scan || [];
-  const views = counts.facility_opened || 0;
-  const contacts = (counts.tap_call || 0) + (counts.tap_website || 0) + (counts.tap_directions || 0) + (counts.request_sent || 0);
   if (center.role !== "owner") return <Alert error>This page is available to center owners.</Alert>;
   return <div className="listing-page">
     <div className="page-heading listing-heading">
@@ -30,14 +28,15 @@ export default function Listing({ center, navigate }) {
       </div>
     </div>
     {stats.error && <Alert error>{stats.error}</Alert>}
-    <section className="panel listing-steps" aria-label="Listing activity">
+    <section className="panel listing-top" aria-label="Listing activity">
+      <Funnel counts={counts} loading={stats.loading && !stats.data} />
+      <WeekLines weeks={stats.data?.weeks || []} />
+    </section>
+    <section className="panel listing-steps" aria-label="Listing details">
       {STEPS.map(([key, label, help]) => <div className="listing-step" key={key}>
         <span>{label}</span><strong>{stats.loading && !stats.data ? "…" : (counts[key] || 0).toLocaleString()}</strong><small>{help}</small>
       </div>)}
     </section>
-    {stats.data && <p className="listing-summary">{views > 0
-      ? `${views.toLocaleString()} listing view${views === 1 ? "" : "s"} and ${contacts.toLocaleString()} contact${contacts === 1 ? "" : "s"} (calls, website visits, directions and requests) in this period.`
-      : "No listing views in this period yet. Views appear here as members open your listing."}</p>}
     <section className="panel listing-scans">
       <h2>Views by scan</h2>
       {!byScan.length ? <p className="muted">{stats.loading ? "Loading…" : "Members did not choose a scan before opening your listing in this period."}</p>
@@ -45,4 +44,48 @@ export default function Listing({ center, navigate }) {
     </section>
     <p className="muted listing-note">Counts are anonymous. MySelfPay stores no names, phone numbers or addresses for these taps. Requests and confirmations come from your own requests. <button className="link-button" onClick={() => navigate("requests")}>View requests</button></p>
   </div>;
+}
+
+// Walkthrough V2: from listing views to confirmed scans, each bar against the first.
+function Funnel({ counts, loading }) {
+  const steps = [
+    ["Listing views", counts.facility_opened || 0],
+    ["Calls, website visits and directions", (counts.tap_call || 0) + (counts.tap_website || 0) + (counts.tap_directions || 0)],
+    ["Requests sent", counts.request_sent || 0],
+    ["Confirmed", counts.request_confirmed || 0],
+  ];
+  const top = Math.max(1, ...steps.map(([, value]) => value));
+  return <div className="listing-funnel">
+    <h2>From views to confirmed scans</h2>
+    <ol>{steps.map(([label, value], index) => {
+      const before = index ? steps[index - 1][1] : 0;
+      const share = index && before && value <= before ? Math.round((value / before) * 100) : null;
+      return <li key={label}>
+        <span className="listing-funnel-label">{label}</span>
+        <span className="listing-funnel-bar"><i style={{ width: `${Math.max(value ? 3 : 0, (value / top) * 100)}%` }} /></span>
+        <strong>{loading ? "…" : value.toLocaleString("en-US")}</strong>
+        <small>{share != null ? `${share}% of the step above` : ""}</small>
+      </li>;
+    })}</ol>
+  </div>;
+}
+
+// Walkthrough V2: the last 12 weeks as three lines.
+function WeekLines({ weeks }) {
+  const series = [["views", "Views", "#9ec1e6"], ["contacts", "Contacts", "#2f6db5"], ["requests", "Requests", "#b5172b"]];
+  const width = 360, height = 150, pad = 18;
+  const top = Math.max(1, ...weeks.flatMap(w => series.map(([key]) => w[key] || 0)));
+  const x = i => pad + (i * (width - pad * 2)) / Math.max(1, weeks.length - 1);
+  const y = v => height - pad - (v / top) * (height - pad * 2);
+  const label = w => new Date(w.week_start + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  return <figure className="listing-weeks">
+    <h2>Last 12 weeks</h2>
+    {!weeks.length ? <p className="muted">No weeks yet.</p> : <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Views, contacts and requests per week since ${label(weeks[0])}`}>
+      <line x1={pad} x2={width - pad} y1={height - pad} y2={height - pad} className="listing-axis" />
+      {series.map(([key, , color]) => <polyline key={key} fill="none" stroke={color} strokeWidth="2.5" strokeLinejoin="round" points={weeks.map((w, i) => `${x(i).toFixed(1)},${y(w[key] || 0).toFixed(1)}`).join(" ")} />)}
+      {[0, 6, 11].filter(i => weeks[i]).map(i => <text key={i} x={x(i)} y={height - 3} className="listing-tick">{label(weeks[i])}</text>)}
+      <text x={pad} y={pad - 6} className="listing-tick" style={{ textAnchor: "start" }}>{top.toLocaleString("en-US")}</text>
+    </svg>}
+    <figcaption>{series.map(([key, name, color]) => <span key={key}><i style={{ background: color }} /> {name}</span>)}</figcaption>
+  </figure>;
 }

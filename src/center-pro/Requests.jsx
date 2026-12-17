@@ -18,10 +18,42 @@ export default function Requests({ center, navigate }) {
         <h1>Requests</h1>
         <p>Patients who asked for a scan at your center. Call or confirm a time for anyone waiting.</p>
       </div>
+      <RequestStrip center={center} />
       {SECTIONS.map((section) => (
         <RequestSection key={section.view} section={section} center={center} navigate={navigate} />
       ))}
     </div>
+  );
+}
+
+// Walkthrough V4: what needs doing, in three numbers, before the lists.
+export function waitedFor(stamp, now = new Date()) {
+  if (!stamp) return "";
+  const hours = (now - new Date(stamp)) / 3600000;
+  if (hours < 1) return "Oldest waiting under an hour";
+  if (hours < 24) return `Oldest waiting ${Math.floor(hours)} hour${Math.floor(hours) === 1 ? "" : "s"}`;
+  const days = Math.floor(hours / 24);
+  return `Oldest waiting ${days} day${days === 1 ? "" : "s"}`;
+}
+
+function RequestStrip({ center }) {
+  const { data, loading } = useResource(`/centers/${center.id}/overview`);
+  const value = (v) => (v == null ? (loading ? "…" : "—") : Number(v).toLocaleString("en-US"));
+  const tiles = [
+    ["Waiting for a time", data?.pending, data?.pending ? waitedFor(data.oldest_waiting_at) : "Nothing waiting", data?.pending > 0 ? "attention" : ""],
+    ["Appointments this week", data?.upcoming_week, `${value(data?.upcoming)} upcoming in all`, ""],
+    ["Confirmed this month", data?.confirmed_month, `${value(data?.requests_month)} requests this month`, ""],
+  ];
+  return (
+    <section className="panel request-strip" aria-label="Requests at a glance">
+      {tiles.map(([label, number, note, tone]) => (
+        <div key={label} className={"request-strip-tile " + tone}>
+          <span>{label}</span>
+          <strong>{value(number)}</strong>
+          <small>{note}</small>
+        </div>
+      ))}
+    </section>
   );
 }
 
