@@ -70,3 +70,11 @@
 .center-pro-root .mc-your-name { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 12px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid #edf0f3; }
 .center-pro-root .mc-your-name .field { flex: 1 1 220px; margin: 0; }
 .center-pro-root .mc-your-name-note { flex-basis: 100%; margin: 0; font-size: 13px; }
+
+/* P1, P5: magic link page */
+.center-pro-root .patient-center { display: grid; gap: 2px; }
+.center-pro-root .patient-center .muted { font-size: 13px; }
+.center-pro-root .patient-contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin: 8px 0 12px; }
+.center-pro-root .patient-contact .field { margin: 0; }
+.center-pro-root .patient-contact .muted { grid-column: 1 / -1; margin: 0; font-size: 13px; }
+@media (max-width: 640px) { .center-pro-root .patient-contact { grid-template-columns: 1fr; } }
