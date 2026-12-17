@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useResource } from "./useResource.js";
 import { Alert } from "./components.jsx";
 import { ScanCountsNote } from "./DataNotes.jsx";
+import PriceReport from "./PriceReport.jsx";
 import { displayCenterName } from "./center-name.js";
 import { centerWebsite } from "./PreviousScans.jsx";
 import { areaSentence, mapPaths, number } from "./market.js";
@@ -42,6 +43,8 @@ export default function Market({ center, navigate }) {
         </p>}
       </div>
     </section>
+
+    <PriceReport center={center} state={data.state} />
 
     <div className="market-grid">
       <section className="panel market-trend" aria-labelledby="market-trend-title">
