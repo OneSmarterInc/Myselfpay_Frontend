@@ -757,7 +757,7 @@ function OwnerListing({ center, pending, onSaved }) {
           <p className="muted">{center.entity || "Imaging center"}</p>
           <dl className="mc-fields">
             <div><dt>Address</dt><dd>{center.address || "Not listed"}</dd></div>
-            <div><dt>ZIP code</dt><dd>{zip ? [zip, town].filter(Boolean).join(" · ") : "Not listed"}{stateName ? ` · ${stateName}` : ""}</dd></div>
+            <div><dt>ZIP code</dt><dd>{zip ? [zip, town].filter(Boolean).join(" · ") : "Not listed"}{stateName && !town ? ` · ${stateName}` : ""}</dd></div>
             <div><dt>Phone</dt><dd><ContactEditor field="phone" current={center.phone} entryId={center.id} onDone={(result) => { setNote(result.message || "Your phone number is updated."); onSaved?.(); }} /></dd></div>
             <div><dt>Website</dt><dd>{center.source || "Not listed"}</dd></div>
           </dl>
