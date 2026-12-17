@@ -67,3 +67,6 @@
 /* RA1: Home rows open the request */
 .center-pro-root .dashboard-row-link { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; padding: 0; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
 .center-pro-root .dashboard-row-link:hover strong { text-decoration: underline; }
+.center-pro-root .mc-your-name { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 12px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid #edf0f3; }
+.center-pro-root .mc-your-name .field { flex: 1 1 220px; margin: 0; }
+.center-pro-root .mc-your-name-note { flex-basis: 100%; margin: 0; font-size: 13px; }

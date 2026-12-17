@@ -3,6 +3,7 @@ import CenterWorkspace from "../CenterWorkspace.jsx";
 import ManageStaff from "./ManageStaff.jsx";
 import { Scheduling } from "./CompletePages.jsx";
 import { useResource } from "./useResource.js";
+import { api } from "./api.js";
 import { Alert, dateTime } from "./components.jsx";
 import { activityActor, activityLabel } from "./activity.js";
 import { AreaMap } from "./Market.jsx";
@@ -22,6 +23,7 @@ export default function MyCenter({ center, navigate }) {
         <LocationCard center={center} navigate={navigate} />
         <HoursCard center={center} />
         <section className="panel mc-card mc-team">
+          <YourName center={center} />
           <ManageStaff center={center} card />
         </section>
       </div>
@@ -159,5 +161,29 @@ function RecentChanges({ center, navigate }) {
         View full activity log
       </button>
     </details>
+  );
+}
+
+// Walkthrough AL7: the Activity log shows names; owners signed in by email set theirs here.
+function YourName({ center }) {
+  const { data } = useResource(`/centers/${center.id}/my-name`);
+  const [value, setValue] = useState(null), [busy, setBusy] = useState(false), [note, setNote] = useState(""), [error, setError] = useState("");
+  const name = value ?? data?.name ?? "";
+  async function save(e) {
+    e.preventDefault();
+    setBusy(true); setError(""); setNote("");
+    try { const result = await api(`/centers/${center.id}/my-name`, { method: "POST", body: { name } }); setValue(result.name); setNote("Saved. The Activity log now shows your name."); }
+    catch (err) { setError(err.message); }
+    finally { setBusy(false); }
+  }
+  return (
+    <form className="mc-your-name" onSubmit={save}>
+      <label className="field">Your name
+        <input value={name} maxLength={120} autoComplete="name" placeholder="First and last name" onChange={(e) => setValue(e.target.value)} />
+      </label>
+      <button type="submit" disabled={busy || name.trim().length < 2}>{busy ? "Saving…" : "Save"}</button>
+      {note && <p className="muted mc-your-name-note" role="status">{note}</p>}
+      {error && <p className="mc-your-name-note" role="alert">{error}</p>}
+    </form>
   );
 }

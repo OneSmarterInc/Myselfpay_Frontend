@@ -16,7 +16,7 @@ export default function Dashboard({ center, navigate }) {
   const owner = center?.role === "owner";
   const summary = useResource(admin ? "/admin/centers?page=1" : `/centers/${center.id}/overview`);
   // RA2, ST2: one list, newest first; staff get patient and scheduling work only (server side).
-  const activity = useResource(admin ? "/admin/audit?page=1" : `/centers/${center.id}/audit?page=1&page_size=8`);
+  const activity = useResource(admin ? "/admin/audit?page=1" : `/centers/${center.id}/audit?page=1&page_size=8&kind=patient`);
   const data = summary.data;
   if (admin) return <AdminHome summary={summary} activity={activity} navigate={navigate} />;
 
@@ -55,7 +55,7 @@ export default function Dashboard({ center, navigate }) {
       {owner && <ListingThisMonth center={center} navigate={navigate} />}
 
       <section className="panel dashboard-activity">
-        <div className="dashboard-section-heading"><div><h2>Recent activity</h2><p className="muted">Newest first.</p></div><button onClick={() => navigate("audit")}>View all activity</button></div>
+        <div className="dashboard-section-heading"><div><h2>Recent activity</h2><p className="muted">Patient requests and appointments, newest first.</p></div><button onClick={() => navigate("audit")}>View all activity</button></div>
         {activity.loading ? <p role="status">Loading activity…</p> : activity.error ? <Alert error>{activity.error}</Alert> : !recent.length ? <p className="dashboard-empty">No activity yet.</p> : <ul className="dashboard-list">{recent.map(row => {
           // RA1: patient and scan, and the row opens the request.
           const body = <><div><strong>{row.mergedLabel || activityLabel(row.action)}</strong><small>{row.patient ? [row.patient, row.scan].filter(Boolean).join(" · ") : activityActor(row)}</small></div>
