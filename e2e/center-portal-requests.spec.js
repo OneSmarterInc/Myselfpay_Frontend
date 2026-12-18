@@ -32,7 +32,7 @@ test("one Requests page shows waiting, upcoming and past sections with patient, 
   const waiting = page.getByRole("region", { name: "Waiting for a time" });
   await expect(waiting.getByRole("cell", { name: /Sam Rivera/ })).toBeVisible();
   await expect(waiting.getByRole("cell", { name: "MRI Knee" })).toBeVisible();
-  await expect(waiting.getByRole("cell", { name: /\$600\.00/ })).toBeVisible();
+  await expect(waiting.getByRole("cell", { name: /\$600(?!\.)/ })).toBeVisible();
   await expect(waiting.getByText("Waiting 3 days")).toBeVisible();
   await expect(waiting.getByRole("cell", { name: /Not quoted/ })).toBeVisible();
   await expect.poll(() => queries.find((q) => q.view === "waiting")?.ordering).toBe("created_at");

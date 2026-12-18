@@ -7,7 +7,7 @@ export const HELP_GROUPS = [
     items: [
       ["How do requests arrive?", "Each request arrives by secure email at the address we have on file for your center, or at your request inbox if you set one. The email links to the request, and every request also appears under Requests."],
       ["How do I respond to a request?", "Open the request, choose one of the patient's time windows or enter another time, or tell us you can't schedule this exam. The patient sees your answer on their request page."],
-      ["How do I send a patient a magic link?", "On Home, choose Magic link. Pick the scan, enter the patient's email, mobile or both, and confirm the patient agreed to receive the link. The patient chooses their preferred times and the request appears under Requests. Links expire after 7 days."],
+      ["How do I send a patient a magic link?", "On Requests, choose Send a magic link (or Magic link on Home). Pick the scan, enter the patient's email, mobile or both, and confirm the patient agreed to receive the link. Links the patient has not used yet are listed on Requests. When the patient chooses their preferred times, the request appears under Waiting for a time. Links expire after 7 days."],
       ["Can a patient ask us for a magic link?", "Yes. When a patient taps Request a time on your listing, they can ask for a magic link by email instead of signing in. The link comes from your center, the patient chooses the scan and preferred times, and the request appears under Requests. These links show as \"Asked for by the patient\" in Magic links sent."],
     ],
   },
