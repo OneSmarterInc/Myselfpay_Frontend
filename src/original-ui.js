@@ -1,5 +1,4 @@
 import { matchesCenterName } from "./center-name-search.js";
-import { prioritizeCincinnatiCenter } from './center-priority.js';
 import { faqHtml } from "./faq-content.js";
 import { arrangeZipResults } from './zip-results.js';
 import { centerCardOffers } from './center-card-offers.js';
@@ -101,7 +100,6 @@ function groupedCards(found){
  listings.sort((a,b)=>(isPriced(b)-isPriced(a))||((!state.sort||state.sort==='distance')?(miles(a)<miles(b)?-1:miles(a)>miles(b)?1:0):0));
  zipResults=arrangeZipResults(listings,state.spatialActive ? "" : state.location);
  listings=(!zipResults.zip && !state.nearToMe && (!state.sort || state.sort==='distance')) ? mostPricesFirst(zipResults.offers) : zipResults.offers;
- listings=prioritizeCincinnatiCenter(listings,state.location);
  groupedResultsCache.set(found,{key,programs:state.programs,entries:state.programEntries,nearby:state.nearbyUnpriced,listings,zipResults});
  }
  const page=paginateGroups([listings],state.resultsPage||0);
