@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { api } from "./api.js";
 import { useResource } from "./useResource.js";
 import { Alert, Status, Pagination, money, dateTime } from "./components.jsx";
-import { allPreferencesPassed, examLabel, preferenceLabel, shortExamLabel, zoneName } from "./display.js";
+import { allPreferencesPassed, appointmentLabel, examLabel, preferenceLabel, shortExamLabel, zoneName } from "./display.js";
 
 export default function RequestDetails({ center, id, navigate }) {
   const [refresh, setRefresh] = useState(0),
@@ -32,11 +32,11 @@ export default function RequestDetails({ center, id, navigate }) {
     setBusy(true);
     setError("");
     try {
-      await api(`/centers/${center.id}/requests/${id}/confirm`, {
+      const done = await api(`/centers/${center.id}/requests/${id}/confirm`, {
         method: "POST",
         body: slot?.preferred_index!=null ? {preferred_index:slot.preferred_index} : { slot_id: Number(selected) },
       });
-      setSaved(true);
+      setSaved(confirmedNote(done?.patient_notification));
       setReview(false);
       setRefresh((n) => n + 1);
     } catch (e) {
@@ -65,7 +65,7 @@ export default function RequestDetails({ center, id, navigate }) {
       </div>}
       {saved && (
         <Alert>
-          Appointment confirmed. Patient notification has not been sent.
+          {typeof saved === "string" ? saved : "Appointment confirmed."}
         </Alert>
       )}
       {error && <Alert error>{error}</Alert>}
@@ -101,7 +101,7 @@ export default function RequestDetails({ center, id, navigate }) {
                   <>
                     <dt>Appointment</dt>
                     <dd>
-                      {dateTime(booking.data.slot.starts_at, center.timezone)}
+                      {appointmentLabel(booking.data.slot, center.timezone)}
                     </dd>
                   </>
                 )}
@@ -116,7 +116,7 @@ export default function RequestDetails({ center, id, navigate }) {
               <h2>
                 {booking.data.status === "closed" ? (booking.data.closed_status === "cancelled" ? "Request canceled" : "Request closed") : review
                     ? "Review appointment"
-                    : "Choose a patient slot"}
+                    : "Confirm a preferred time"}
               </h2>
               {booking.data.status === "closed" ? <ClosedRequest request={booking.data} center={center}/> : !["staff", "owner"].includes(center.role) ? (
                 <p>
@@ -202,7 +202,7 @@ export default function RequestDetails({ center, id, navigate }) {
                   </button>}
                 </form>
               )}
-              {booking.data.status === "pending" && ["staff","owner"].includes(center.role) && <AlternativeTime center={center} id={id} open={allPreferencesPassed(booking.data.preferred_windows, center.timezone)} onSaved={()=>{setSaved(true);setRefresh(n=>n+1)}} />}
+              {booking.data.status === "pending" && ["staff","owner"].includes(center.role) && <AlternativeTime center={center} id={id} open={allPreferencesPassed(booking.data.preferred_windows, center.timezone)} onSaved={(done)=>{setSaved(confirmedNote(done?.patient_notification));setRefresh(n=>n+1)}} />}
             </section>}
       {booking.data?.status === "confirmed" && !booking.loading && !booking.error && <section className="panel request-confirmed-top">
         <h2>Appointment confirmed</h2>
@@ -295,7 +295,7 @@ function AlternativeTime({center,id,onSaved,open=false}) {
   async function submit(event){
     event.preventDefault();if(!review){setReview(true);return;}
     setBusy(true);setError('');
-    try{await api(`/centers/${center.id}/requests/${id}/alternative-time`,{method:'POST',body:form});onSaved()}catch(e){setError(e.message);setReview(false)}finally{setBusy(false)}
+    try{const done=await api(`/centers/${center.id}/requests/${id}/alternative-time`,{method:'POST',body:form});onSaved(done)}catch(e){setError(e.message);setReview(false)}finally{setBusy(false)}
   }
   return <details className="alternative-time" open={open||undefined}><summary>Choose a new time</summary><p>Agree a different time with the patient by phone, then enter it here. It can fall outside your working hours.</p><p>Times are in {zoneName(center.timezone)}.</p>{error&&<Alert error>{error}</Alert>}<form onSubmit={submit}>
     <div className="alternative-time-fields">{[['starts_at','Start time','datetime-local'],['ends_at','End time','datetime-local'],['resource','Scanner or room','text'],['reason','Reason for alternative time','text']].map(([key,label,type])=><label className="field" key={key}>{label}<input type={type} required maxLength={key==='resource'?80:500} value={form[key]} onChange={e=>update(key,e.target.value)} /></label>)}</div>
@@ -303,4 +303,12 @@ function AlternativeTime({center,id,onSaved,open=false}) {
     {review&&<p role="status">Confirm {form.starts_at.replace('T',' ')} to {form.ends_at.replace('T',' ')} in {form.resource}. Times are in {zoneName(center.timezone)}.</p>}
     <button className="primary" disabled={busy}>{busy?'Confirming...':review?'Confirm alternative appointment':'Review alternative time'}</button>
   </form></details>;
+}
+
+// Walkthrough C1: say what the patient was told, so staff know whether to call.
+export function confirmedNote(notification) {
+  if (!notification) return "Appointment confirmed. Patient notification has not been sent.";
+  const told = [notification.email === "sent" && "emailed", notification.text === "sent" && "texted"].filter(Boolean);
+  if (told.length) return `Appointment confirmed. We ${told.join(" and ")} the patient.`;
+  return "Appointment confirmed. We could not notify the patient. Call them with the time.";
 }

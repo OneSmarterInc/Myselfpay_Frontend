@@ -65,3 +65,17 @@
 .center-pro-root .request-strip-tile.attention{background:#fdf6e7}
 .center-pro-root .request-strip-tile.attention small{color:#8a5a00;font-weight:600}
 @media(max-width:640px){.center-pro-root .request-strip{grid-template-columns:1fr}.center-pro-root .request-strip-tile+.request-strip-tile{border-left:0;border-top:1px solid var(--line,#e3e8ee)}}
+/* Walkthrough RQ1 to RQ4 (Dec 18): magic links on Requests; whole rows open the request. */
+.center-pro-root .requests-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.center-pro-root .requests-heading .requests-send-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;white-space:nowrap}
+.center-pro-root .magic-link-panel{margin-bottom:20px}
+.center-pro-root .magic-link-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.center-pro-root .magic-link-panel-head h2{margin:0}
+.center-pro-root .request-section-group{display:contents}
+.center-pro-root .requests-page .table-state button{display:inline-flex;align-items:center;gap:8px;margin-top:10px;min-height:40px}
+.center-pro-root .requests-page tr.request-row{cursor:pointer}
+.center-pro-root .requests-page tr.request-row:hover td{background:#f7f8fa}
+.center-pro-root .magic-links-sent .link-status{font-weight:600}
+@media(max-width:600px){.center-pro-root .requests-heading .requests-send-link{width:100%;justify-content:center}}
+.center-pro-root.workspace-layout .requests-page .request-section .table-state p{margin:0;max-width:none;text-align:left}
+.center-pro-root .magic-links-sent .link-status{display:inline-block;width:auto}

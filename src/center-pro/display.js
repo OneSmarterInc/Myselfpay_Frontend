@@ -56,3 +56,12 @@ export function allPreferencesPassed(windows, timezone, now = new Date()) {
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: timezone || "UTC", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
   return dates.every(date => date < today);
 }
+
+// Walkthrough RQ5, C2: a confirmed time shows its whole window, "Dec 24, 2026, 8:00 AM–12:00 PM".
+export function appointmentLabel(slot, timezone) {
+  if (!slot?.starts_at) return "";
+  const start = new Date(slot.starts_at);
+  const day = new Intl.DateTimeFormat("en-US", { timeZone: timezone, dateStyle: "medium" }).format(start);
+  const clock = (value) => new Intl.DateTimeFormat("en-US", { timeZone: timezone, hour: "numeric", minute: "2-digit" }).format(value);
+  return slot.ends_at ? `${day}, ${clock(start)}–${clock(new Date(slot.ends_at))}` : `${day}, ${clock(start)}`;
+}
