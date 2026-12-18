@@ -36,7 +36,6 @@ import {
   PatientPage,
   Estimates,
   OwnerExtras,
-  Rescue,
 } from "./CompletePages.jsx";
 
 const readRoute = () => {
@@ -319,11 +318,9 @@ export default function App() {
                 <Overview center={center} navigate={navigate} />
               ) : route === "listing" ? (
                 <Listing center={center} navigate={navigate} />
-              ) : route === "rescue" ? (
-                // Walkthrough E9, O6: the Self-pay links quick action opens the link screen for owners and staff.
-                <Rescue center={center} navigate={navigate} />
               ) : ["inbox", "requests", "schedule", "rescue"].includes(route) ? (
-                <Requests center={center} navigate={navigate} />
+                // Walkthrough RQ7: the Magic link quick action opens Requests with the link form open.
+                <Requests center={center} navigate={navigate} linkOpen={route === "rescue"} />
               ) : /^request\/\d+$/.test(route) ? (
                 <RequestDetails
                   center={center}

@@ -21,29 +21,38 @@ test("a passed preferred date says so in the list, and empty sections line up wi
   });
   await openFromSidebar(page, "Requests");
   await expect(page.getByText(/Prefers .* · passed/)).toBeVisible();
-  const empty = page.getByText("No upcoming appointments.");
+  const empty = page.locator(".table-state", { hasText: "No upcoming appointments." });
   const title = page.getByRole("heading", { name: /Upcoming appointments/ });
   const [emptyBox, titleBox] = [await empty.boundingBox(), await title.boundingBox()];
   expect(Math.abs(emptyBox.x - titleBox.x)).toBeLessThan(4);
 });
 
-test("staff Magic link opens the link screen", async ({ page }) => {
+test("staff Magic link opens Requests with the link form (RQ1 to RQ7)", async ({ page }) => {
   await signedInCenter(page, {
     role: "staff",
     extra: async (p) => {
       await p.route("**/api/center-pro/centers/*/rescue/offers**", (route) => route.fulfill({ json: [{ id: "scan:MRI", exam: "MRI", label: "MRI (your listed price)", price: "600.00" }] }));
       await p.route((url) => /\/centers\/\d+\/rescue\/?$/.test(url.pathname), (route) => route.request().method() === "GET"
-        ? route.fulfill({ json: [{ id: 1, scan: "MRI", price: "600.00", created_at: "2026-12-15T15:00:00Z", expires_at: "2026-12-22T15:00:00Z", status: "requested", booking_id: 7, sent_by: "Sam R." }] })
+        ? route.fulfill({ json: [
+            { id: 1, scan: "MRI", price: "600.00", created_at: "2026-12-15T15:00:00Z", expires_at: "2026-12-22T15:00:00Z", status: "requested", booking_id: 7, sent_by: "Sam R.", sent_to: "used@example.test" },
+            { id: 2, scan: "Patient chooses", price: null, created_at: "2026-12-16T15:00:00Z", expires_at: "2099-12-23T15:00:00Z", status: "sent", booking_id: null, sent_by: "Asked for by the patient", sent_to: "+19375550100" },
+          ] })
         : route.fulfill({ status: 201, json: { url: "http://localhost:5173/#center-pro/patient/x", expires_at: "2026-12-24T15:00:00Z", scan: "MRI", price: "600.00", delivery: { email: "sent", text: "not_configured" } } }));
     },
   });
   await page.goto("/#center-pro/overview");
   await page.getByText("Magic link", { exact: true }).click();
+  // RQ7: the quick action opens Requests with the form already open.
+  await expect(page.getByRole("heading", { name: "Requests", level: 1 })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Send a magic link" })).toBeVisible();
-  // SL1, SL2: listing prices show up with plain labels.
-  await expect(page.getByRole("option", { name: "MRI (your listed price) · $600.00" })).toHaveCount(1);
-  // SL5: links already sent.
-  await expect(page.getByRole("region", { name: "Magic links sent" }).getByText("Requested")).toBeVisible();
+  // SL1, SL2, RQ6: listing prices show up with plain labels and no cents.
+  await expect(page.getByRole("option", { name: "MRI (your listed price) · $600" })).toHaveCount(1);
+  // RQ3: only links the patient has not used yet; a used link is a request.
+  const unused = page.getByRole("region", { name: "Magic links not used yet" });
+  await expect(unused.getByText("(937) 555-0100")).toBeVisible();
+  await expect(unused.getByText("Asked for by the patient")).toBeVisible();
+  await expect(unused.getByText("Waiting for the patient")).toBeVisible();
+  await expect(unused.getByText("used@example.test")).toHaveCount(0);
   // SL6: send by email and mobile; text is not set up yet.
   await page.getByLabel("Scan and price").selectOption("scan:MRI");
   await page.getByLabel(/Patient email/).fill("patient@example.test");
@@ -51,5 +60,10 @@ test("staff Magic link opens the link screen", async ({ page }) => {
   await page.getByLabel("The patient agreed to receive this link.").check();
   await page.getByRole("button", { name: "Send magic link" }).click();
   await expect(page.getByText("Email sent. Text messages are not set up yet; copy the link below.", { exact: false })).toBeVisible();
+  // RQ1: Done closes the form; the button to send another is back in the heading.
+  await page.getByRole("button", { name: "Done" }).click();
+  await expect(page.getByRole("heading", { name: "Send a magic link" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Send a magic link" }).click();
+  await expect(page.getByRole("heading", { name: "Send a magic link" })).toBeVisible();
 });
 

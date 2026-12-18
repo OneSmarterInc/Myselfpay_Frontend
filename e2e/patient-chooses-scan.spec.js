@@ -16,7 +16,7 @@ test("a patient link with no scan lets the patient choose one", async ({ page })
   await page.goto("/#center-pro/patient/token123");
   await expect(page.getByRole("heading", { name: "Request your scan" })).toBeVisible();
   await page.getByLabel("Scan").selectOption("4");
-  await expect(page.locator("dd", { hasText: "$400.00" })).toBeVisible();
+  await expect(page.locator("dd", { hasText: "$400" })).toBeVisible();
   await page.getByRole("button", { name: "Continue to request a time" }).click();
   await page.getByLabel("Your name").fill("Pat Doe");
   const day = (n) => { const d = new Date(Date.now() + n * 864e5); return d.toISOString().slice(0, 10); };

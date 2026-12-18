@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import "./requests-polish.css";
+import Icon from "./Icon.jsx";
 import { useResource } from "./useResource.js";
 import { Alert, Pagination, dateTime, money } from "./components.jsx";
-import { allPreferencesPassed, preferenceLabel, receivedLabel, shortExamLabel, waitingLabel } from "./display.js";
+import { allPreferencesPassed, appointmentLabel, preferenceLabel, receivedLabel, shortExamLabel, waitingLabel } from "./display.js";
+import { MagicLinkPanel, MagicLinksSent } from "./MagicLinks.jsx";
 
 // Walkthrough Dec 16 (R1, I2 to I7): one Requests page, three sections stacked, no tabs or filters.
 const SECTIONS = [
@@ -11,16 +13,36 @@ const SECTIONS = [
   { view: "past", title: "Past and closed", ordering: "-created_at", empty: "No past or closed requests yet.", folded: true, searchable: true },
 ];
 
-export default function Requests({ center, navigate }) {
+// Walkthrough RQ1 to RQ7 (Dec 18): magic links are sent and tracked here; the Home quick action opens this page with the form open.
+export default function Requests({ center, navigate, linkOpen = false }) {
+  const [composing, setComposing] = useState(linkOpen),
+    [sentRefresh, setSentRefresh] = useState(0);
+  const canSend = ["staff", "owner"].includes(center.role);
+  useEffect(() => setComposing(linkOpen), [linkOpen]);
+  function openLink() {
+    setComposing(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function closeLink() {
+    setComposing(false);
+    if (linkOpen) navigate("requests");
+  }
   return (
     <div className="center-requests requests-page">
-      <div className="page-heading">
-        <h1>Requests</h1>
-        <p>Patients who asked for a scan at your center. Call or confirm a time for anyone waiting.</p>
+      <div className="page-heading requests-heading">
+        <div>
+          <h1>Requests</h1>
+          <p>Patients who asked for a scan at your center. Call or confirm a time for anyone waiting.</p>
+        </div>
+        {canSend && !composing && <button className="primary requests-send-link" onClick={openLink}><Icon name="link" /> Send a magic link</button>}
       </div>
+      {canSend && composing && <MagicLinkPanel center={center} onClose={closeLink} onSent={() => setSentRefresh((n) => n + 1)} />}
       <RequestStrip center={center} />
       {SECTIONS.map((section) => (
-        <RequestSection key={section.view} section={section} center={center} navigate={navigate} />
+        <div key={section.view} className="request-section-group">
+          <RequestSection section={section} center={center} navigate={navigate} onSendLink={canSend && !composing ? openLink : null} />
+          {section.view === "waiting" && canSend && <MagicLinksSent center={center} refresh={sentRefresh} />}
+        </div>
       ))}
     </div>
   );
@@ -57,7 +79,7 @@ function RequestStrip({ center }) {
   );
 }
 
-function RequestSection({ section, center, navigate }) {
+function RequestSection({ section, center, navigate, onSendLink }) {
   const [search, setSearch] = useState(""),
     [query, setQuery] = useState(""),
     [page, setPage] = useState(1),
@@ -97,7 +119,11 @@ function RequestSection({ section, center, navigate }) {
           <button onClick={() => setRetry((n) => n + 1)}>Try again</button>
         </div>
       ) : !data?.results.length ? (
-        <p className="table-state">{query ? "No requests match your search." : section.empty}</p>
+        <div className="table-state">
+          <p>{query ? "No requests match your search." : section.empty}</p>
+          {/* Walkthrough RQ2: the next useful step when nothing is waiting. */}
+          {!query && section.view === "waiting" && onSendLink && <button onClick={onSendLink}><Icon name="link" /> Send a patient a magic link</button>}
+        </div>
       ) : (
         <table>
           <thead>
@@ -136,8 +162,10 @@ function RequestRow({ row, view, center, navigate }) {
   const waiting = view === "waiting" ? waitingLabel(row.created_at) : "";
   const first = (row.preferred_windows || [])[0];
   const preferred = first ? (typeof first === "object" ? preferenceLabel(first) : Number.isNaN(Date.parse(first)) ? String(first) : dateTime(first, center.timezone)) : "";
+  const open = () => navigate("request/" + row.id);
+  // Walkthrough RQ4: the whole row opens the request; the button stays for keyboards.
   return (
-    <tr className={waiting ? "is-waiting-long" : ""}>
+    <tr className={"request-row" + (waiting ? " is-waiting-long" : "")} onClick={open}>
       <td data-label="Patient">
         <strong>{row.patient_name || "Patient"}</strong>
         <span className="cell-note">{row.reference}</span>
@@ -158,13 +186,13 @@ function RequestRow({ row, view, center, navigate }) {
         ) : row.status === "closed" ? (
           <span className="badge neutral">Closed</span>
         ) : row.slot ? (
-          dateTime(row.slot.starts_at, center.timezone)
+          appointmentLabel(row.slot, center.timezone)
         ) : (
           "Time not recorded"
         )}
       </td>
       <td data-label="Action">
-        <button className={view === "waiting" ? "primary" : ""} onClick={() => navigate("request/" + row.id)}>
+        <button className={view === "waiting" ? "primary" : ""} onClick={(e) => { e.stopPropagation(); open(); }}>
           {view === "waiting" ? "Schedule" : "Details"}
         </button>
       </td>

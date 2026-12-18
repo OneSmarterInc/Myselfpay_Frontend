@@ -19,12 +19,17 @@ export function Status({ value }) {
     </span>
   );
 }
+// Walkthrough RQ6: whole dollars without cents ("$300"); cents only when there are some.
 export function money(value) {
   if (value === null || value === undefined || value === "") return "Quote required";
+  const amount = Number(value);
+  const whole = Number.isInteger(Math.round(amount * 100) / 100);
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
-  }).format(Number(value));
+    minimumFractionDigits: whole ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(amount);
 }
 export function dateTime(value, timezone) {
   return new Intl.DateTimeFormat("en-US", {
