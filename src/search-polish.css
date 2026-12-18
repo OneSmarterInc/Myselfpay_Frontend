@@ -189,3 +189,12 @@
 
 .app-root.public-search .facility-results-summary{flex-wrap:wrap;column-gap:16px;row-gap:4px}
 .app-root.public-search .directory-updated{font-size:12px;line-height:1.5;color:#64788d}
+/* Walkthrough SL7: magic link option in the Request a time dialog */
+.booking-account-choice .magic-link-request{margin-top:18px;padding-top:16px;border-top:1px solid #e6ebf1;display:grid;gap:10px}
+.booking-account-choice .magic-link-request h3{margin:0;font-size:16px;color:#20354e}
+.booking-account-choice .magic-link-request p{margin:0;font-size:14px;line-height:1.5;color:#53647b}
+.booking-account-choice .magic-link-request label{display:grid;gap:4px;font-size:13px;font-weight:600;color:#20354e}
+.booking-account-choice .magic-link-request input{min-height:44px;padding:10px 12px;border:1px solid #cfd8e3;border-radius:8px;font:inherit}
+.booking-account-choice .magic-link-request button{min-height:44px;border-radius:8px;border:1px solid #20354e;background:#fff;color:#20354e;font-weight:600;cursor:pointer}
+.booking-account-choice .magic-link-request button:disabled{opacity:.55;cursor:default}
+.booking-account-choice .magic-link-request .magic-link-error{color:#b71926}

@@ -1,4 +1,5 @@
 import {resultAction} from './result-actions.js';
+import MagicLinkRequest from "./MagicLinkRequest.jsx";
 import NearLocationChoice from "./NearLocationChoice.jsx";
 import { searchResultCount, startUsage, track } from "./usage.js";
 import { HospitalPricesNote } from "./center-pro/DataNotes.jsx";
@@ -1661,6 +1662,7 @@ export default function App() {
               <button className="primary" onClick={()=>navigate("signup")}>Continue with my phone</button>
               <button className="text-link" onClick={close}>Cancel</button>
             </div>
+            <MagicLinkRequest listing={pendingBooking?.entry?.booking_id}/>
           </section> : dialog.type === "center-faq" ? <CenterFaq /> : dialog.type === "booking" ? (
             <OriginalBooking
               entry={dialog.entry}
