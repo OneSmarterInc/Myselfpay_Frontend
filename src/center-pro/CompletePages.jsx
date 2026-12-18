@@ -788,7 +788,7 @@ export function PatientPage({ route }) {
             <>
               <Alert>
                 {result?.detail ||
-                  "Your request is with the center. Staff must confirm the exact time."}
+                  `${data.center} will confirm your time by email or text. Keep this reference.`}
               </Alert>
               <p>Reference: {result?.reference || data.reference}</p>
               {result?.status_url && (
