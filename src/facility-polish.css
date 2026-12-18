@@ -81,3 +81,5 @@
 .public-facility .facility-combined-card .facility-request-action .flow-help{font-size:10px;line-height:1.6;margin-top:8px}
 @media(max-width:850px){.public-facility .facility-combined-card>.facility-contact-card{padding-left:0;padding-top:18px}}
 @media(max-width:600px){.public-facility .facility-summary-column>.facility-combined-card{padding:18px}.public-facility .facility-combined-card h1{font-size:21px}.public-facility .facility-combined-card .price.compact-service-prices{gap:8px 12px;padding:12px;font-size:12px!important}.public-facility .facility-combined-card .facility-reference-links>a,.public-facility .facility-combined-card .facility-request-action .flow-primary{min-height:44px}}
+/* Phone fix (Dec 18): styles.css pins the contact card to column 2; at one column that made column 1 zero wide and the name ran one letter per line. */
+@media(max-width:850px){.facility-overview-grid .facility-combined-card>.facility-contact-card{grid-column:auto;grid-row:auto}}
