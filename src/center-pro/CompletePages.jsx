@@ -631,10 +631,10 @@ export function Rescue({ center, navigate }) {
       {error && <Alert error>{error}</Alert>}
       <section className="panel rescue-panel">
         <h2>Send a magic link</h2>
-        <p className="muted">The patient gets a secure link to request this scan at this price and choose their preferred times. It expires on {expiry}.</p>
+        <p className="muted">{offer ? "The patient gets a secure link to request this scan at this price and choose their preferred times." : "The patient gets a secure link, picks the scan from your prices and chooses their preferred times."} It expires on {expiry}.</p>
         {result ? (
           <div className="rescue-done">
-            <Alert>Magic link created for {result.scan} at {money(result.price)}.{notes.length ? " " + notes.join(" ") : ""}</Alert>
+            <Alert>{result.price ? `Magic link created for ${result.scan} at ${money(result.price)}.` : "Magic link created. The patient chooses the scan."}{notes.length ? " " + notes.join(" ") : ""}</Alert>
             <label className="field">
               Copy link
               <input readOnly value={result.url} onFocus={(e) => e.target.select()} />
@@ -646,8 +646,8 @@ export function Rescue({ center, navigate }) {
           <form className="link-form" onSubmit={create}>
             <label className="field">
               Scan and price
-              <select required value={offer} onChange={(e) => setOffer(e.target.value)}>
-                <option value="">Choose a scan</option>
+              <select value={offer} onChange={(e) => setOffer(e.target.value)}>
+                <option value="">Let the patient choose</option>
                 {offers.map((row) => (
                   <option key={row.id} value={row.id}>
                     {row.label || row.exam} · {money(row.price)}
@@ -686,7 +686,7 @@ export function Rescue({ center, navigate }) {
             <thead><tr><th>Scan</th><th>Sent</th><th>Status</th><th>Expires</th></tr></thead>
             <tbody>{sent.data.map((row) => (
               <tr key={row.id}>
-                <td data-label="Scan"><strong>{row.scan}</strong><span className="cell-note">{money(row.price)}{row.sent_by ? " · " + row.sent_by : ""}</span></td>
+                <td data-label="Scan"><strong>{row.scan}</strong><span className="cell-note">{[row.price ? money(row.price) : "", row.sent_by].filter(Boolean).join(" · ")}</span></td>
                 <td data-label="Sent">{shortDate(row.created_at, center.timezone)}</td>
                 <td data-label="Status"><span className={"link-status link-" + row.status}>{LINK_STATUS[row.status] || row.status}</span>{row.booking_id && navigate && <button className="link-button" onClick={() => navigate(`request/${row.booking_id}`)}>Open request</button>}</td>
                 <td data-label="Expires">{row.status === "requested" ? "—" : shortDate(row.expires_at, center.timezone)}</td>
@@ -720,15 +720,22 @@ export function PatientPage({ route }) {
     [name, setName] = useState(""),
     [offer, setOffer] = useState(""),
     [windows, setWindows] = useState([{date:"",period:""},{date:"",period:""},{date:"",period:""}]),
+    [email, setEmail] = useState(null),
+    [phone, setPhone] = useState(null),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [result, setResult] = useState(null);
   const resource = useResource(path, refresh);
   async function submit(e) {
     e.preventDefault();
-    const hoursError = windows.map(value => patientPeriodError(value, resource.data?.working_hours)).find(Boolean);
+    // P4: the first preference is required; the other two are optional.
+    const chosen = windows.filter((w) => w.date || w.period);
+    if (chosen.some((w) => !w.date || !w.period)) { setError("Choose a date and a period for each preference you start."); return; }
+    const hoursError = chosen.map(value => patientPeriodError(value, resource.data?.working_hours)).find(Boolean);
     if (hoursError) { setError(hoursError); return; }
-    if (new Set(windows.map(w => `${w.date}/${w.period}`)).size !== 3) { setError("Choose three different date and period combinations."); return; }
+    if (new Set(chosen.map(w => `${w.date}/${w.period}`)).size !== chosen.length) { setError("Choose different date and period combinations."); return; }
+    const contact = { patient_email: (email ?? resource.data?.contact?.email ?? "").trim(), patient_phone: (phone ?? resource.data?.contact?.phone ?? "").trim() };
+    if (!referral && !contact.patient_email && !contact.patient_phone) { setError("Add a mobile number or an email so the center can confirm your time."); return; }
     setBusy(true);
     setError("");
     try {
@@ -737,8 +744,9 @@ export function PatientPage({ route }) {
           method: "POST",
           body: {
             patient_name: name,
-            preferences: windows,
-            ...(referral ? { offer_id: Number(offer) } : {}),
+            preferences: chosen,
+            ...(referral ? {} : contact),
+            ...(referral ? { offer_id: Number(offer) } : Array.isArray(resource.data?.offers) ? { offer_id: String(offer) } : {}),
           },
         }),
       );
@@ -750,8 +758,10 @@ export function PatientPage({ route }) {
     }
   }
   const data = resource.data,
-    selected = referral
-      ? data?.offers.find((o) => String(o.id) === offer)
+    // SL6: a link sent without a scan lets the patient choose, like the referral page.
+    choosing = referral || Array.isArray(data?.offers),
+    selected = choosing
+      ? data?.offers?.find((o) => String(o.id) === offer)
       : data;
   return (
     <section className="panel patient-panel">
@@ -766,7 +776,7 @@ export function PatientPage({ route }) {
                 ? "Request received"
                 : "Request your scan"}
           </h1>
-          <p>{data.center}</p>
+          <p className="patient-center">{data.center}{(data.center_place || data.center_phone) && <span className="muted">{[data.center_place, data.center_phone].filter(Boolean).join(" · ")}</span>}</p>
           {data.status === "confirmed" ? (
             <>
               <p>
@@ -797,9 +807,9 @@ export function PatientPage({ route }) {
             </>
           ) : (
             <>
-              {referral && (
+              {choosing && (
                 <label className="field">
-                  Exam
+                  Scan
                   <select
                     required
                     value={offer}
@@ -808,10 +818,10 @@ export function PatientPage({ route }) {
                       setStep(0);
                     }}
                   >
-                    <option value="">Select an exam</option>
+                    <option value="">Choose a scan</option>
                     {data.offers.map((o) => (
                       <option key={o.id} value={o.id}>
-                        {o.exam} · {money(o.price)}
+                        {o.label || o.exam} · {money(o.price)}
                       </option>
                     ))}
                   </select>
@@ -820,8 +830,8 @@ export function PatientPage({ route }) {
               {selected && (
                 <>
                   <dl>
-                    <dt>Exam</dt>
-                    <dd>{selected.exam}</dd>
+                    <dt>Scan</dt>
+                    <dd>{selected.label || selected.exam}</dd>
                     <dt>Expected self-pay price</dt>
                     <dd>{money(selected.price)}</dd>
                   </dl>
@@ -845,18 +855,31 @@ export function PatientPage({ route }) {
                           onChange={(e) => setName(e.target.value)}
                         />
                       </label>
+                      {!referral && (
+                        <div className="patient-contact">
+                          <label className="field">
+                            Mobile
+                            <input type="tel" autoComplete="tel" value={phone ?? data.contact?.phone ?? ""} onChange={(e) => setPhone(e.target.value)} placeholder="(937) 555-0100" />
+                          </label>
+                          <label className="field">
+                            Email
+                            <input type="email" autoComplete="email" value={email ?? data.contact?.email ?? ""} onChange={(e) => setEmail(e.target.value)} placeholder="name@example.com" />
+                          </label>
+                          <p className="muted">Add a mobile, an email or both so the center can confirm your time.</p>
+                        </div>
+                      )}
                       <p>
-                        Choose three date and period preferences.
-                        These are preferences, not confirmed slots.
+                        Choose when you would like your scan. One preference is enough; add up to three.
+                        These are preferences, not confirmed times.
                       </p>
-                      <p className="muted">Morning: 8 AM–12 PM. Afternoon: 12–5 PM. Times in {data.timezone}.</p>
+                      <p className="muted">Morning: 8 AM–12 PM. Afternoon: 12–5 PM. Times are {zoneName(data.timezone)}.</p>
                       {windows.map((value, i) => (
                         <div className="field" key={i}>
-                          <strong>{`Preference ${i + 1}`}</strong>
+                          <strong>{`Preference ${i + 1}`}{i > 0 && <span className="muted"> (optional)</span>}</strong>
                           <span className="preference-fields">
-                            <input type="date" aria-label={`Preference ${i + 1} date`} required value={value.date}
+                            <input type="date" aria-label={`Preference ${i + 1} date`} required={i === 0} value={value.date}
                               onChange={e => setWindows(windows.map((w,j) => j===i ? {date:e.target.value,period:""} : w))} />
-                            <select aria-label={`Preference ${i + 1} period`} required value={value.period}
+                            <select aria-label={`Preference ${i + 1} period`} required={i === 0 || !!value.date} value={value.period}
                               onChange={e => setWindows(windows.map((w,j) => j===i ? {...w,period:e.target.value} : w))}>
                               <option value="">Select a period</option>
                               <option value="morning" disabled={!!patientPeriodError({date:value.date,period:"morning"},data.working_hours)}>Morning (8 AM–12 PM)</option>

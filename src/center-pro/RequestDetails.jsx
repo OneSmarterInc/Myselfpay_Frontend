@@ -90,6 +90,7 @@ export default function RequestDetails({ center, id, navigate }) {
                 <dd>{booking.data.patient_name}</dd>
                 <dt>Mobile number</dt>
                 <dd>{booking.data.contact_hidden ? "Hidden for closed requests" : booking.data.patient_phone ? <a href={`tel:${String(booking.data.patient_phone).replace(/[^+0-9]/g,"")}`}>{formatPhone(booking.data.patient_phone)}</a> : "Not provided"}</dd>
+                {booking.data.patient_email && <><dt>Email</dt><dd><a href={`mailto:${booking.data.patient_email}`}>{booking.data.patient_email}</a></dd></>}
                 <dt>Exam</dt>
                 <dd>{examLabel(booking.data.exam)}</dd>
                 <dt>Listed price</dt>
